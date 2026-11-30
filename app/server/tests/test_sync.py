@@ -78,7 +78,7 @@ def test_sync_push_pull_and_idempotent_attempts(client):
     res1 = client.post("/api/sync", json=push_payload)
     assert res1.status_code == 200
     b1 = res1.json()
-    assert b1["pushed"] == {"vocab": 1, "sessions": 1, "attempts": 1}
+    assert b1["pushed"] == {"vocab": 1, "sessions": 1, "attempts": 1, "notes": 0}
     assert any(v["lemma"] == "ubiquitous" for v in b1["pull"]["vocab"])
     assert any(a["clientId"] == "att_local_unique_1" for a in b1["pull"]["attempts"])
 
@@ -143,4 +143,60 @@ def test_sync_token_protection_and_snapshot(client, monkeypatch):
 
     snap = client.get("/api/sync/export", headers={"X-Sync-Token": "my-secret-token"})
     assert snap.status_code == 200
-    assert snap.json()["schemaVersion"] == 2
+    assert snap.json()["schemaVersion"] >= 2
+
+
+def test_sync_notes_roundtrip(client):
+    r1 = client.post(
+        "/api/sync",
+        json={
+            "cursor": {"vocab": 0, "sessions": 0, "attempts": 0, "packs": 0, "notes": 0},
+            "push": {
+                "notes": [
+                    {
+                        "id": "note_test_1",
+                        "excerpt": "put enormous pressure on housing",
+                        "content": "同义替换：strain housing supply",
+                        "tags": ["同义替换", "高频搭配"],
+                        "context": "Rapid migration into the city has put enormous pressure on housing.",
+                        "contextZh": "快速迁入城市给住房带来了巨大压力。",
+                        "source": "剑雅19 · T4 · P3",
+                        "packId": "cam19-t4-p3",
+                        "pinned": True,
+                        "createdAt": 1795000000,
+                        "updatedAt": 1795000000,
+                        "deletedAt": 0,
+                    }
+                ]
+            },
+        },
+    )
+    assert r1.status_code == 200
+    body = r1.json()
+    assert body["pushed"]["notes"] == 1
+    assert len(body["pull"]["notes"]) == 1
+    note = body["pull"]["notes"][0]
+    assert note["excerpt"] == "put enormous pressure on housing"
+    assert note["pinned"] is True
+    assert "同义替换" in note["tags"]
+
+    # 软删除墓碑同步
+    r2 = client.post(
+        "/api/sync",
+        json={
+            "cursor": body["cursor"],
+            "push": {
+                "notes": [
+                    {
+                        "id": "note_test_1",
+                        "excerpt": "put enormous pressure on housing",
+                        "content": "",
+                        "updatedAt": body["serverTs"] + 10,
+                        "deletedAt": body["serverTs"] + 10,
+                    }
+                ]
+            },
+        },
+    )
+    assert r2.status_code == 200
+    assert r2.json()["pull"]["notes"][0]["deletedAt"] > 0

@@ -1,0 +1,346 @@
+{
+  "packId": "cam19-t4-p3",
+  "review": {
+    "kicker": "复盘 · 剑桥雅思 19 · Test 4 · Passage 3",
+    "title": "10/14 背后劈成两半：2 道分心滑手，2 道结构性老病灶",
+    "lede": "这篇受中途打断影响用时 38 分 57 秒、得分 <b>10 / 14（71%）</b>，其中单选从上一篇的 0/4 跃升至 <b>3/4</b>，是近期带单选题的 P3 里正确率最高的一篇。对照 80 处高亮轨迹，4 道错题不能全推给分心：<b>Q32（抄了同义替换词本身）与 Q40（划了 failed 却忘了取反）属于典型的分心工作记忆中断；而 Q27（漏看首段归属标记）与 Q39（名词命中即判 Y、忽略时态与比较级）则是连续多篇复现的老病灶。</b>",
+    "stats": [
+      ["10 / 14", "得分", 0],
+      ["38:57", "用时", 1],
+      ["3 / 4", "单选题", 0],
+      ["3 / 5", "判断题", 1]
+    ],
+    "bars": [
+      ["单选 27–30", 75, "3/4"],
+      ["摘要 31–35", 80, "4/5"],
+      ["判断 36–40", 60, "3/5"]
+    ],
+    "sections": [
+      {
+        "id": "mcq",
+        "kind": "mcq",
+        "title": "选择题 27–30",
+        "from": 27,
+        "to": 30,
+        "diag": "28、29、30 三题拿得非常稳——不再只抓局部名词，能顺着作者引用目的（fitting ethos / 人口稀疏推资源充裕 / 论证晚近发展）做判断。唯一失手的 Q27 败在漏读第 1 段开头的观点归属框架。",
+        "items": [
+          {
+            "no": 27,
+            "label": "why-wrong",
+            "tag": "选择题",
+            "diag": "你选 D（解释为什么<em>他认为</em>人类行为自私），把“大众普遍认为”当成了“作者本人观点”。你的高亮轨迹全落在 <em>selfish / ruthless / ulterior motives / innate</em> 上，唯独跳过了第 1 段句首的归属标记 <em>There has long been a general assumption</em>（长期存在一种普遍假设）以及表“表面上/据说”的副词 <em>apparently</em>。结合标题 <em>The <b>Unselfish</b> Gene</em> 与第 3 段定性 <em>is false</em>，第 1 段分明是在替反方立靶子。",
+            "chain": "<em>general assumption</em>（普遍假设）＝ <em>commonly held belief</em>（普遍持有的看法）；全文前两段先陈述这一传统成见，第 3 段再反转批驳，因此第 1 段的写作动作是描述普遍看法 → C。",
+            "cites": [
+              {"p": 1, "b": [1, 2]}
+            ]
+          },
+          {
+            "no": 28,
+            "label": "why-right",
+            "tag": "选择题",
+            "diag": "精准抓住第 2 段首句 <em>fitted so well with ... the competitive and individualistic ethos that was so prevalent in late 20th-century societies</em>（高度契合 20 世纪末的竞争与个人主义风气）→ C（呈现的观点与当时社会态度一致）。",
+            "chain": "",
+            "cites": [
+              {"p": 2, "b": [0]}
+            ]
+          },
+          {
+            "no": 29,
+            "label": "why-right",
+            "tag": "选择题",
+            "diag": "第 4 段给出人口数据后，末句推论人口密度极低时史前狩猎采集群体“不太可能需要为争夺资源互相残杀”，等价于自然资源相对充裕 → B。",
+            "chain": "",
+            "cites": [
+              {"p": 4, "b": [0, 3]}
+            ]
+          },
+          {
+            "no": 30,
+            "label": "why-right",
+            "tag": "选择题",
+            "diag": "第 5 段引用人类学家 Bruce Knauft 对当代狩猎采集部落（保留了史前生活方式）的观察，是为了证明史前人类本性平等共享、而非天生自私——从而支撑“自私是晚近才在人类社会中出现的”主论点 → A。",
+            "chain": "",
+            "cites": [
+              {"p": 5, "b": [0, 1]}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "summary",
+        "kind": "summary",
+        "title": "摘要填空 31–35",
+        "from": 31,
+        "to": 35,
+        "items": [],
+        "rows": [
+          {
+            "no": 31,
+            "minePhrase": "egalitarianism",
+            "corPhrase": "egalitarianism",
+            "src": "hunter-gatherers are characterised by \"extreme political and sexual egalitarianism\"",
+            "diag": "<em>characterised by</em> 对应 <em>exhibit a high level of</em>，精准取出原词 egalitarianism。",
+            "cites": [
+              {"p": 5, "b": [1]}
+            ]
+          },
+          {
+            "no": 32,
+            "minePhrase": "disparities",
+            "corPhrase": "status",
+            "src": "ensuring that disparities of status don't arise",
+            "diag": "典型的分心滑手：你划出了题干 <em>prevent differences</em>，回原文找到同义短语 <em>ensuring that disparities of status don't arise</em> 后，误把 <em>differences</em> 的同义词 <em>disparities</em> 直接抄进了空格，拼出了语义重复的 <em>prevent differences in disparities</em>。连读空前两词即可发现，<em>differences in</em> 已经替掉了 <em>disparities of</em>，空格要的是维度名词 <b>status</b>。",
+            "cites": [
+              {"p": 5, "b": [3]}
+            ]
+          },
+          {
+            "no": 33,
+            "minePhrase": "hunting",
+            "corPhrase": "hunting",
+            "src": "swap arrows before going hunting and when an animal is killed, the acclaim does not go to the person who fired the arrow",
+            "diag": "<em>credit</em> 对应 <em>acclaim</em>，精准定位交换箭矢的狩猎场景，填入 hunting。",
+            "cites": [
+              {"p": 6, "b": [0]}
+            ]
+          },
+          {
+            "no": 34,
+            "minePhrase": "domineering",
+            "corPhrase": "domineering",
+            "src": "if a person becomes too domineering, the other members of the group ostracise them",
+            "diag": "<em>punished by being excluded</em> 对应 <em>ostracise / exiling</em>，精准取出形容词 domineering。",
+            "cites": [
+              {"p": 6, "b": [1]}
+            ]
+          },
+          {
+            "no": 35,
+            "minePhrase": "autonomy",
+            "corPhrase": "autonomy",
+            "src": "Women ... often benefit from a high level of autonomy, being able to select their own marriage partners, decide what work they do",
+            "diag": "<em>a high level of</em> 对应 <em>a considerable amount of</em>，精准填入 autonomy。",
+            "cites": [
+              {"p": 6, "b": [3]}
+            ]
+          }
+        ],
+        "diag": "5 空对 4 空，高阶名词拼写全稳。唯一错的 32 空不是没找到句子，而是抄词前没把空前两词（<em>differences in ___</em>）连读一遍，导致把同义词 <em>disparities</em> 自己塞进了自己里。",
+        "note": "原词填空收尾必验：把填进去的词和空前两个词连读（<em>differences in disparities</em> 立刻语义重复），1 秒就能换成 <em>differences in status</em>。",
+        "cites": [
+          {"p": 5, "b": [3]}
+        ]
+      },
+      {
+        "id": "ynng",
+        "kind": "ynng",
+        "title": "判断题 36–40",
+        "from": 36,
+        "to": 40,
+        "diag": "36、37、38 判得非常稳；39 是连续多篇复现的老毛病（名词命中即判 Y、漏查比较级与时态）；40 则是你在题干明明划出了 <em>failed</em>，却在分心或结尾疲劳时忘了对命题取反。",
+        "items": [
+          {
+            "no": 36,
+            "label": "why-right",
+            "tag": "判断题",
+            "diag": "第 7 段第 1 句仅提到人类学家认为直到几千年前农业出现这类社会才发生变化，完全没提“有些人类学家搞错了衰落时间点” → NG。这题边界守得极准。",
+            "chain": "",
+            "cites": [
+              {"p": 7, "b": [0]}
+            ]
+          },
+          {
+            "no": 37,
+            "label": "why-right",
+            "tag": "判断题",
+            "diag": "第 7 段第 2–3 句明确指出战争等特质在史前几乎无益，自私残暴者会被群体驱逐、更难存活（<em>less likely to survive</em>），与题干 <em>had an advantage</em> 相反 → NO。",
+            "chain": "",
+            "cites": [
+              {"p": 7, "b": [1, 2]}
+            ]
+          },
+          {
+            "no": 38,
+            "label": "why-right",
+            "tag": "判断题",
+            "diag": "第 8 段首句 <em>cooperation, egalitarianism, altruism and peacefulness as innate characteristics</em> 中，<em>innate</em> 直接同义改写为 <em>natural way</em> → YES。",
+            "chain": "",
+            "cites": [
+              {"p": 8, "b": [0]}
+            ]
+          },
+          {
+            "no": 39,
+            "label": "why-wrong",
+            "tag": "判断题",
+            "diag": "你高亮了第 10 段第 2 句的 <em>psychological change / groups / new sense</em> 后直接判了 YES。但回看原句，它说的是<b>过去时</b>：农业出现与“历史上某些人群（<em>some groups of people</em>）”发生心理变化有关；全文从未横向比较<b>不同现代文化之间</b>谁的负面特质更明显（<em>more apparent in some modern cultures than in others</em>）。既跨了时态，又脑补了文中不存在的比较级 → NG。",
+            "chain": "",
+            "cites": [
+              {"p": 10, "b": [1, 2]}
+            ]
+          },
+          {
+            "no": 40,
+            "label": "why-wrong",
+            "tag": "判断题",
+            "diag": "这道题最能看出分心的影响：你在题干里<b>亲手高亮了 <em>failed</em></b>，在原文第 9 段末句也准确划出了 <em>apes / gorillas / disrupted</em>。原文写的是“研究<b>反复表明</b>当灵长类自然栖息地受破坏时，它们往往变得更暴力、更具等级性（<em>Research has shown repeatedly that ... tend to become more violent</em>）”。这与题干“动物研究<b>未能揭示</b>环境变化与攻击性之间的联系”正面矛盾！工作记忆只顾着核对后半句内容相符，落笔时忘了把 <em>failed to</em> 翻成反义 → NO。",
+            "chain": "",
+            "cites": [
+              {"p": 9, "b": [2]}
+            ]
+          }
+        ]
+      }
+    ],
+    "diagnoses": [
+      {
+        "n": "病灶 01",
+        "t": "分心后的极性/槽位滑手",
+        "p": "32 题抄进同义词 <em>disparities</em>（变成 <em>differences in disparities</em>），40 题划了 <em>failed</em> 却忘了取反。打断后重新切回题目时，人会凭残余的“话题匹配感”直接作答，跳过极性校验与连读检验。"
+      },
+      {
+        "n": "病灶 02",
+        "t": "首段归属标记失明",
+        "p": "27 题漏读第 1 段开头的 <em>general assumption</em> 和 <em>apparently</em>，把反方靶子当成了作者本人主张。只要涉及 <em>What is the writer doing in paragraph 1?</em>，首句的观点归属词权重高于后面所有形容词。"
+      },
+      {
+        "n": "病灶 03",
+        "t": "比较级与时态未锁死",
+        "p": "39 题连续第 3 篇在 <code>NG → Y</code> 上失分：看到原文有 <em>some groups</em> 就顺手给 <em>more apparent in some modern cultures than in others</em> 判 YES，没检查比较关系和“现代文化”的时空边界。"
+      }
+    ],
+    "actions": [
+      "<b>被打断后的 3 秒重启闸</b>：中途分心再回到页面时，严禁凭记忆选答案，先重看两处：判断题题干的<b>否定/限制动词</b>（<em>failed / rarely / only</em>）与填空题的<b>空前两词</b>。",
+      "<b>首段先标「靶子 vs 立场」</b>：扫一眼文章标题（<em>The Unselfish Gene</em>）定基调，遇到 <em>general assumption / usually seen as / apparently</em> 立刻标记为「反方靶子」。",
+      "<b>比较级单独验真</b>：凡见 <em>more X than Y</em>，必须在原文找出显式对比双方；只提了一方的过去变化，一律判 NG。",
+      "<b>限时交叉验证</b>：本篇在 38:57（非连贯）下拿到 10/14、单选 3/4；下一篇在<b>不间断 20 分钟</b>下做一次同难度 P3，验证单选正确率能否继续稳在 3/4 以上。"
+    ],
+    "end": "在被中途打断的前提下依然拿到 10/14（且单选 3/4、填空 4/5），说明你对这篇长文主线的把握比前两篇扎实时多；4 道错题一半是分心滑手、一半是已知的两条老规则（首段归属＋比较级 NG）。下一次在专注限时下把这 2 分堵住，就能稳步站上 12/14。"
+  },
+  "guide": {
+    "kicker": "读懂 · 剑桥雅思 19 · Test 4 · Passage 3 · The Unselfish Gene",
+    "title": "人类天生不是「自私的基因」，自私是农业定居后的晚近产物",
+    "lede": "标题 <b>The Unselfish Gene（无私的基因）</b> 直接向理查德·道金斯 1976 年的名著《自私的基因》叫板。心理学作者 Steve Taylor 用 10 个自然段完成了一次漂亮的<b>“人性质疑与翻案”</b>：先立起“史前生存残酷→人类天生自私”的传统成见，再用人口考古与当代狩猎采集部落的证据将它彻底推翻，最后回答“既然本性不自私，为什么现代人如此冷酷”。",
+    "thesis": "传统进化心理学假定史前资源匮乏迫使人类演化出残酷与自私，但史前全球人口极度稀疏、当代狩猎采集部落也普遍实行极端平等与分享制度；人类的竞争、父权与战争并非写入基因的进化本能，而是农业兴起与定居生活后因环境剧变引发的晚近心理异化。",
+    "structureTitle": "10 段翻案三步走：立靶子（1–3） → 举证推翻（4–8） → 追因收尾（9–10）",
+    "band": [
+      {"n": 1, "f": "大众成见：人天生自私", "s": "a"},
+      {"n": 2, "f": "道金斯与进化心理学", "s": "a"},
+      {"n": 3, "f": "假说看似合理实则错", "s": "a"},
+      {"n": 4, "f": "史前人口极稀疏", "s": "t"},
+      {"n": 5, "f": "当代部落：极端平等", "s": "t"},
+      {"n": 6, "f": "!Kung 换箭与女性自主", "s": "t"},
+      {"n": 7, "f": "自私者在史前反被淘汰", "s": "t"},
+      {"n": 8, "f": "合作利他才是天性", "s": "t"},
+      {"n": 9, "f": "灵长类栖息地破坏类比", "s": "g"},
+      {"n": 10, "f": "农业定居催生新自私", "s": "t"}
+    ],
+    "legend": [
+      {"s": "t", "text": "作者核心立论与实证反驳（6 段）"},
+      {"s": "a", "text": "被批驳的传统成见与进化心理学靶子（3 段）"},
+      {"s": "g", "text": "衔接转折与动物学类比（1 段）"}
+    ],
+    "argument": {
+      "negativeTitle": "传统「自私基因论」的推导链（第 1–3 段）",
+      "negative": [
+        {"t": "预设一 · 史前残酷　", "p": "（第 2–3 段）进化心理学把史前时代想象成“适应环境”下的零和搏杀，只有自私、好斗、残暴的个体才能活下来。"},
+        {"t": "预设二 · 冲突必然　", "p": "（第 3 段）生存依赖有限的河流森林，群体必争资源，于是演化出种族主义、战争与个人主义。道金斯 1976 年《自私的基因》正好迎合了当时的社会风气。"}
+      ],
+      "positiveTitle": "作者的三重实证反杀（第 4–10 段）",
+      "positive": [
+        {"t": "第一刀 · 人口密度　", "p": "（第 4 段）1.5 万年前全欧洲仅 2.9 万人、全球不足 50 万。人少地广资源足，狩猎采集者根本没必要抢资源、打仗。"},
+        {"t": "第二刀 · 部落实证　", "p": "（第 5–7 段）Bruce Knauft 研究当代狩猎采集者（如 !Kung 人）：不囤私产、强制分享、打猎换箭防居功、霸道者直接被逐出群、女性择偶工作高度自主——自私反而活不下去。"},
+        {"t": "第三刀 · 晚近异化　", "p": "（第 8–10 段）合作、平等、利他才主宰了数万年演化；正如猿猴栖息地被破坏后会变暴躁等级化，人类的自私与战争是在农业定居后才伴随“个体割裂感”出现的新现象。"}
+      ],
+      "punch": "决定我们本性的不是短短几千年农耕与现代史，而是此前数万年的合作共生——<b>自私不是进化遗产，而是环境剧变后的心理副产品</b>。"
+    },
+    "rows": [
+      {"n": 1, "w": "靶子", "s": "a", "d": "摆出长期以来的普遍假设（general assumption）：人本质自私残暴，善良只是另有图谋或强压本能。"},
+      {"n": 2, "w": "靶子", "s": "a", "d": "点名这种悲观论的代表人物道金斯及其 1976 年《自私的基因》，指出其走红是因契合 20 世纪末的竞争个人主义风气，并依托进化心理学。"},
+      {"n": 3, "w": "反转", "s": "a", "d": "先顺着对方推演“资源竞争→自私与战争”看似合乎逻辑，末句急转直下：这一切赖以成立的前提——史前生活是绝望厮杀——其实是错的。"},
+      {"n": 4, "w": "证据", "s": "t", "d": "搬出人口估算：1.5 万年前欧洲仅 2.9 万人、全球不到 50 万，极低密度意味着狩猎采集者无需恶性竞争或发动战争。"},
+      {"n": 5, "w": "证据", "s": "t", "d": "引入人类学家 Bruce Knauft 对当代狩猎采集部落的观察：政治与两性极端平等，不囤积私产，有道德义务分享并防止地位分化。"},
+      {"n": 6, "w": "例证", "s": "t", "d": "以南非 !Kung 人具象展开：猎前换箭把荣誉归箭主、放逐霸道者、男性不支配女性，女性拥有选婚、工作与子女监护的高度自主权。"},
+      {"n": 7, "w": "推论", "s": "t", "d": "这类平等社会直到几千年前农业兴起前都是常态；因此进化绝不可能筛选出战争、种族主义与男权——自私者反会被流放淘汰。"},
+      {"n": 8, "w": "结论", "s": "t", "d": "顺势得出第一阶段结论：合作、平等、利他与和平才是持续数万年的人类固有天性，至今仍在我们体内占强。"},
+      {"n": 9, "w": "转折", "s": "g", "d": "自问自答：若史前不残酷，现代人为何这么自私？给出方向（环境与心理因素），并引猿猴栖息地遭破坏后变暴力等级化的动物研究作类比。"},
+      {"n": 10, "w": "收尾", "s": "t", "d": "作者亮明个人见解（I believe）：农业与定居终结了狩猎采集，在部分人群中触发了个体感与割裂感，从而催生新自私、等级制与战争——它太年轻，算不上进化适应。"}
+    ],
+    "terms": [
+      {
+        "k": "evolutionary psychology",
+        "en": "进化心理学",
+        "d": "认为人类当代心理特质是在史前“进化适应环境（EEA）”中为生存竞争筛选定型的学科视角，本文前 3 段以此作为批驳靶子。"
+      },
+      {
+        "k": "egalitarianism",
+        "en": "平等主义",
+        "d": "第 5、8 段高频核心词，指政治权力与两性地位的高度均等，通过不囤私产、强制分享与防止地位差距来维持。"
+      },
+      {
+        "k": "ostracise",
+        "en": "排斥；放逐出群体",
+        "d": "狩猎采集部落惩罚过度专横者（domineering）或自私者的终极手段，直接切断个体生存保障，反过来证明自私在史前没有进化优势。"
+      }
+    ],
+    "echo": {
+      "neg": "长期以来人们普遍认为人类本质自私……如果我们表现得善良，<b>只是因为我们设法压制并超越了与生俱来的自私与残暴</b>。（第 1 段）",
+      "pos": "合作、平等、利他与和平才是人类的固有天性……这些负面特质出现得如此晚近，<b>以至于根本无法用适应性或进化论来解释</b>。（第 8、10 段）",
+      "note": "第 1 段把“自私”说成先天本能、把“善良”说成后天克制；第 8–10 段彻底倒转因果：把“合作利他”还原成先天本能，把“自私残暴”定性为农业定居后的后天异化。"
+    },
+    "why": [
+      {
+        "t": "第 1 段：全段只有一个“普遍假设”壳子，后面全是生猛的负面描述",
+        "p": "第 1 段第 1 句写完 <em>There has long been a general assumption</em> 后，第 2–4 句连用三个 <em>We're... / If we are...</em>，语气极其肯定，极易让读者误以为作者在自述人性本恶（导致 Q27 错选 D）。"
+      },
+      {
+        "t": "第 9–10 段：用动物研究与“某些群体”做跨类比，专设比较级陷阱",
+        "p": "第 9 段只说动物栖息地被破坏会变暴力（考 Q40 的 NO），第 10 段只说农业时代部分群体发生心理变化（考 Q39 的 NG）。如果没盯住时态和比较对象，极易把两段揉在一起判成“某些现代文化更自私”。"
+      }
+    ],
+    "side": "<b>本篇与上一篇（剑 19 T3 P3）放一起看，进步非常明显：</b><br>昨天你面对 4 道单选题无从下手（0/4），今天在被打断分心的情况下单选题拿到 <b>3/4</b>，说明你已经开始从“找名词”转向“顺着论证目的选答案”。接下来只要把“首段归属标记（靶子 vs 立场）”和“分心后 3 秒重检否定词/空前词”固定成习惯，P3 就可以稳在 11–12 分区间。",
+    "end": "一篇结构极其对称的“破立型”议论文：1–3 段立靶子（自私基因），4–8 段用人口学与人类学拆靶子（无私共生），9–10 段用生态心理学与农耕转型解释现代自私的来源。脉络抓稳，全篇几乎没有生僻长难句。"
+  },
+  "lexicon": {
+    "assumption": "n. 假设；假定",
+    "essentially": "adv. 本质上；根本上",
+    "ruthless": "adj. 无情的；残酷的",
+    "impulse": "n. 冲动；驱动力",
+    "accumulate": "v. 积累；积聚",
+    "ulterior": "adj. 别有用心的；隐秘的（ulterior motives）",
+    "transcend": "v. 超越；胜过",
+    "innate": "adj. 天生的；固有的",
+    "brutality": "n. 残暴；野蛮",
+    "bleak": "adj. 阴郁的；悲观无望的",
+    "justify": "v. 为……辩护；证明……合理",
+    "individualistic": "adj. 个人主义的",
+    "ethos": "n. 社会风气；精神气质",
+    "prevalent": "adj. 盛行的；普遍存在的",
+    "theorise": "v. 提出理论；推论",
+    "rival": "adj./n. 竞争的；对手",
+    "sparsely": "adv. 稀疏地（sparsely populated）",
+    "density": "n. 密度",
+    "contemporary": "adj. 当代的；同时代的",
+    "egalitarianism": "n. 平等主义",
+    "ethical": "adj. 道德的；伦理的",
+    "obligation": "n. 义务；责任",
+    "disparity": "n. 差距；差异；悬殊",
+    "acclaim": "n. 赞誉；称赞",
+    "domineering": "adj. 专横的；盛气凌人的",
+    "ostracise": "v. 排斥；孤立；放逐",
+    "exile": "v./n. 流放；放逐",
+    "dictate": "v. 支配；命令；规定",
+    "autonomy": "n. 自主权；自治",
+    "custody": "n. 监护权；抚养权",
+    "altruism": "n. 利他主义；无私",
+    "presumably": "adv. 据推测；大概",
+    "primate": "n. 灵长类动物",
+    "disrupt": "v. 破坏；扰乱",
+    "hierarchical": "adj. 等级森严的；分层的",
+    "advent": "n. 到来；兴起",
+    "separateness": "n. 割裂感；分离感",
+    "patriarchy": "n. 父权制",
+    "feasible": "adj. 可行的；行得通的",
+    "adaptive": "adj. 适应性的"
+  }
+}

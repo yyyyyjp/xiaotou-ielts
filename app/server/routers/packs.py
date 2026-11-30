@@ -70,40 +70,121 @@ def reload_packs():
     return {"loaded": len(packs), "ids": sorted(packs), "errors": loader.errors()}
 
 
+class ImportDeckItem(BaseModel):
+    word: str = ""
+    sentence: str = ""
+    translation: str = ""
+    meaning: str = ""
+    pos: str = ""
+    phonetic: str = ""
+    audio: str = ""
+    audioStart: float | None = None
+    audioEnd: float | None = None
+    speaker: str = ""
+    answers: list[str] = Field(default_factory=list)
+
+
 class ImportText(BaseModel):
     name: str = ""
-    text: str = Field(min_length=1, max_length=200_000)
+    text: str = Field(default="", max_length=400_000)
     book: str = "自定义"
+    note: str = ""
+    audio: str = ""
+    items: list[ImportDeckItem] = Field(default_factory=list)
 
 
 @router.post("/packs/import")
 def import_text(req: ImportText):
-    """把粘贴的词表/例句文本变成 deck 内容包，落盘为 JSON。"""
-    rows = parser.parse_text(req.text)
-    if not rows:
-        raise HTTPException(400, "没有解析出任何条目，检查每行是否有英文句子")
+    """导入听力高频词书（文本/CSV/内联挖空）或剑雅原声听力包（含时间戳音频），落盘为 deck JSON。"""
+    deck_items: list[DeckItem] = []
 
-    items = [
-        DeckItem(
-            word=(r["answers"][0] if r["answers"] else ""),
-            sentence=r["text"],
-            translation=r["translation"],
-            meaning=r["meaning"],
-            answers=r["answers"],
-        )
-        for r in rows
-    ]
+    if req.items:
+        for raw in req.items:
+            sentence = (raw.sentence or "").strip()
+            answers = [a.strip() for a in raw.answers if a and a.strip()]
+            word = (raw.word or (answers[0] if answers else "")).strip()
+            if not sentence and not word:
+                continue
+            deck_items.append(
+                DeckItem(
+                    word=word,
+                    sentence=sentence,
+                    translation=(raw.translation or "").strip(),
+                    meaning=(raw.meaning or "").strip(),
+                    pos=(raw.pos or "").strip(),
+                    phonetic=(raw.phonetic or "").strip(),
+                    audio=(raw.audio or req.audio or "").strip(),
+                    audioStart=raw.audioStart,
+                    audioEnd=raw.audioEnd,
+                    speaker=(raw.speaker or "").strip(),
+                    answers=answers or ([word] if word else []),
+                )
+            )
+    elif req.text.strip():
+        rows = parser.parse_text(req.text)
+        for r in rows:
+            deck_items.append(
+                DeckItem(
+                    word=(r["answers"][0] if r["answers"] else ""),
+                    sentence=r["text"],
+                    translation=r["translation"],
+                    meaning=r["meaning"],
+                    audio=(req.audio or "").strip(),
+                    answers=r["answers"],
+                )
+            )
+
+    if not deck_items:
+        raise HTTPException(400, "没有解析出任何条目，请检查每行是否有英文句子或词条")
+
     pack_id = loader.next_custom_id("deck")
     name = req.name.strip() or f"导入 {pack_id}"
+    note = req.note.strip() or ("原声精听听力包" if any(it.audio for it in deck_items) else "由文本导入生成")
     doc = Pack(
         id=pack_id,
         kind="deck",
         origin="custom",
-        meta=PackMeta(book=req.book, title=name, note="由文本导入生成"),
-        items=items,
+        meta=PackMeta(book=req.book.strip() or "自定义", title=name, note=note),
+        items=deck_items,
     )
     path = loader.save(doc)
-    return {"id": pack_id, "name": name, "count": len(items), "file": path.name}
+    return {"id": pack_id, "name": name, "count": len(deck_items), "file": path.name}
+
+
+class ImportJsonPacksIn(BaseModel):
+    packs: list[dict] = Field(min_length=1, max_length=50)
+    recordHistory: bool = True
+
+
+@router.post("/packs/import-json")
+def import_json_packs(req: ImportJsonPacksIn):
+    """一键批量导入完整内容包 JSON（含原文、题目、作答、复盘与结构分析），落盘并热加载。"""
+    imported: list[dict] = []
+    for raw in req.packs:
+        if not isinstance(raw, dict):
+            continue
+        data = dict(raw)
+        if not data.get("id"):
+            raise HTTPException(400, "内容包缺少有效的 id 字段")
+        data["origin"] = "custom"
+        try:
+            doc = Pack.model_validate(data)
+        except Exception as exc:
+            raise HTTPException(400, f"内容包 {data.get('id')} 校验失败：{exc}") from exc
+
+        exists = loader.get(doc.id) is not None
+        loader.save(doc)
+        imported.append(
+            {
+                "id": doc.id,
+                "title": doc.meta.title or doc.id,
+                "exists": exists,
+                "hasReview": bool(doc.review),
+                "hasGuide": bool(doc.guide),
+                "historyRecorded": False,
+            }
+        )
+    return {"ok": True, "count": len(imported), "imported": imported}
 
 
 @router.delete("/packs/{pack_id}")

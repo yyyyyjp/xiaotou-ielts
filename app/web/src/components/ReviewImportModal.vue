@@ -10,13 +10,18 @@ import {
   ingestExportFiles,
   type ExportPassageEntry,
 } from '../utils/exportDataset'
+import {
+  parsePackBundleFiles,
+  type BundlePackItem,
+  type StandaloneAnalysisItem,
+} from '../utils/packBundle'
 import AppButton from './AppButton.vue'
 import Icon from './Icon.vue'
 import Segmented from './Segmented.vue'
 
 const props = defineProps<{
   open: boolean
-  initialMode?: 'export' | 'existing'
+  initialMode?: 'bundle' | 'export' | 'existing'
   initialPackId?: string
   packs?: PackSummary[]
 }>()
@@ -26,9 +31,15 @@ const emit = defineEmits<{
   (event: 'imported', packId: string): void
 }>()
 
-const mode = ref<'export' | 'existing'>(props.initialMode ?? 'export')
+const mode = ref<'bundle' | 'export' | 'existing'>(props.initialMode ?? 'bundle')
 const localPacks = ref<PackSummary[]>([])
 const targetPackId = ref(props.initialPackId ?? '')
+
+const bundleFileInput = ref<HTMLInputElement | null>(null)
+const bundlePacks = ref<BundlePackItem[]>([])
+const bundleStandalone = ref<StandaloneAnalysisItem[]>([])
+const bundleErrors = ref<string[]>([])
+const bundleDragging = ref(false)
 
 const folderInput = ref<HTMLInputElement | null>(null)
 const filesInput = ref<HTMLInputElement | null>(null)
@@ -93,8 +104,15 @@ const datasetComplete = computed(() => {
   return Boolean(ds && ds.hasPassages && ds.hasAttempts && ds.hasQuestions && ds.hasGroups)
 })
 
+const bundleTotalCount = computed(
+  () => bundlePacks.value.length + bundleStandalone.value.length,
+)
+
 const canSubmit = computed(() => {
   if (saving.value) return false
+  if (mode.value === 'bundle') {
+    return bundleTotalCount.value > 0
+  }
   if (mode.value === 'export') {
     if (!selectedEntry.value || !selectedAttempt.value) return false
     if (analysisText.value.trim() && previewError.value) return false
@@ -122,7 +140,7 @@ watch(
   () => props.open,
   async (isOpen) => {
     if (!isOpen) return
-    mode.value = props.initialMode ?? 'export'
+    mode.value = props.initialMode ?? 'bundle'
     previewError.value = ''
     preview.value = null
     await ensurePacks()
@@ -179,6 +197,11 @@ function schedulePreview(): void {
   window.clearTimeout(previewTimer)
   previewError.value = ''
 
+  if (mode.value === 'bundle') {
+    preview.value = null
+    previewLoading.value = false
+    return
+  }
   if (mode.value === 'existing' && !analysisText.value.trim()) {
     preview.value = null
     previewLoading.value = false
@@ -227,6 +250,44 @@ async function runPreview(): Promise<void> {
   } finally {
     if (seq === previewSeq) previewLoading.value = false
   }
+}
+
+async function handleBundleFiles(files: FileList | null): Promise<void> {
+  if (!files || files.length === 0) return
+  readingFiles.value = true
+  previewError.value = ''
+  try {
+    const res = await parsePackBundleFiles(files)
+    // 与已选列表合并（同 id 覆盖）
+    const byId = new Map<string, BundlePackItem>(bundlePacks.value.map((p) => [p.id, p]))
+    for (const p of res.packs) byId.set(p.id, p)
+    bundlePacks.value = Array.from(byId.values())
+
+    const anaMap = new Map<string, StandaloneAnalysisItem>(
+      bundleStandalone.value.map((a) => [a.packId, a]),
+    )
+    for (const a of res.standaloneAnalyses) {
+      if (!byId.has(a.packId)) anaMap.set(a.packId, a)
+    }
+    bundleStandalone.value = Array.from(anaMap.values())
+    bundleErrors.value = res.errors
+  } catch (err) {
+    previewError.value = err instanceof Error ? err.message : t('toast.loadFailed')
+  } finally {
+    readingFiles.value = false
+  }
+}
+
+function onBundleDrop(event: DragEvent): void {
+  bundleDragging.value = false
+  void handleBundleFiles(event.dataTransfer?.files ?? null)
+}
+
+function clearBundle(): void {
+  bundlePacks.value = []
+  bundleStandalone.value = []
+  bundleErrors.value = []
+  previewError.value = ''
 }
 
 async function handleFiles(files: FileList | null): Promise<void> {
@@ -297,8 +358,32 @@ async function copyPrompt(): Promise<void> {
 async function submit(): Promise<void> {
   if (!canSubmit.value) return
   saving.value = true
+  previewError.value = ''
   try {
-    if (mode.value === 'export') {
+    if (mode.value === 'bundle') {
+      let firstImportedId = ''
+      let totalImported = 0
+      if (bundlePacks.value.length) {
+        const res = await api.packImportJson({
+          packs: bundlePacks.value.map((p) => p.raw),
+          recordHistory: recordHistory.value,
+        })
+        totalImported += res.count
+        if (res.imported.length) firstImportedId = res.imported[0].id
+      }
+      for (const ana of bundleStandalone.value) {
+        const res = await api.packUpdateAnalysis(ana.packId, {
+          analysisText: ana.rawText,
+          keepLexicon: true,
+          dryRun: false,
+        })
+        totalImported += 1
+        if (!firstImportedId) firstImportedId = res.id
+      }
+      toast(t('import.bundleSuccess', { n: totalImported }))
+      clearBundle()
+      emit('imported', firstImportedId)
+    } else if (mode.value === 'export') {
       const payload = buildExportPayload(false)
       if (!payload) return
       const res = await api.packImportFromExport(payload)
@@ -364,6 +449,7 @@ onBeforeUnmount(() => {
           <Segmented
             v-model="mode"
             :options="[
+              { value: 'bundle', label: t('import.mode.bundle') },
               { value: 'export', label: t('import.mode.export') },
               { value: 'existing', label: t('import.mode.existing') },
             ]"
@@ -371,8 +457,90 @@ onBeforeUnmount(() => {
         </header>
 
         <div class="m-body">
+          <!-- 模式零：一键导入 JSON / ZIP 内容包（支持单篇、多篇与自动合并复盘） -->
+          <template v-if="mode === 'bundle'">
+            <section class="step">
+              <div class="step-head">
+                <span class="step-label">{{ t('import.bundleStep') }}</span>
+                <div class="file-btns">
+                  <AppButton
+                    v-if="bundleTotalCount > 0"
+                    size="sm"
+                    variant="ghost"
+                    @click="clearBundle"
+                  >
+                    {{ t('import.clearFiles') }}
+                  </AppButton>
+                  <AppButton size="sm" variant="outline" @click="bundleFileInput?.click()">
+                    <Icon name="upload" :size="14" />
+                    {{ t('import.bundlePick') }}
+                  </AppButton>
+                </div>
+              </div>
+
+              <input
+                ref="bundleFileInput"
+                type="file"
+                accept=".json,.zip"
+                multiple
+                hidden
+                @change="
+                  handleBundleFiles(($event.target as HTMLInputElement).files);
+                  ($event.target as HTMLInputElement).value = ''
+                "
+              />
+
+              <div
+                class="dropzone"
+                :class="{ dragging: bundleDragging, ready: bundleTotalCount > 0 }"
+                @dragover.prevent="bundleDragging = true"
+                @dragleave.prevent="bundleDragging = false"
+                @drop.prevent="onBundleDrop"
+              >
+                <p class="drop-hint">{{ t('import.bundleDropHint') }}</p>
+              </div>
+
+              <div v-if="bundlePacks.length" class="callout ok">
+                <div class="pv-top">
+                  <span class="pv-tag">{{ t('import.bundleReady', { n: bundlePacks.length }) }}</span>
+                </div>
+                <div class="bundle-list">
+                  <div v-for="bp in bundlePacks" :key="bp.id" class="bundle-row">
+                    <div class="bundle-main">
+                      <span class="pv-id mono">{{ bp.id }}</span>
+                      <span class="bundle-title serif">{{ bp.title }}</span>
+                      <span v-if="bp.label" class="bundle-meta">{{ bp.label }}</span>
+                    </div>
+                    <div class="bundle-badges">
+                      <span v-if="bp.scoreText" class="mini-pill num">{{ bp.scoreText }}</span>
+                      <span v-if="bp.hasReview" class="mini-pill rev">{{ t('read.reviewReady') }}</span>
+                      <span v-if="bp.hasGuide" class="mini-pill rev">{{ t('reader.tab.guide') }}</span>
+                      <span v-if="bp.mergedAnalysis" class="mini-pill rev">{{ t('import.bundleMerged') }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div v-if="bundleStandalone.length" class="callout warn-box">
+                {{
+                  t('import.bundleStandaloneWarn', {
+                    files: bundleStandalone.map((a) => a.fileName).join('、'),
+                  })
+                }}
+              </div>
+
+              <div v-if="bundleErrors.length" class="callout bad">
+                <div v-for="(err, idx) in bundleErrors" :key="idx">{{ err }}</div>
+              </div>
+
+              <div v-if="previewError" class="callout bad">
+                {{ previewError }}
+              </div>
+            </section>
+          </template>
+
           <!-- 模式一：从 idictation 导出的 4 个 JSONL 新建/合并整篇 -->
-          <template v-if="mode === 'export'">
+          <template v-else-if="mode === 'export'">
             <section class="step">
               <div class="step-head">
                 <span class="step-label">{{ t('import.stepFiles') }}</span>
@@ -526,7 +694,7 @@ onBeforeUnmount(() => {
           </template>
 
           <!-- 通用：粘贴或上传 AI 复盘 JSON -->
-          <section v-if="mode === 'existing' || exportDataset" class="step">
+          <section v-if="mode === 'existing' || (mode === 'export' && exportDataset)" class="step">
             <div class="step-head">
               <span class="step-label">
                 {{ mode === 'export' ? t('import.stepAnalysis') : t('import.stepExistingAnalysis') }}
@@ -615,7 +783,7 @@ onBeforeUnmount(() => {
         </div>
 
         <footer class="m-foot">
-          <label v-if="mode === 'export'" class="chk">
+          <label v-if="mode === 'export' || mode === 'bundle'" class="chk">
             <input v-model="recordHistory" type="checkbox" />
             <span>{{ t('import.recordHistory') }}</span>
           </label>
@@ -627,9 +795,11 @@ onBeforeUnmount(() => {
               {{
                 saving
                   ? t('import.importing')
-                  : mode === 'export'
-                    ? t('import.submitExport')
-                    : t('import.submitExisting')
+                  : mode === 'bundle'
+                    ? t('import.bundleSubmit', { n: bundleTotalCount })
+                    : mode === 'export'
+                      ? t('import.submitExport')
+                      : t('import.submitExisting')
               }}
             </AppButton>
           </div>
@@ -925,6 +1095,54 @@ onBeforeUnmount(() => {
   border-color: var(--bad-line);
   background: var(--bad-bg);
   color: var(--bad);
+}
+
+.callout.warn-box {
+  border-color: var(--band-a-line);
+  background: var(--band-a-bg);
+  color: var(--band-a-fg);
+}
+
+.bundle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.bundle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 0.5px solid var(--line-hair);
+  border-radius: var(--radius-md);
+  background: var(--bg-raise);
+}
+
+.bundle-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.bundle-title {
+  color: var(--fg);
+  font-size: var(--text-sm);
+}
+
+.bundle-meta {
+  color: var(--fg-3);
+  font-size: var(--text-xs);
+}
+
+.bundle-badges {
+  display: flex;
+  flex-shrink: 0;
+  gap: 6px;
 }
 
 .pv-top {

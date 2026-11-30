@@ -40,6 +40,10 @@ export const paths = {
     '<path d="M6.5 19h11a4.5 4.5 0 0 0 .7-8.95A6 6 0 0 0 6.3 9.2 4 4 0 0 0 6.5 19z"/>',
   download:
     '<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/>',
+  notebook:
+    '<path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M9 3v18"/><path d="M12.5 8h4M12.5 12h4"/>',
+  pin: '<path d="M12 17v5"/><path d="M9 4h6l-1 5 3 3v2H7v-2l3-3z"/>',
+  edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
 } as const
 
 export type IconName = keyof typeof paths

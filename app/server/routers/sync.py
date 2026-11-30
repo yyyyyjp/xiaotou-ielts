@@ -51,6 +51,7 @@ class SyncCursor(BaseModel):
     sessions: int = 0
     attempts: int = 0
     packs: int = 0
+    notes: int = 0
 
 
 class VocabSyncItem(BaseModel):
@@ -103,10 +104,28 @@ class AttemptSyncItem(BaseModel):
     createdAt: int = 0
 
 
+class NoteSyncItem(BaseModel):
+    id: str
+    excerpt: str = ""
+    content: str = ""
+    tags: list[str] = Field(default_factory=list)
+    context: str = ""
+    contextZh: str = ""
+    source: str = ""
+    packId: str = ""
+    sentenceId: str = ""
+    para: int = 0
+    pinned: bool = False
+    createdAt: int = 0
+    updatedAt: int = 0
+    deletedAt: int = 0
+
+
 class SyncPushPayload(BaseModel):
     vocab: list[VocabSyncItem] = Field(default_factory=list)
     sessions: list[SessionSyncItem] = Field(default_factory=list)
     attempts: list[AttemptSyncItem] = Field(default_factory=list)
+    notes: list[NoteSyncItem] = Field(default_factory=list)
 
 
 class SyncRequest(BaseModel):
@@ -280,6 +299,84 @@ def _apply_attempt_item(item: AttemptSyncItem, server_now: int) -> bool:
     return True
 
 
+def _apply_note_item(item: NoteSyncItem, server_now: int) -> bool:
+    nid = (item.id or "").strip()
+    if not nid:
+        return False
+    inc_updated = item.updatedAt or server_now
+    inc_created = item.createdAt or inc_updated
+    clean_tags = list(dict.fromkeys(t.strip() for t in item.tags if t and t.strip()))
+    row = db.one("SELECT * FROM notes WHERE id=?", (nid,))
+    if not row:
+        db.execute(
+            "INSERT INTO notes(id,excerpt,content,tags,context,context_zh,source,pack_id,"
+            "sentence_id,para,pinned,created_at,updated_at,deleted_at)"
+            " VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (
+                nid,
+                item.excerpt,
+                item.content,
+                jdump(clean_tags),
+                item.context,
+                item.contextZh,
+                item.source,
+                item.packId,
+                item.sentenceId,
+                max(0, item.para),
+                1 if item.pinned else 0,
+                inc_created,
+                max(inc_updated, server_now),
+                item.deletedAt or 0,
+            ),
+        )
+        return True
+    if inc_updated >= (row["updated_at"] or 0):
+        db.execute(
+            "UPDATE notes SET excerpt=?,content=?,tags=?,context=?,context_zh=?,source=?,"
+            "pack_id=?,sentence_id=?,para=?,pinned=?,updated_at=?,deleted_at=? WHERE id=?",
+            (
+                item.excerpt,
+                item.content,
+                jdump(clean_tags),
+                item.context,
+                item.contextZh,
+                item.source,
+                item.packId,
+                item.sentenceId,
+                max(0, item.para),
+                1 if item.pinned else 0,
+                max(inc_updated, server_now),
+                item.deletedAt or 0,
+                nid,
+            ),
+        )
+        return True
+    return False
+
+
+def _note_out(r) -> dict:
+    try:
+        tags = json.loads(r["tags"] or "[]")
+    except Exception:
+        tags = []
+    return {
+        "id": r["id"],
+        "excerpt": r["excerpt"] or "",
+        "content": r["content"] or "",
+        "tags": tags if isinstance(tags, list) else [],
+        "context": r["context"] or "",
+        "contextZh": r["context_zh"] or "",
+        "source": r["source"] or "",
+        "packId": r["pack_id"] or "",
+        "sentenceId": r["sentence_id"] or "",
+        "para": int(r["para"] or 0),
+        "pinned": bool(r["pinned"]),
+        "createdAt": int(r["created_at"] or 0),
+        "updatedAt": int(r["updated_at"] or 0),
+        "deletedAt": int(r["deleted_at"] or 0),
+    }
+
+
 def _session_out(r) -> dict:
     meta_raw = r["meta"] or "{}"
     try:
@@ -335,6 +432,7 @@ def sync_endpoint(
     pushed_vocab = sum(1 for it in req.push.vocab if _apply_vocab_item(it, now))
     pushed_sessions = sum(1 for it in req.push.sessions if _apply_session_item(it, now))
     pushed_attempts = sum(1 for it in req.push.attempts if _apply_attempt_item(it, now))
+    pushed_notes = sum(1 for it in req.push.notes if _apply_note_item(it, now))
 
     # 增量拉取（注意：为防止同一秒内的并发写入漏拉，若无新记录则保持原游标）
     v_rows = db.query(
@@ -348,6 +446,10 @@ def sync_endpoint(
     a_rows = db.query(
         "SELECT * FROM attempts WHERE id > ? ORDER BY id ASC LIMIT ?",
         (req.cursor.attempts, PULL_ATTEMPTS_LIMIT + 1),
+    )
+    n_rows = db.query(
+        "SELECT * FROM notes WHERE updated_at > ? ORDER BY updated_at ASC, id ASC",
+        (req.cursor.notes,),
     )
     has_more_attempts = len(a_rows) > PULL_ATTEMPTS_LIMIT
     if has_more_attempts:
@@ -368,6 +470,7 @@ def sync_endpoint(
         "sessions": max([req.cursor.sessions] + [int(r["updated_at"] or 0) for r in s_rows]),
         "attempts": max([req.cursor.attempts] + [int(r["id"]) for r in a_rows]),
         "packs": max_pack_mtime,
+        "notes": max([req.cursor.notes] + [int(r["updated_at"] or 0) for r in n_rows]),
     }
 
     return {
@@ -378,11 +481,13 @@ def sync_endpoint(
             "vocab": pushed_vocab,
             "sessions": pushed_sessions,
             "attempts": pushed_attempts,
+            "notes": pushed_notes,
         },
         "pull": {
             "vocab": [row_out(r) for r in v_rows],
             "sessions": [_session_out(r) for r in s_rows],
             "attempts": [_attempt_out(r) for r in a_rows],
+            "notes": [_note_out(r) for r in n_rows],
             "packs": changed_packs,
             "allPackIds": sorted(all_packs.keys()),
             "hasMore": has_more_attempts,
@@ -396,17 +501,19 @@ def export_full_snapshot(
     authorization: str | None = Header(default=None),
     x_sync_token: str | None = Header(default=None),
 ):
-    """导出全量学习状态快照（生词本 + 会话 + 作答事件），用于跨端迁移与离线兜底备份。"""
+    """导出全量学习状态快照（生词本 + 笔记本 + 会话 + 作答事件），用于跨端迁移与离线兜底备份。"""
     verify_sync_token(authorization, x_sync_token)
     v_rows = db.query("SELECT * FROM vocab ORDER BY id ASC")
     s_rows = db.query("SELECT * FROM sessions ORDER BY started_at ASC")
     a_rows = db.query("SELECT * FROM attempts ORDER BY id ASC")
+    n_rows = db.query("SELECT * FROM notes ORDER BY created_at ASC")
     return {
-        "schemaVersion": 2,
+        "schemaVersion": 3,
         "exportedAt": db.now(),
         "vocab": [row_out(r) for r in v_rows],
         "sessions": [_session_out(r) for r in s_rows],
         "attempts": [_attempt_out(r) for r in a_rows],
+        "notes": [_note_out(r) for r in n_rows],
     }
 
 
@@ -422,8 +529,10 @@ def import_full_snapshot(
     vocab_in = [VocabSyncItem.model_validate(x) for x in (payload.get("vocab") or [])]
     sessions_in = [SessionSyncItem.model_validate(x) for x in (payload.get("sessions") or [])]
     attempts_in = [AttemptSyncItem.model_validate(x) for x in (payload.get("attempts") or [])]
+    notes_in = [NoteSyncItem.model_validate(x) for x in (payload.get("notes") or [])]
 
     v_n = sum(1 for it in vocab_in if _apply_vocab_item(it, now))
     s_n = sum(1 for it in sessions_in if _apply_session_item(it, now))
     a_n = sum(1 for it in attempts_in if _apply_attempt_item(it, now))
-    return {"ok": True, "merged": {"vocab": v_n, "sessions": s_n, "attempts": a_n}}
+    n_n = sum(1 for it in notes_in if _apply_note_item(it, now))
+    return {"ok": True, "merged": {"vocab": v_n, "sessions": s_n, "attempts": a_n, "notes": n_n}}

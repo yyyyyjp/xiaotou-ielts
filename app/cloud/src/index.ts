@@ -27,6 +27,14 @@ import {
   summarizeAnalysis,
   validateAnalysis,
 } from './packImporter'
+import {
+  DEFAULT_VOICE,
+  handleAudioUploadRequest,
+  handleTtsAudioRequest,
+  listVoicesPayload,
+  parseDeckText,
+  serveR2Audio,
+} from './tts'
 
 export interface Env {
   ASSETS: Fetcher
@@ -36,10 +44,13 @@ export interface Env {
   GITHUB_CLIENT_SECRET?: string
   JWT_SECRET?: string
   ADMIN_GITHUB_LOGIN?: string
+  MIMO_API_KEY?: string
+  MIMO_BASE_URL?: string
 }
 
 const VALID_STATES = new Set(['new', 'learning', 'review', 'suspended'])
 const ADMIN_USER_ID = 'u_admin'
+const PUBLIC_USER_ID = '__public__'
 
 function json(data: unknown, status = 200, extraHeaders: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(data), {
@@ -53,6 +64,11 @@ function json(data: unknown, status = 200, extraHeaders: Record<string, string> 
 
 function nowSec(): number {
   return Math.floor(Date.now() / 1000)
+}
+
+function safeNum(val: unknown, fallback = 0): number {
+  const n = Number(val)
+  return Number.isFinite(n) ? n : fallback
 }
 
 function withCors(req: Request, res: Response): Response {
@@ -277,7 +293,8 @@ async function applySessionItem(
   const rawEnded = item.endedAt ?? item.ended_at
   const rawStarted = item.startedAt ?? item.started_at
   const rawUpdated = item.updatedAt ?? item.updated_at
-  const incUpdated = Number(rawUpdated ?? rawEnded ?? rawStarted ?? serverNow)
+  const incUpdated = safeNum(rawUpdated ?? rawEnded ?? rawStarted, serverNow)
+  const endedNum = rawEnded != null && rawEnded !== '' ? safeNum(rawEnded, serverNow) : null
   const row = await db
     .prepare('SELECT * FROM sessions WHERE user_id=? AND id=?')
     .bind(userId, id)
@@ -295,28 +312,28 @@ async function applySessionItem(
         String(item.kind ?? ''),
         String(item.packId ?? item.pack_id ?? ''),
         String(item.mode ?? ''),
-        Number(item.planned ?? 0),
-        Number(item.answered ?? 0),
-        Number(item.correct ?? 0),
+        safeNum(item.planned, 0),
+        safeNum(item.answered, 0),
+        safeNum(item.correct, 0),
         metaStr,
-        Number(rawStarted ?? serverNow),
-        rawEnded != null ? Number(rawEnded) : null,
+        safeNum(rawStarted, serverNow),
+        endedNum,
         Math.max(incUpdated, serverNow),
       )
       .run()
     return true
   }
 
-  if (incUpdated >= Number(row.updated_at ?? 0) || (rawEnded != null && row.ended_at == null)) {
+  if (incUpdated >= safeNum(row.updated_at, 0) || (endedNum != null && row.ended_at == null)) {
     await db
       .prepare(
         'UPDATE sessions SET answered=?,correct=?,meta=?,ended_at=?,updated_at=? WHERE user_id=? AND id=?',
       )
       .bind(
-        Math.max(Number(row.answered ?? 0), Number(item.answered ?? 0)),
-        Math.max(Number(row.correct ?? 0), Number(item.correct ?? 0)),
+        Math.max(safeNum(row.answered, 0), safeNum(item.answered, 0)),
+        Math.max(safeNum(row.correct, 0), safeNum(item.correct, 0)),
         metaStr,
-        rawEnded != null ? Number(rawEnded) : row.ended_at,
+        endedNum != null ? endedNum : (row.ended_at ?? null),
         Math.max(incUpdated, serverNow),
         userId,
         id,
@@ -358,6 +375,99 @@ async function applyAttemptItem(
     )
     .run()
   return (res.meta?.changes ?? 0) > 0
+}
+
+function noteRowOut(r: Record<string, unknown>) {
+  return {
+    id: String(r.id),
+    excerpt: String(r.excerpt ?? ''),
+    content: String(r.content ?? ''),
+    tags: safeJsonParse<string[]>(r.tags, []),
+    context: String(r.context ?? ''),
+    contextZh: String(r.context_zh ?? ''),
+    source: String(r.source ?? ''),
+    packId: String(r.pack_id ?? ''),
+    sentenceId: String(r.sentence_id ?? ''),
+    para: safeNum(r.para, 0),
+    pinned: Boolean(r.pinned),
+    createdAt: safeNum(r.created_at, 0),
+    updatedAt: safeNum(r.updated_at, 0),
+    deletedAt: safeNum(r.deleted_at, 0),
+  }
+}
+
+async function applyNoteItem(
+  db: D1Database,
+  userId: string,
+  item: Record<string, unknown>,
+  serverNow: number,
+): Promise<boolean> {
+  const id = String(item.id ?? '').trim()
+  if (!id) return false
+  const incUpdated = safeNum(item.updatedAt ?? item.updated_at, 0) || serverNow
+  const incCreated = safeNum(item.createdAt ?? item.created_at, 0) || incUpdated
+  const rawTags = Array.isArray(item.tags) ? item.tags.map((t) => String(t).trim()).filter(Boolean) : []
+  const cleanTags = Array.from(new Set(rawTags))
+
+  const row = await db
+    .prepare('SELECT updated_at FROM notes WHERE user_id=? AND id=?')
+    .bind(userId, id)
+    .first<Record<string, unknown>>()
+
+  if (!row) {
+    await db
+      .prepare(
+        'INSERT INTO notes(user_id,id,excerpt,content,tags,context,context_zh,source,pack_id,' +
+          'sentence_id,para,pinned,created_at,updated_at,deleted_at)' +
+          ' VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+      )
+      .bind(
+        userId,
+        id,
+        String(item.excerpt ?? ''),
+        String(item.content ?? ''),
+        JSON.stringify(cleanTags),
+        String(item.context ?? ''),
+        String(item.contextZh ?? item.context_zh ?? ''),
+        String(item.source ?? ''),
+        String(item.packId ?? item.pack_id ?? ''),
+        String(item.sentenceId ?? item.sentence_id ?? ''),
+        Math.max(0, safeNum(item.para, 0)),
+        item.pinned ? 1 : 0,
+        incCreated,
+        Math.max(incUpdated, serverNow),
+        safeNum(item.deletedAt ?? item.deleted_at, 0),
+      )
+      .run()
+    return true
+  }
+
+  if (incUpdated >= safeNum(row.updated_at, 0)) {
+    await db
+      .prepare(
+        'UPDATE notes SET excerpt=?,content=?,tags=?,context=?,context_zh=?,source=?,' +
+          'pack_id=?,sentence_id=?,para=?,pinned=?,updated_at=?,deleted_at=? WHERE user_id=? AND id=?',
+      )
+      .bind(
+        String(item.excerpt ?? ''),
+        String(item.content ?? ''),
+        JSON.stringify(cleanTags),
+        String(item.context ?? ''),
+        String(item.contextZh ?? item.context_zh ?? ''),
+        String(item.source ?? ''),
+        String(item.packId ?? item.pack_id ?? ''),
+        String(item.sentenceId ?? item.sentence_id ?? ''),
+        Math.max(0, safeNum(item.para, 0)),
+        item.pinned ? 1 : 0,
+        Math.max(incUpdated, serverNow),
+        safeNum(item.deletedAt ?? item.deleted_at, 0),
+        userId,
+        id,
+      )
+      .run()
+    return true
+  }
+  return false
 }
 
 async function recordImportedHistory(
@@ -622,11 +732,12 @@ async function handleActivate(req: Request, env: Env): Promise<Response> {
 
 async function handleSync(req: Request, env: Env, user: AuthUser): Promise<Response> {
   const body = (await req.json().catch(() => ({}))) as {
-    cursor?: { vocab?: number; sessions?: number; attempts?: number; packs?: number }
+    cursor?: { vocab?: number; sessions?: number; attempts?: number; packs?: number; notes?: number }
     push?: {
       vocab?: Record<string, unknown>[]
       sessions?: Record<string, unknown>[]
       attempts?: Record<string, unknown>[]
+      notes?: Record<string, unknown>[]
     }
   }
   const cursor = body.cursor ?? {}
@@ -642,8 +753,42 @@ async function handleSync(req: Request, env: Env, user: AuthUser): Promise<Respo
     if (await applySessionItem(env.DB, user.id, it, now)) pushedSessions += 1
   }
   let pushedAttempts = 0
+  const attemptStmts: D1PreparedStatement[] = []
   for (const it of push.attempts ?? []) {
-    if (await applyAttemptItem(env.DB, user.id, it, now)) pushedAttempts += 1
+    if (!it || typeof it !== 'object') continue
+    const clientId = String(it.clientId ?? it.client_id ?? '')
+    const kind = String(it.kind ?? '')
+    if (!clientId || !kind) continue
+    const metaStr = typeof it.meta === 'string' ? it.meta : JSON.stringify(it.meta ?? {})
+    attemptStmts.push(
+      env.DB.prepare(
+        'INSERT OR IGNORE INTO attempts(user_id,client_id,kind,ref,pack_id,session_id,input,expected,correct,duration_ms,meta,created_at)' +
+          ' VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',
+      ).bind(
+        user.id,
+        clientId,
+        kind,
+        String(it.ref ?? ''),
+        String(it.packId ?? it.pack_id ?? ''),
+        String(it.sessionId ?? it.session_id ?? ''),
+        String(it.input ?? ''),
+        String(it.expected ?? ''),
+        it.correct ? 1 : 0,
+        safeNum(it.durationMs ?? it.duration_ms, 0),
+        metaStr,
+        safeNum(it.createdAt ?? it.created_at, 0) || now,
+      ),
+    )
+  }
+  if (attemptStmts.length) {
+    const batchRes = await env.DB.batch(attemptStmts)
+    for (const r of batchRes) {
+      if ((r.meta?.changes ?? 0) > 0) pushedAttempts += 1
+    }
+  }
+  let pushedNotes = 0
+  for (const it of push.notes ?? []) {
+    if (await applyNoteItem(env.DB, user.id, it, now)) pushedNotes += 1
   }
 
   const vRows = (
@@ -670,16 +815,32 @@ async function handleSync(req: Request, env: Env, user: AuthUser): Promise<Respo
   const hasMore = aRowsAll.length > 2000
   const aRows = hasMore ? aRowsAll.slice(0, 2000) : aRowsAll
 
-  const packRows = (
-    await env.DB.prepare('SELECT id, mtime, summary_json FROM packs WHERE user_id=?')
-      .bind(user.id)
+  const nRows = (
+    await env.DB.prepare(
+      'SELECT * FROM notes WHERE user_id=? AND updated_at > ? ORDER BY updated_at ASC, id ASC',
+    )
+      .bind(user.id, Number(cursor.notes ?? 0))
       .all<Record<string, unknown>>()
   ).results
+
+  const rawPackRows = (
+    await env.DB.prepare('SELECT user_id, id, mtime, summary_json FROM packs WHERE user_id IN (?, ?)')
+      .bind(user.id, PUBLIC_USER_ID)
+      .all<Record<string, unknown>>()
+  ).results
+  const mergedPacks = new Map<string, Record<string, unknown>>()
+  for (const p of rawPackRows) {
+    const id = String(p.id)
+    const prev = mergedPacks.get(id)
+    if (!prev || String(p.user_id) === user.id) {
+      mergedPacks.set(id, p)
+    }
+  }
   const packCursor = Number(cursor.packs ?? 0)
   let maxPackMtime = packCursor
   const changedPacks: { id: string; mtime: number; summary: unknown }[] = []
   const allPackIds: string[] = []
-  for (const p of packRows) {
+  for (const p of mergedPacks.values()) {
     const id = String(p.id)
     const mt = Number(p.mtime ?? 0)
     allPackIds.push(id)
@@ -694,13 +855,14 @@ async function handleSync(req: Request, env: Env, user: AuthUser): Promise<Respo
     sessions: Math.max(Number(cursor.sessions ?? 0), ...sRows.map((r) => Number(r.updated_at ?? 0))),
     attempts: Math.max(Number(cursor.attempts ?? 0), ...aRows.map((r) => Number(r.id ?? 0))),
     packs: maxPackMtime,
+    notes: Math.max(Number(cursor.notes ?? 0), ...nRows.map((r) => Number(r.updated_at ?? 0))),
   }
 
   return json({
     ok: true,
     serverTs: now,
     authRequired: true,
-    pushed: { vocab: pushedVocab, sessions: pushedSessions, attempts: pushedAttempts },
+    pushed: { vocab: pushedVocab, sessions: pushedSessions, attempts: pushedAttempts, notes: pushedNotes },
     pull: {
       vocab: vRows.map(vocabRowOut),
       sessions: sRows.map((r) => ({
@@ -730,6 +892,7 @@ async function handleSync(req: Request, env: Env, user: AuthUser): Promise<Respo
         meta: safeJsonParse(r.meta, {}),
         createdAt: Number(r.created_at ?? 0),
       })),
+      notes: nRows.map(noteRowOut),
       packs: changedPacks,
       allPackIds: allPackIds.sort(),
       hasMore,
@@ -777,13 +940,23 @@ async function routeApi(req: Request, env: Env, url: URL): Promise<Response> {
   // 1. 公开接口（健康检查 + 认证流程 + 纯公共离线词典/音频）
   if (path === '/health' && method === 'GET') {
     const coreHead = await env.BUCKET.head('dict/core_dict.json.gz')
+    const mimoEnabled = Boolean((env.MIMO_API_KEY ?? '').trim())
     return json({
       ok: true,
       ts: nowSec(),
       runtime: 'cloudflare-worker',
       authEnabled: true,
       dict: { ready: Boolean(coreHead), coreSize: coreHead?.size ?? 0 },
+      audio: {
+        defaultVoice: DEFAULT_VOICE,
+        provider: mimoEnabled ? 'mimo' : 'browser',
+        mimoEnabled,
+      },
     })
+  }
+
+  if (path === '/voices' && method === 'GET') {
+    return json(listVoicesPayload(env))
   }
 
   if (path === '/auth/me' && method === 'GET') {
@@ -831,29 +1004,14 @@ async function routeApi(req: Request, env: Env, url: URL): Promise<Response> {
     return serveR2Gzip(req, env.BUCKET, `dict/shards/${shardMatch[1]}.json.gz`, 604800)
   }
 
-  const audioMatch = /^\/audio\/([a-zA-Z0-9._-]+)$/.exec(path)
+  const audioMatch = /^\/audio\/((?:uploads\/)?[a-zA-Z0-9._-]+)$/.exec(path)
   if (audioMatch && method === 'GET') {
-    const obj = await env.BUCKET.get(`audio/${audioMatch[1]}`)
-    if (!obj) return json({ detail: '音频未缓存' }, 404)
-    return new Response(obj.body, {
-      status: 200,
-      headers: {
-        'Content-Type': 'audio/mpeg',
-        'Cache-Control': 'public, max-age=31536000, immutable',
-      },
-    })
+    return serveR2Audio(req, env.BUCKET, `audio/${audioMatch[1]}`)
   }
   if (path === '/tts/audio' && method === 'GET') {
-    const text = (url.searchParams.get('text') ?? '').trim()
-    const voice = (url.searchParams.get('voice') ?? 'en-GB-SoniaNeural').trim()
-    const rate = (url.searchParams.get('rate') ?? '-5%').trim()
-    if (!text) return json({ detail: 'missing text' }, 400)
-    const obj = await env.BUCKET.get(`audio/${encodeURIComponent(`${voice}|${rate}|${text}`)}.mp3`)
-    if (!obj) return json({ detail: '云端未缓存此语音，使用浏览器本地朗读' }, 404)
-    return new Response(obj.body, {
-      status: 200,
-      headers: { 'Content-Type': 'audio/mpeg', 'Cache-Control': 'public, max-age=31536000, immutable' },
-    })
+    const authed = await resolveAuthUser(req, env)
+    const isActive = Boolean(authed && authed.status === 'active')
+    return handleTtsAudioRequest(req, env, url, isActive)
   }
 
   // 2. 管理员邀请码管理接口
@@ -939,8 +1097,13 @@ async function routeApi(req: Request, env: Env, url: URL): Promise<Response> {
         .bind(user.id)
         .all<Record<string, unknown>>()
     ).results
+    const n = (
+      await env.DB.prepare('SELECT * FROM notes WHERE user_id=? ORDER BY created_at ASC')
+        .bind(user.id)
+        .all<Record<string, unknown>>()
+    ).results
     return json({
-      schemaVersion: 2,
+      schemaVersion: 3,
       exportedAt: nowSec(),
       vocab: v.map(vocabRowOut),
       sessions: s.map((r) => ({
@@ -970,6 +1133,7 @@ async function routeApi(req: Request, env: Env, url: URL): Promise<Response> {
         meta: safeJsonParse(r.meta, {}),
         createdAt: Number(r.created_at ?? 0),
       })),
+      notes: n.map(noteRowOut),
     })
   }
   if (path === '/sync/import' && method === 'POST') {
@@ -977,26 +1141,270 @@ async function routeApi(req: Request, env: Env, url: URL): Promise<Response> {
       vocab?: Record<string, unknown>[]
       sessions?: Record<string, unknown>[]
       attempts?: Record<string, unknown>[]
+      notes?: Record<string, unknown>[]
     }
     const now = nowSec()
     let vn = 0
     let sn = 0
     let an = 0
+    let nn = 0
     for (const it of payload.vocab ?? []) if (await applyVocabItem(env.DB, user.id, it, now)) vn += 1
     for (const it of payload.sessions ?? []) if (await applySessionItem(env.DB, user.id, it, now)) sn += 1
     for (const it of payload.attempts ?? []) if (await applyAttemptItem(env.DB, user.id, it, now)) an += 1
-    return json({ ok: true, merged: { vocab: vn, sessions: sn, attempts: an } })
+    for (const it of payload.notes ?? []) if (await applyNoteItem(env.DB, user.id, it, now)) nn += 1
+    return json({ ok: true, merged: { vocab: vn, sessions: sn, attempts: an, notes: nn } })
   }
 
-  // ── Packs (Strictly Per-User) ──
+  // ── Audio Upload (Authenticated) ──
+  if (path === '/audio/upload' && method === 'POST') {
+    return handleAudioUploadRequest(req, env, url)
+  }
+
+  // ── Packs (Per-User + Shared Builtin Public Decks) ──
   if (path === '/packs' && method === 'GET') {
     const rows = (
-      await env.DB.prepare('SELECT summary_json FROM packs WHERE user_id=?')
-        .bind(user.id)
-        .all<{ summary_json: string }>()
+      await env.DB.prepare('SELECT user_id, id, summary_json FROM packs WHERE user_id IN (?, ?)')
+        .bind(user.id, PUBLIC_USER_ID)
+        .all<{ user_id: string; id: string; summary_json: string }>()
     ).results
-    const items = rows.map((r) => safeJsonParse(r.summary_json, {})).filter(Boolean)
+    const byId = new Map<string, { user_id: string; summary_json: string }>()
+    for (const r of rows) {
+      const prev = byId.get(r.id)
+      if (!prev || r.user_id === user.id) byId.set(r.id, r)
+    }
+    const items = Array.from(byId.values())
+      .map((r) => safeJsonParse(r.summary_json, {}))
+      .filter(Boolean)
     return json({ items, errors: {} })
+  }
+
+  if (path === '/packs/import' && method === 'POST') {
+    const body = (await req.json().catch(() => ({}))) as {
+      name?: string
+      text?: string
+      book?: string
+      note?: string
+      audio?: string
+      items?: {
+        word?: string
+        sentence?: string
+        translation?: string
+        meaning?: string
+        pos?: string
+        phonetic?: string
+        audio?: string
+        audioStart?: number | null
+        audioEnd?: number | null
+        speaker?: string
+        answers?: string[]
+      }[]
+    }
+
+    const deckItems: Record<string, unknown>[] = []
+    const defaultAudio = String(body.audio ?? '').trim()
+
+    if (Array.isArray(body.items) && body.items.length) {
+      for (const raw of body.items) {
+        const sentence = String(raw.sentence ?? '').trim()
+        const answers = Array.isArray(raw.answers)
+          ? raw.answers.map((a) => String(a).trim()).filter(Boolean)
+          : []
+        const word = String(raw.word ?? answers[0] ?? '').trim()
+        if (!sentence && !word) continue
+        const itemObj: Record<string, unknown> = {
+          word,
+          sentence,
+          translation: String(raw.translation ?? '').trim(),
+          meaning: String(raw.meaning ?? '').trim(),
+          pos: String(raw.pos ?? '').trim(),
+          phonetic: String(raw.phonetic ?? '').trim(),
+          audio: String(raw.audio ?? defaultAudio).trim(),
+          speaker: String(raw.speaker ?? '').trim(),
+          answers: answers.length ? answers : word ? [word] : [],
+        }
+        if (typeof raw.audioStart === 'number' && Number.isFinite(raw.audioStart)) {
+          itemObj.audioStart = raw.audioStart
+        }
+        if (typeof raw.audioEnd === 'number' && Number.isFinite(raw.audioEnd)) {
+          itemObj.audioEnd = raw.audioEnd
+        }
+        deckItems.push(itemObj)
+      }
+    } else if (String(body.text ?? '').trim()) {
+      const parsed = parseDeckText(String(body.text ?? ''))
+      for (const r of parsed) {
+        deckItems.push({
+          word: r.word,
+          sentence: r.sentence,
+          translation: r.translation,
+          meaning: r.meaning,
+          audio: defaultAudio,
+          answers: r.answers,
+        })
+      }
+    }
+
+    if (!deckItems.length) {
+      return json({ detail: '没有解析出任何条目，请检查每行是否有英文句子或词条' }, 400)
+    }
+
+    const packId = `deck-${randomHex(4)}`
+    const title = String(body.name ?? '').trim() || `导入 ${packId}`
+    const book = String(body.book ?? '').trim() || '自定义'
+    const hasNative = deckItems.some((it) => Boolean(it.audio))
+    const note = String(body.note ?? '').trim() || (hasNative ? '原声精听听力包' : '由文本导入生成')
+    const meta = { book, test: '', passage: '', title, note }
+    const counts = { sentences: 0, questions: 0, words: 0, items: deckItems.length }
+    const summary = {
+      id: packId,
+      kind: 'deck',
+      origin: 'custom',
+      meta,
+      counts,
+      attempt: null,
+      hasReview: false,
+      hasGuide: false,
+    }
+    const detail = {
+      ...summary,
+      paragraphs: [],
+      questionGroups: [],
+      lexicon: {},
+      items: deckItems,
+      review: null,
+      guide: null,
+    }
+    const mt = nowSec()
+    await env.DB.prepare(
+      'INSERT INTO packs(user_id,id,kind,origin,title,mtime,summary_json,detail_json) VALUES(?,?,?,?,?,?,?,?)',
+    )
+      .bind(user.id, packId, 'deck', 'custom', title, mt, JSON.stringify(summary), JSON.stringify(detail))
+      .run()
+
+    return json({ id: packId, name: title, count: deckItems.length })
+  }
+
+  if (path === '/packs/import-json' && method === 'POST') {
+    const body = (await req.json().catch(() => ({}))) as {
+      packs?: Record<string, unknown>[]
+      pack?: Record<string, unknown>
+      recordHistory?: boolean
+      id?: string
+    }
+    const rawList: Record<string, unknown>[] = Array.isArray(body.packs)
+      ? body.packs
+      : body.pack && typeof body.pack === 'object'
+        ? [body.pack]
+        : body && typeof body === 'object' && ('paragraphs' in body || 'items' in body)
+          ? [body as Record<string, unknown>]
+          : []
+
+    if (!rawList.length) {
+      return json({ detail: '未收到有效的内容包 JSON' }, 400)
+    }
+
+    const imported: {
+      id: string
+      title: string
+      exists: boolean
+      hasReview: boolean
+      hasGuide: boolean
+      historyRecorded: boolean
+    }[] = []
+    const mt = nowSec()
+
+    for (const raw of rawList) {
+      if (!raw || typeof raw !== 'object') continue
+      const pid = String(raw.id ?? '')
+        .trim()
+        .replace(/[^a-zA-Z0-9._-]/g, '-')
+      if (!pid) {
+        return json({ detail: '内容包缺少有效的 id 字段' }, 400)
+      }
+      const kind = raw.kind === 'deck' ? 'deck' : 'reading'
+      const meta = (raw.meta && typeof raw.meta === 'object' ? { ...(raw.meta as Record<string, unknown>) } : {}) as Record<string, unknown>
+      const title = String(meta.title ?? pid).trim() || pid
+      meta.title = title
+
+      const paragraphs = Array.isArray(raw.paragraphs) ? (raw.paragraphs as { no: number; sentences?: unknown[] }[]) : []
+      const questionGroups = Array.isArray(raw.questionGroups)
+        ? (raw.questionGroups as { items?: unknown[] }[])
+        : []
+      const items = Array.isArray(raw.items) ? raw.items : []
+
+      const lexicon: Record<string, unknown> = {}
+      if (raw.lexicon && typeof raw.lexicon === 'object') {
+        for (const [k, v] of Object.entries(raw.lexicon as Record<string, unknown>)) {
+          const norm = normalizeLexEntry(v)
+          if (norm && k.trim()) lexicon[k.trim()] = norm
+        }
+      }
+
+      const { review, guide } = normalizeAnalysis(raw)
+      const sentenceCount = paragraphs.reduce((acc, p) => acc + (Array.isArray(p.sentences) ? p.sentences.length : 0), 0)
+      const questionCount = questionGroups.reduce((acc, g) => acc + (Array.isArray(g.items) ? g.items.length : 0), 0)
+      const counts = {
+        sentences: sentenceCount,
+        questions: questionCount,
+        words: Object.keys(lexicon).length,
+        items: items.length,
+      }
+      const attempt = raw.attempt && typeof raw.attempt === 'object' ? (raw.attempt as Record<string, unknown>) : null
+      const hasReview = Boolean(review)
+      const hasGuide = Boolean(guide)
+
+      const summary = {
+        id: pid,
+        kind,
+        origin: 'custom',
+        meta,
+        counts,
+        attempt: attempt
+          ? {
+              source: attempt.source ?? 'idictation',
+              durationSec: Number(attempt.durationSec ?? 0),
+              score: Number(attempt.score ?? 0),
+              total: Number(attempt.total ?? 0),
+              wrong: Number(attempt.wrong ?? 0),
+              accuracy: Number(attempt.accuracy ?? 0),
+            }
+          : null,
+        hasReview,
+        hasGuide,
+      }
+      const detail = {
+        ...summary,
+        schemaVersion: Number(raw.schemaVersion ?? 1) || 1,
+        attempt,
+        paragraphs,
+        questionGroups,
+        lexicon,
+        items,
+        review: review ?? null,
+        guide: guide ?? null,
+      }
+
+      const exRow = await env.DB.prepare('SELECT id FROM packs WHERE user_id=? AND id=?')
+        .bind(user.id, pid)
+        .first<{ id: string }>()
+      const exists = Boolean(exRow)
+
+      await env.DB.prepare(
+        'INSERT INTO packs(user_id,id,kind,origin,title,mtime,summary_json,detail_json) VALUES(?,?,?,?,?,?,?,?) ' +
+          'ON CONFLICT(user_id,id) DO UPDATE SET kind=excluded.kind, title=excluded.title, mtime=excluded.mtime, summary_json=excluded.summary_json, detail_json=excluded.detail_json',
+      )
+        .bind(user.id, pid, kind, 'custom', title, mt, JSON.stringify(summary), JSON.stringify(detail))
+        .run()
+
+      let historyRecorded = false
+      if (body.recordHistory !== false && kind === 'reading' && attempt) {
+        historyRecorded = await recordImportedHistory(env.DB, user.id, pid, detail)
+      }
+
+      imported.push({ id: pid, title, exists, hasReview, hasGuide, historyRecorded })
+    }
+
+    return json({ ok: true, count: imported.length, imported })
   }
 
   if (path === '/packs/from-export' && method === 'POST') {
@@ -1189,11 +1597,19 @@ async function routeApi(req: Request, env: Env, url: URL): Promise<Response> {
   const packMatch = /^\/packs\/([^/]+)$/.exec(path)
   if (packMatch && method === 'GET') {
     const pid = decodeURIComponent(packMatch[1])
-    const row = await env.DB.prepare('SELECT detail_json FROM packs WHERE user_id=? AND id=?')
-      .bind(user.id, pid)
+    const row = await env.DB.prepare(
+      'SELECT detail_json FROM packs WHERE id=? AND user_id IN (?, ?) ' +
+        'ORDER BY CASE WHEN user_id=? THEN 0 ELSE 1 END LIMIT 1',
+    )
+      .bind(pid, user.id, PUBLIC_USER_ID, user.id)
       .first<{ detail_json: string }>()
     if (!row) return json({ detail: '内容包不存在' }, 404)
-    const detail = safeJsonParse<Record<string, unknown>>(row.detail_json, {})
+    let detail = safeJsonParse<Record<string, unknown>>(row.detail_json, {})
+    if (typeof detail.$r2 === 'string' && detail.$r2) {
+      const obj = await env.BUCKET.get(detail.$r2)
+      if (!obj) return json({ detail: '公共词书资源缺失' }, 404)
+      detail = (await obj.json()) as Record<string, unknown>
+    }
     const withAnswers = url.searchParams.get('answers') === '1'
     if (!withAnswers) {
       detail.review = null
@@ -1226,8 +1642,14 @@ export default {
     }
     const url = new URL(req.url)
     if (url.pathname.startsWith('/api')) {
-      const res = await routeApi(req, env, url)
-      return withCors(req, res)
+      try {
+        const res = await routeApi(req, env, url)
+        return withCors(req, res)
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err)
+        console.error('[api error]', url.pathname, msg)
+        return withCors(req, json({ detail: msg || 'Internal Server Error' }, 500))
+      }
     }
     return env.ASSETS.fetch(req)
   },

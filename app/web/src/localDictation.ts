@@ -25,6 +25,7 @@ export class DictationI18nError extends Error {
 
 type DictMode = 'word' | 'word_in_context' | 'sentence'
 type DictSource = 'vocab' | 'pack' | 'auto'
+export type SentenceLengthPref = 'mix' | 'short' | 'long'
 
 interface Span {
   start: number
@@ -42,6 +43,11 @@ interface StoredDictItem {
   hint: DictItem['hint']
   source: string
   externalAudio?: string
+  audioStart?: number
+  audioEnd?: number
+  speaker?: string
+  chapter?: string
+  sentenceLength?: 'long' | 'short'
 }
 
 interface StoredAnswer {
@@ -69,7 +75,20 @@ const STOP = new Set(
 )
 
 const MAX_BLANKS = 2
-const DEFAULT_VOICE = 'en-GB-SoniaNeural'
+const DEFAULT_VOICE = 'ielts-uk-f'
+const IELTS_MIX_POOL = ['ielts-uk-f', 'ielts-uk-m', 'ielts-au-f', 'ielts-us-m'] as const
+
+function resolveItemVoice(requestedVoice: string, audioText: string): string {
+  if (requestedVoice !== 'ielts-mix') return requestedVoice || DEFAULT_VOICE
+  // 对同一句文本做确定性哈希分配口音：一轮内多口音自然交替，同时同一句永久命中同一份 R2 缓存
+  let h = 2166136261
+  const s = (audioText || '').trim().toLowerCase()
+  for (let i = 0; i < s.length; i += 1) {
+    h ^= s.charCodeAt(i)
+    h = Math.imul(h, 16777619)
+  }
+  return IELTS_MIX_POOL[Math.abs(h) % IELTS_MIX_POOL.length]
+}
 
 // ── 判分归一化（与服务端 grading.py 一致） ──────────────────────────────────
 
@@ -134,12 +153,28 @@ function pickBlanks(sentence: string, focus: Set<string> | null = null, limit = 
 
   if (focus && focus.size > 0) {
     const focusArr = Array.from(focus)
-    for (const s of spans) {
-      const low = s.word.toLowerCase()
-      if (focusArr.some((f) => isLemmaMatch(s.word, f)) && !seen.has(low)) {
-        picked.push(s)
-        seen.add(low)
+    // 优先匹配含空格的多词词组（如 "a lot" / "look at" / "in advance"）
+    for (const f of focusArr) {
+      const phrase = f.trim()
+      if (!phrase.includes(' ')) continue
+      const re = new RegExp(`(?<![A-Za-z])${escapeRegExp(phrase)}(?![A-Za-z])`, 'i')
+      const m = re.exec(sentence)
+      if (m && !seen.has(m[0].toLowerCase())) {
+        picked.push({ start: m.index, end: m.index + m[0].length, word: m[0] })
+        seen.add(m[0].toLowerCase())
         if (picked.length >= limit) break
+      }
+    }
+    if (picked.length < limit) {
+      const singleFocus = focusArr.filter((f) => !f.trim().includes(' '))
+      for (const s of spans) {
+        const low = s.word.toLowerCase()
+        if (singleFocus.some((f) => isLemmaMatch(s.word, f)) && !seen.has(low)) {
+          if (picked.some((p) => !(s.end <= p.start || s.start >= p.end))) continue
+          picked.push(s)
+          seen.add(low)
+          if (picked.length >= limit) break
+        }
       }
     }
   }
@@ -187,13 +222,21 @@ function toPublicItem(
   if (hint.context) {
     hint.context = stripPlaceholders(hint.context)
   }
+  const actualVoice = item.externalAudio ? '' : resolveItemVoice(voice, item.audioText)
   return {
     id: item.id,
     packId: item.packId,
     type: item.type,
     audioText: item.audioText,
-    audioUrl: item.externalAudio || buildTtsUrl(item.audioText, voice),
+    audioUrl: item.externalAudio || buildTtsUrl(item.audioText, actualVoice),
     audioCached: Boolean(item.externalAudio),
+    isNativeAudio: Boolean(item.externalAudio),
+    audioStart: item.audioStart,
+    audioEnd: item.audioEnd,
+    speaker: item.speaker,
+    voice: actualVoice || undefined,
+    chapter: item.chapter || undefined,
+    sentenceLength: item.sentenceLength,
     text: masked,
     blankCount: item.answers.length,
     blankLengths: item.answers.map((a) => a.length),
@@ -372,17 +415,76 @@ function buildSentenceItems(
   return out
 }
 
-function buildDeckItems(pack: PackDetail, mode: DictMode, limit: number): StoredDictItem[] {
+function pickDeckSentence(
+  row: { sentence?: string; sentenceShort?: string },
+  pref: SentenceLengthPref,
+): { text: string; length?: 'long' | 'short' } {
+  const sLong = (row.sentence || '').trim()
+  const sShort = (row.sentenceShort || '').trim()
+  if (!sLong && !sShort) return { text: '' }
+  if (!sShort) return { text: sLong }
+  if (!sLong) return { text: sShort, length: 'short' }
+  if (pref === 'short') return { text: sShort, length: 'short' }
+  if (pref === 'long') return { text: sLong, length: 'long' }
+  // mix：在长短例句中随机 50/50 抽取，每句音频各自永久缓存在后端 R2/本地
+  if (sLong === sShort) return { text: sShort, length: 'short' }
+  return Math.random() < 0.5 ? { text: sShort, length: 'short' } : { text: sLong, length: 'long' }
+}
+
+function buildDeckItems(
+  pack: PackDetail,
+  mode: DictMode,
+  limit: number,
+  options: {
+    sentenceLength?: SentenceLengthPref
+    chapter?: string
+    masteredKeys?: Set<string>
+  } = {},
+): StoredDictItem[] {
   const out: StoredDictItem[] = []
-  const rows = pack.items ?? []
-  for (let i = 0; i < rows.length; i += 1) {
-    const row = rows[i]
-    const word = (row.answers?.[0] || row.word || '').trim()
-    const sentence = (row.sentence || '').trim()
-    if (!word) continue
+  const pref: SentenceLengthPref = options.sentenceLength ?? 'mix'
+  const chapterFilter = (options.chapter ?? '').trim()
+  const mastered = options.masteredKeys ?? new Set<string>()
+
+  const indexed = (pack.items ?? [])
+    .map((row, idx) => ({ row, idx }))
+    .filter(({ row }) => !chapterFilter || (row.chapter || '').trim() === chapterFilter)
+
+  // 优先练尚未答对过的词，再练已答对过的词（同组内保持原高频顺序）
+  const ordered =
+    mastered.size > 0
+      ? [
+          ...indexed.filter(({ row, idx }) => {
+            const w = (row.answers?.[0] || row.word || '').trim().toLowerCase()
+            return !mastered.has(`${pack.id}:d:${idx}`) && !mastered.has(w)
+          }),
+          ...indexed.filter(({ row, idx }) => {
+            const w = (row.answers?.[0] || row.word || '').trim().toLowerCase()
+            return mastered.has(`${pack.id}:d:${idx}`) || mastered.has(w)
+          }),
+        ]
+      : indexed
+
+  for (const { row, idx: i } of ordered) {
+    const answers = (row.answers ?? []).map((a) => a.trim()).filter(Boolean)
+    let word = (answers[0] || row.word || '').trim()
+    const picked = pickDeckSentence(row, pref)
+    const sentence = picked.text
 
     if (mode === 'sentence' && sentence) {
-      const spans = pickBlanks(sentence, new Set([word.toLowerCase()]), Math.max(1, row.answers?.length || 1))
+      const focus = answers.length
+        ? new Set(answers.map((a) => a.toLowerCase()))
+        : word
+          ? new Set([word.toLowerCase()])
+          : null
+      const blankLimit = answers.length
+        ? Math.max(1, answers.length)
+        : word
+          ? 1
+          : wordSpans(sentence).length >= 14
+            ? 2
+            : 1
+      const spans = pickBlanks(sentence, focus, blankLimit)
       if (spans.length) {
         out.push({
           id: `${pack.id}:d:${i}`,
@@ -394,10 +496,22 @@ function buildDeckItems(pack: PackDetail, mode: DictMode, limit: number): Stored
           hint: { gloss: row.meaning || '', contextZh: row.translation || '' },
           source: 'deck',
           externalAudio: row.audio || '',
+          audioStart: row.audioStart,
+          audioEnd: row.audioEnd,
+          speaker: row.speaker || '',
+          chapter: row.chapter || '',
+          sentenceLength: picked.length,
         })
         if (out.length >= limit) break
         continue
       }
+    }
+
+    if (!word) {
+      if (!sentence) continue
+      const auto = pickBlanks(sentence, null, 1)
+      if (!auto.length) continue
+      word = auto[0].word
     }
 
     const ctxSpans = sentence ? pickBlanks(sentence, new Set([word.toLowerCase()]), 1) : []
@@ -418,6 +532,8 @@ function buildDeckItems(pack: PackDetail, mode: DictMode, limit: number): Stored
         image: row.image || '',
       },
       source: 'deck',
+      chapter: row.chapter || '',
+      sentenceLength: mode === 'word_in_context' ? picked.length : undefined,
     })
     if (out.length >= limit) break
   }
@@ -446,6 +562,9 @@ export async function localDictationStart(
     mode: DictMode
     source?: DictSource
     limit?: number
+    voice?: string
+    sentenceLength?: SentenceLengthPref
+    chapter?: string
   },
   helpers: {
     fetchPackDetail: (id: string) => Promise<PackDetail>
@@ -456,8 +575,12 @@ export async function localDictationStart(
   await ensureHydrated()
   const isAll = !payload.packId || payload.packId === ALL_PACKS_ID
   const mode: DictMode = payload.mode ?? 'word'
-  const source: DictSource = payload.source ?? 'auto'
+  // 单词与填句模式默认严格只取用户实际收藏的生词，绝不静默塞入文章内置词表
+  const source: DictSource = payload.source ?? 'vocab'
   const limit = Math.max(1, Math.min(100, payload.limit ?? 20))
+  const voice = payload.voice || DEFAULT_VOICE
+  const sentenceLength: SentenceLengthPref = payload.sentenceLength ?? 'mix'
+  const chapter = (payload.chapter ?? '').trim()
 
   const allVocab = (await idbGetAll<LocalVocab>('vocab'))
     .filter((v) => !v.deletedAt && v.state !== 'suspended')
@@ -482,7 +605,7 @@ export async function localDictationStart(
           if (items.length >= limit) break
         }
       }
-      if (!items.length && (source === 'auto' || source === 'pack')) {
+      if (!items.length && source === 'pack') {
         const { items: summaries } = await helpers.fetchPacksList()
         for (const s of summaries) {
           if (items.length >= limit) break
@@ -534,7 +657,22 @@ export async function localDictationStart(
     }
 
     if (detail?.kind === 'deck') {
-      items.push(...buildDeckItems(detail, mode, limit))
+      const attempts = await idbGetAll<SyncAttemptRecord>('attempts')
+      const masteredKeys = new Set<string>()
+      for (const a of attempts) {
+        if (a.packId === detail.id && a.correct === 1) {
+          if (a.ref) masteredKeys.add(a.ref.toLowerCase())
+          const mid = typeof a.meta?.itemId === 'string' ? a.meta.itemId : ''
+          if (mid) masteredKeys.add(mid)
+        }
+      }
+      items.push(
+        ...buildDeckItems(detail, mode, limit, {
+          sentenceLength,
+          chapter,
+          masteredKeys,
+        }),
+      )
     } else if (mode === 'word' || mode === 'word_in_context') {
       if (source === 'vocab' || source === 'auto') {
         for (const v of packVocab) {
@@ -543,7 +681,7 @@ export async function localDictationStart(
           if (items.length >= limit) break
         }
       }
-      if (!items.length && (source === 'auto' || source === 'pack') && detail) {
+      if (!items.length && source === 'pack' && detail) {
         items.push(...buildLexiconItems(detail, mode, limit, seenLemmas))
       }
     } else if (detail) {
@@ -566,7 +704,7 @@ export async function localDictationStart(
   const now = nowSec()
   const meta: SessionMeta = {
     items,
-    voice: DEFAULT_VOICE,
+    voice,
     answers: {},
   }
   const sessionRecord: SyncSessionRecord = {
@@ -591,9 +729,9 @@ export async function localDictationStart(
     sessionId: sid,
     packId: isAll ? ALL_PACKS_ID : payload.packId,
     mode,
-    voice: DEFAULT_VOICE,
+    voice,
     startedAt: now,
-    items: items.map((it) => toPublicItem(it, helpers.buildTtsUrl, DEFAULT_VOICE)),
+    items: items.map((it) => toPublicItem(it, helpers.buildTtsUrl, voice)),
   }
 }
 

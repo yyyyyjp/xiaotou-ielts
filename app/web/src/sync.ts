@@ -12,12 +12,14 @@ import {
   setMeta,
   type CachedPackDetail,
   type CompactDictTuple,
+  type LocalNote,
   type LocalVocab,
   type OutboxRecord,
 } from './localDb'
 import { ensureCoreDict } from './localDict'
 import type {
   DailyItem,
+  NoteItem,
   Overview,
   PackDetail,
   PackStats,
@@ -247,12 +249,16 @@ export async function syncNow(): Promise<boolean> {
           sessions: 0,
           attempts: 0,
           packs: 0,
+          notes: 0,
         })
-        const outbox = await idbGetAll<OutboxRecord>('outbox')
+        const allOutbox = await idbGetAll<OutboxRecord>('outbox')
+        // 每次最多推送 20 条，避免离线积压过多记录时单次请求触达 Cloudflare D1 查询上限
+        const outbox = allOutbox.slice(0, 20)
         const push = {
           vocab: outbox.filter((o) => o.kind === 'vocab').map((o) => o.payload),
           sessions: outbox.filter((o) => o.kind === 'session').map((o) => o.payload),
           attempts: outbox.filter((o) => o.kind === 'attempt').map((o) => o.payload),
+          notes: outbox.filter((o) => o.kind === 'note').map((o) => o.payload),
         }
 
         const res = await fetchJson<SyncResponse>('/sync', {
@@ -287,6 +293,12 @@ export async function syncNow(): Promise<boolean> {
         if (res.pull.attempts.length) {
           await idbPutMany('attempts', res.pull.attempts)
         }
+        if (res.pull.notes?.length) {
+          await idbPutMany(
+            'notes',
+            res.pull.notes.map((n) => ({ ...n, deletedAt: n.deletedAt ?? 0 })),
+          )
+        }
 
         // 4. 合并内容包摘要清单，并清理服务端已删除或已更新 mtime 的旧详情缓存
         if (res.pull.packs.length) {
@@ -313,7 +325,7 @@ export async function syncNow(): Promise<boolean> {
 
         await setMeta('cursor', res.cursor)
         await setMeta('hydrated', true)
-        hasMore = res.pull.hasMore
+        hasMore = res.pull.hasMore || allOutbox.length > outbox.length
       }
 
       const ts = nowSec()
@@ -1038,17 +1050,19 @@ export async function localStatsWeak(limit = 12): Promise<{ items: WeakWord[] }>
 // ── 本地快照导出 / 导入兜底 ───────────────────────────────────────────────
 
 export async function buildLocalSnapshot(): Promise<Record<string, unknown>> {
-  const [vocab, sessions, attempts] = await Promise.all([
+  const [vocab, sessions, attempts, notes] = await Promise.all([
     idbGetAll<LocalVocab>('vocab'),
     idbGetAll<SyncSessionRecord>('sessions'),
     idbGetAll<SyncAttemptRecord>('attempts'),
+    idbGetAll<LocalNote>('notes'),
   ])
   return {
-    schemaVersion: 2,
+    schemaVersion: 3,
     exportedAt: nowSec(),
     vocab,
     sessions,
     attempts,
+    notes,
   }
 }
 
@@ -1056,6 +1070,7 @@ export async function restoreLocalSnapshot(raw: Record<string, unknown>): Promis
   const vocab = Array.isArray(raw.vocab) ? (raw.vocab as LocalVocab[]) : []
   const sessions = Array.isArray(raw.sessions) ? (raw.sessions as SyncSessionRecord[]) : []
   const attempts = Array.isArray(raw.attempts) ? (raw.attempts as SyncAttemptRecord[]) : []
+  const notes = Array.isArray(raw.notes) ? (raw.notes as LocalNote[]) : []
 
   if (vocab.length) {
     await idbPutMany(
@@ -1078,6 +1093,138 @@ export async function restoreLocalSnapshot(raw: Record<string, unknown>): Promis
       await queueOutbox('attempt', a.clientId, a)
     }
   }
+  if (notes.length) {
+    await idbPutMany(
+      'notes',
+      notes.map((n) => ({ ...n, deletedAt: n.deletedAt ?? 0 })),
+    )
+    for (const n of notes) {
+      await queueOutbox('note', n.id, n)
+    }
+  }
   await refreshLocalCounts()
   void syncNow()
+}
+
+// ── 个人笔记本（0ms 本地读写 + 自动入队双向同步） ─────────────────────────
+
+export async function localNoteList(params: {
+  q?: string
+  tag?: string
+  pinnedOnly?: boolean
+} = {}): Promise<{ total: number; items: NoteItem[] }> {
+  await ensureHydrated()
+  const all = (await idbGetAll<LocalNote>('notes')).filter((n) => !n.deletedAt)
+  const kw = (params.q ?? '').trim().toLowerCase()
+  const tag = (params.tag ?? '').trim()
+
+  const filtered = all.filter((n) => {
+    if (params.pinnedOnly && !n.pinned) return false
+    if (tag && !(n.tags ?? []).includes(tag)) return false
+    if (kw) {
+      const hay = `${n.excerpt} ${n.content} ${n.context} ${n.contextZh} ${n.source} ${(n.tags ?? []).join(' ')}`.toLowerCase()
+      if (!hay.includes(kw)) return false
+    }
+    return true
+  })
+
+  filtered.sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.updatedAt - a.updatedAt)
+  return { total: filtered.length, items: filtered }
+}
+
+export async function localNoteAdd(payload: {
+  excerpt?: string
+  content?: string
+  tags?: string[]
+  context?: string
+  contextZh?: string
+  source?: string
+  packId?: string
+  sentenceId?: string
+  para?: number
+  pinned?: boolean
+}): Promise<{ item: NoteItem }> {
+  await ensureHydrated()
+  const excerpt = (payload.excerpt ?? '').trim()
+  const content = (payload.content ?? '').trim()
+  if (!excerpt && !content) {
+    throw new Error(t('notes.errEmpty'))
+  }
+  const now = nowSec()
+  const cleanTags = Array.from(
+    new Set((payload.tags ?? []).map((x) => x.trim()).filter(Boolean)),
+  )
+  const item: LocalNote = {
+    id: newClientId('note_'),
+    excerpt,
+    content,
+    tags: cleanTags,
+    context: (payload.context ?? '').trim(),
+    contextZh: (payload.contextZh ?? '').trim(),
+    source: (payload.source ?? '').trim(),
+    packId: (payload.packId ?? '').trim(),
+    sentenceId: (payload.sentenceId ?? '').trim(),
+    para: Math.max(0, Number(payload.para ?? 0) || 0),
+    pinned: Boolean(payload.pinned),
+    createdAt: now,
+    updatedAt: now,
+    deletedAt: 0,
+  }
+  await idbPut('notes', item)
+  await queueOutbox('note', item.id, item)
+  return { item }
+}
+
+export async function localNoteUpdate(
+  id: string,
+  payload: {
+    excerpt?: string
+    content?: string
+    tags?: string[]
+    context?: string
+    contextZh?: string
+    source?: string
+    pinned?: boolean
+  },
+): Promise<{ item: NoteItem }> {
+  await ensureHydrated()
+  const existing = await idbGet<LocalNote>('notes', id)
+  if (!existing || existing.deletedAt) {
+    throw new Error(t('notes.errNotFound'))
+  }
+  const now = nowSec()
+  const next: LocalNote = {
+    ...existing,
+    excerpt: payload.excerpt !== undefined ? payload.excerpt.trim() : existing.excerpt,
+    content: payload.content !== undefined ? payload.content.trim() : existing.content,
+    tags:
+      payload.tags !== undefined
+        ? Array.from(new Set(payload.tags.map((x) => x.trim()).filter(Boolean)))
+        : existing.tags,
+    context: payload.context !== undefined ? payload.context.trim() : existing.context,
+    contextZh: payload.contextZh !== undefined ? payload.contextZh.trim() : existing.contextZh,
+    source: payload.source !== undefined ? payload.source.trim() : existing.source,
+    pinned: payload.pinned !== undefined ? Boolean(payload.pinned) : existing.pinned,
+    updatedAt: now,
+  }
+  await idbPut('notes', next)
+  await queueOutbox('note', next.id, next)
+  return { item: next }
+}
+
+export async function localNoteDelete(id: string): Promise<{ ok: true }> {
+  await ensureHydrated()
+  const existing = await idbGet<LocalNote>('notes', id)
+  if (!existing || existing.deletedAt) {
+    throw new Error(t('notes.errNotFound'))
+  }
+  const now = nowSec()
+  const next: LocalNote = {
+    ...existing,
+    deletedAt: now,
+    updatedAt: now,
+  }
+  await idbPut('notes', next)
+  await queueOutbox('note', next.id, next)
+  return { ok: true }
 }

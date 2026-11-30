@@ -9,6 +9,10 @@ import {
   authHeaders,
   cachePackDetail,
   invalidatePackCache,
+  localNoteAdd,
+  localNoteDelete,
+  localNoteList,
+  localNoteUpdate,
   localPackDetail,
   localPacksList,
   localStatsDaily,
@@ -138,11 +142,41 @@ export const api = {
 
   vocabStats: () => localVocabStats(),
 
+  noteList: (params?: { q?: string; tag?: string; pinnedOnly?: boolean }) => localNoteList(params),
+  noteAdd: (payload: {
+    excerpt?: string
+    content?: string
+    tags?: string[]
+    context?: string
+    contextZh?: string
+    source?: string
+    packId?: string
+    sentenceId?: string
+    para?: number
+    pinned?: boolean
+  }) => localNoteAdd(payload),
+  noteUpdate: (
+    id: string,
+    payload: {
+      excerpt?: string
+      content?: string
+      tags?: string[]
+      context?: string
+      contextZh?: string
+      source?: string
+      pinned?: boolean
+    },
+  ) => localNoteUpdate(id, payload),
+  noteDelete: (id: string) => localNoteDelete(id),
+
   dictationSession: (payload: {
     packId: string
     mode: 'word' | 'word_in_context' | 'sentence'
     source?: 'vocab' | 'pack' | 'auto'
     limit?: number
+    voice?: string
+    sentenceLength?: 'mix' | 'short' | 'long'
+    chapter?: string
   }): Promise<DictSession> =>
     localDictationStart(payload, {
       fetchPackDetail: (id) => api.pack(id, true),
@@ -246,8 +280,94 @@ export const api = {
 
   packPrompt: (packId: string) =>
     req<PackPromptResult>(`/packs/${encodeURIComponent(packId)}/prompt`),
+
+  voices: () =>
+    req<{
+      default: string
+      rate: string
+      provider: string
+      mimoEnabled: boolean
+      items: { id: string; label: string; lang: string; accent?: string }[]
+    }>('/voices'),
+
+  audioUpload: async (file: File) => {
+    const res = await fetch(
+      `${apiBaseUrl()}/audio/upload?filename=${encodeURIComponent(file.name)}`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': file.type || 'audio/mpeg',
+          'X-Filename': encodeURIComponent(file.name),
+          ...authHeaders(),
+        },
+        body: file,
+      },
+    )
+    if (!res.ok) {
+      let msg = `HTTP ${res.status}`
+      try {
+        const body = await res.json()
+        if (typeof body?.detail === 'string') msg = body.detail
+      } catch {
+        /* ignore */
+      }
+      throw new ApiError(res.status, msg)
+    }
+    return (await res.json()) as { url: string; key: string; size: number; contentType: string }
+  },
+
+  packImportDeck: async (payload: {
+    name: string
+    book?: string
+    note?: string
+    text?: string
+    audio?: string
+    items?: {
+      word?: string
+      sentence?: string
+      translation?: string
+      meaning?: string
+      audio?: string
+      audioStart?: number
+      audioEnd?: number
+      speaker?: string
+      answers?: string[]
+    }[]
+  }) => {
+    const res = await req<{ id: string; name: string; count: number }>('/packs/import', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    })
+    await invalidatePackCache(res.id)
+    return res
+  },
+
+  packImportJson: async (payload: {
+    packs: Record<string, unknown>[]
+    recordHistory?: boolean
+  }) => {
+    const res = await req<{
+      ok: boolean
+      count: number
+      imported: {
+        id: string
+        title: string
+        exists: boolean
+        hasReview: boolean
+        hasGuide: boolean
+        historyRecorded: boolean
+      }[]
+    }>('/packs/import-json', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    })
+    for (const item of res.imported) {
+      await invalidatePackCache(item.id)
+    }
+    return res
+  },
 }
 
-export function ttsUrl(text: string, voice = 'en-GB-SoniaNeural'): string {
+export function ttsUrl(text: string, voice = 'ielts-uk-f'): string {
   return `${apiBaseUrl()}/tts/audio?text=${encodeURIComponent(text)}&voice=${encodeURIComponent(voice)}`
 }

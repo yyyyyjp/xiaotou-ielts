@@ -42,6 +42,7 @@ export interface LookupOpenOptions {
 export interface LookupPopoverState {
   word: string
   lemma: string
+  isExcerpt: boolean
   x: number
   y: number
   anchorTop: number
@@ -54,6 +55,7 @@ export interface LookupPopoverState {
   packId: string
   source: string
   saved: boolean
+  noteSaved: boolean
   vocabId: number | null
 }
 
@@ -115,15 +117,38 @@ function cleanSelectionWord(raw: string): string {
     .trim()
 }
 
+function cleanSelectionExcerpt(raw: string): string {
+  return raw
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
 export function isLookupCandidate(raw: string): boolean {
   const text = cleanSelectionWord(raw)
   if (!text || text.length > 120) return false
   if (!/[A-Za-z]/.test(text)) return false
-  // 排除包含中文字符的混合大段复制，避免在复盘中文区复制时误触发
+  // 排除包含中文字符的混合大段复制，避免在复盘中文区复制时误触发查词
   if (/[\u4e00-\u9fff]/.test(text)) return false
   const words = text.split(/\s+/).filter(Boolean)
   if (words.length > 8) return false
   return true
+}
+
+/** 划选一句话的某一部分（英文长片段、搭配或复盘中文要点）以直接记入笔记本。 */
+export function isExcerptCandidate(raw: string): boolean {
+  const text = cleanSelectionExcerpt(raw)
+  if (!text || text.length > 500) return false
+  const hasLatin = /[A-Za-z]/.test(text)
+  const hasCn = /[\u4e00-\u9fff]/.test(text)
+  if (!hasLatin && !hasCn) return false
+  if (hasLatin) return text.length >= 2
+  // 纯中文划选需至少 4 字，防止误触
+  return text.length >= 4
+}
+
+export function isSelectionCandidate(raw: string): boolean {
+  return isLookupCandidate(raw) || isExcerptCandidate(raw)
 }
 
 const WORD_CORE_RE = /[A-Za-z0-9]/
@@ -306,8 +331,8 @@ export function expandSelectionToWordBoundaries(sel: Selection): Range | null {
   expanded.setStart(newStart.node, newStart.offset)
   expanded.setEnd(newEnd.node, newEnd.offset)
 
-  // 仅当扩展结果仍属于合法查词候选时才应用视觉选区吸附
-  if (!isLookupCandidate(expanded.toString())) return orig
+  // 仅当扩展结果仍属于合法划选候选（词或句段）时才应用视觉选区吸附
+  if (!isSelectionCandidate(expanded.toString())) return orig
 
   sel.removeAllRanges()
   sel.addRange(expanded)
@@ -315,19 +340,48 @@ export function expandSelectionToWordBoundaries(sel: Selection): Range | null {
 }
 
 export async function openLookup(options: LookupOpenOptions): Promise<void> {
-  const cleaned = cleanSelectionWord(options.word)
-  if (!cleaned) return
+  const rawExcerpt = cleanSelectionExcerpt(options.word)
+  if (!rawExcerpt) return
 
   const scope = currentScope.value
   const packId = options.packId ?? scope?.packId ?? ''
   const source = options.source ?? scope?.source ?? ''
   const anchorTop = options.anchorTop ?? options.y
 
+  // 1. 若划选的是句子片段（超过短词范围或含中文），直接进入「摘录记笔记」模式，不走词典查词
+  if (!isLookupCandidate(rawExcerpt)) {
+    if (!isExcerptCandidate(rawExcerpt)) return
+    requestSeq += 1
+    lookupState.value = {
+      word: rawExcerpt,
+      lemma: '',
+      isExcerpt: true,
+      x: options.x,
+      y: options.y,
+      anchorTop,
+      loading: false,
+      result: null,
+      context: options.context ?? '',
+      contextZh: options.contextZh ?? '',
+      sentenceId: options.sentenceId ?? '',
+      para: options.para ?? 0,
+      packId,
+      source,
+      saved: false,
+      noteSaved: false,
+      vocabId: null,
+    }
+    return
+  }
+
+  const cleaned = cleanSelectionWord(rawExcerpt)
+  if (!cleaned) return
+
   const seq = ++requestSeq
   const key = cacheKey(cleaned, packId)
   const cached = resultCache.get(key)
 
-  // 1. 优先查浏览器本地 66k 核心词库 + 当前文章包词表（0ms 纯本地响应，离线秒开）
+  // 2. 优先查浏览器本地 66k 核心词库 + 当前文章包词表（0ms 纯本地响应，离线秒开）
   const localHit =
     cached ??
     lookupLocalCoreDict(
@@ -347,6 +401,7 @@ export async function openLookup(options: LookupOpenOptions): Promise<void> {
     lookupState.value = {
       word: freshHit.word || cleaned,
       lemma: freshHit.lemma || cleaned.toLowerCase(),
+      isExcerpt: false,
       x: options.x,
       y: options.y,
       anchorTop,
@@ -359,17 +414,19 @@ export async function openLookup(options: LookupOpenOptions): Promise<void> {
       packId,
       source,
       saved: freshHit.saved,
+      noteSaved: false,
       vocabId: freshHit.vocabId,
     }
     return
   }
 
-  // 2. 超出 66k 核心词库的生僻词或词组：若当前离线则直接展示离线结果，在线则回退查服务端 77 万词库
+  // 3. 超出 66k 核心词库的生僻词或词组：若当前离线则直接展示离线结果，在线则回退查服务端 77 万词库
   if (!isOnline.value) {
     const savedId = findSavedVocabSync(cleaned, cleaned)
     lookupState.value = {
       word: cleaned,
       lemma: cleaned.toLowerCase(),
+      isExcerpt: false,
       x: options.x,
       y: options.y,
       anchorTop,
@@ -382,6 +439,7 @@ export async function openLookup(options: LookupOpenOptions): Promise<void> {
       packId,
       source,
       saved: savedId !== null,
+      noteSaved: false,
       vocabId: savedId,
     }
     return
@@ -413,6 +471,7 @@ export async function openLookup(options: LookupOpenOptions): Promise<void> {
   lookupState.value = {
     word: cleaned,
     lemma: optimisticResult?.lemma ?? options.initialLemma ?? cleaned.toLowerCase(),
+    isExcerpt: false,
     x: options.x,
     y: options.y,
     anchorTop,
@@ -425,6 +484,7 @@ export async function openLookup(options: LookupOpenOptions): Promise<void> {
     packId,
     source,
     saved: optimisticResult?.saved ?? Boolean(options.initialSaved),
+    noteSaved: false,
     vocabId: optimisticResult?.vocabId ?? null,
   }
 
@@ -582,6 +642,38 @@ export async function toggleLookupVocab(): Promise<void> {
     await refreshVocabCounts()
   } catch (error) {
     toast(error instanceof Error ? error.message : t('toast.loadFailed'))
+  } finally {
+    lookupBusy.value = false
+  }
+}
+
+export async function saveLookupNote(payload: {
+  content: string
+  tags: string[]
+}): Promise<boolean> {
+  const cur = lookupState.value
+  if (!cur || lookupBusy.value) return false
+  lookupBusy.value = true
+  try {
+    const autoGloss =
+      !payload.content.trim() && !cur.isExcerpt && cur.result?.gloss ? cur.result.gloss : ''
+    await api.noteAdd({
+      excerpt: cur.word,
+      content: payload.content.trim() || autoGloss,
+      tags: payload.tags,
+      context: cur.context,
+      contextZh: cur.contextZh,
+      source: cur.source,
+      packId: cur.packId,
+      sentenceId: cur.sentenceId,
+      para: cur.para,
+    })
+    cur.noteSaved = true
+    toast(t('notes.toastSaved'))
+    return true
+  } catch (error) {
+    toast(error instanceof Error ? error.message : t('toast.loadFailed'))
+    return false
   } finally {
     lookupBusy.value = false
   }

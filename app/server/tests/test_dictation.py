@@ -150,3 +150,73 @@ def test_attempts_and_weak_words(client):
     assert weak[0]["word"] == "deposit"
     assert weak[0]["wrong"] == 1
     assert weak[0]["gloss"] == "押金"
+
+
+def test_audio_upload_and_native_listening_deck(client):
+    fake_mp3 = b"ID3" + b"\x00" * 2048
+    up = client.post(
+        "/api/audio/upload?filename=cam19-t1-s1.mp3",
+        content=fake_mp3,
+        headers={"Content-Type": "audio/mpeg"},
+    )
+    assert up.status_code == 200
+    up_body = up.json()
+    assert up_body["url"].startswith("/api/audio/uploads/")
+    assert up_body["size"] == len(fake_mp3)
+
+    # 读取已上传音频（含 Range 支持）
+    got = client.get(up_body["url"], headers={"Range": "bytes=0-15"})
+    assert got.status_code in (200, 206)
+    assert got.content.startswith(b"ID3")
+
+    # 导入带时间戳原声听力包（含无显式 word 的纯字幕自动挖空）
+    imp = client.post(
+        "/api/packs/import",
+        json={
+            "name": "Test 1 · Section 1",
+            "book": "剑雅19",
+            "audio": up_body["url"],
+            "items": [
+                {
+                    "sentence": "Good morning, could I reserve a conference room for Friday?",
+                    "translation": "早上好，我可以预订周五的会议室吗？",
+                    "audioStart": 4.2,
+                    "audioEnd": 8.6,
+                    "speaker": "Woman",
+                    "answers": ["conference"],
+                },
+                {
+                    "sentence": "The university accommodation office opens at nine o'clock.",
+                    "audioStart": 9.0,
+                    "audioEnd": 13.5,
+                },
+            ],
+        },
+    )
+    assert imp.status_code == 200
+    pack_id = imp.json()["id"]
+
+    sess = client.post(
+        "/api/dictation/sessions",
+        json={"packId": pack_id, "mode": "sentence", "voice": "ielts-uk-f", "limit": 10},
+    )
+    assert sess.status_code == 200
+    items = sess.json()["items"]
+    assert len(items) == 2
+    assert items[0]["isNativeAudio"] is True
+    assert items[0]["audioUrl"] == up_body["url"]
+    assert items[0]["audioStart"] == 4.2
+    assert items[0]["audioEnd"] == 8.6
+    assert items[0]["speaker"] == "Woman"
+    assert items[0]["blankLengths"] == [len("conference")]
+    # 第二条未手工标空，应自动挖出核心实词
+    assert items[1]["blankCount"] >= 1
+    assert "{{}}" in items[1]["text"]
+
+
+def test_voices_include_ielts_profiles(client):
+    r = client.get("/api/voices")
+    assert r.status_code == 200
+    body = r.json()
+    ids = {v["id"] for v in body["items"]}
+    assert {"ielts-uk-f", "ielts-uk-m", "ielts-au-f", "ielts-us-m"} <= ids

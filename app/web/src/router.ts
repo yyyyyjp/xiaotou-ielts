@@ -14,6 +14,7 @@ const router = createRouter({
     },
     { path: '/dictate', name: 'dictate', component: () => import('./views/DictationView.vue') },
     { path: '/vocab', name: 'vocab', component: () => import('./views/VocabView.vue') },
+    { path: '/notes', name: 'notes', component: () => import('./views/NotesView.vue') },
     { path: '/stats', name: 'stats', component: () => import('./views/StatsView.vue') },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],

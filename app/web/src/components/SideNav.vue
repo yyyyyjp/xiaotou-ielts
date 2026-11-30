@@ -15,6 +15,7 @@ const links: { path: string; label: string; icon: IconName }[] = [
   { path: '/read', label: 'nav.read', icon: 'book' },
   { path: '/dictate', label: 'nav.dictate', icon: 'headphones' },
   { path: '/vocab', label: 'nav.vocab', icon: 'bookmark' },
+  { path: '/notes', label: 'nav.notes', icon: 'notebook' },
   { path: '/stats', label: 'nav.stats', icon: 'chart' },
 ]
 

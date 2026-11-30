@@ -7,6 +7,8 @@ export interface PackMeta {
   order?: number
   source?: string
   note?: string
+  hasDualLength?: boolean
+  chapters?: string[]
 }
 
 export interface PackCounts {
@@ -190,12 +192,17 @@ export interface GuideDoc {
 export interface DeckItem {
   word?: string
   sentence?: string
+  sentenceShort?: string
+  chapter?: string
   translation?: string
   meaning?: string
   pos?: string
   phonetic?: string
   image?: string
   audio?: string
+  audioStart?: number
+  audioEnd?: number
+  speaker?: string
   answers?: string[]
 }
 
@@ -251,6 +258,13 @@ export interface DictItem {
   audioText: string
   audioUrl: string
   audioCached: boolean
+  isNativeAudio?: boolean
+  audioStart?: number
+  audioEnd?: number
+  speaker?: string
+  voice?: string
+  chapter?: string
+  sentenceLength?: 'long' | 'short'
   text: string
   blankCount: number
   blankLengths: number[]
@@ -447,11 +461,29 @@ export interface PackPromptResult {
   prompt: string
 }
 
+export interface NoteItem {
+  id: string
+  excerpt: string
+  content: string
+  tags: string[]
+  context: string
+  contextZh: string
+  source: string
+  packId: string
+  sentenceId: string
+  para: number
+  pinned: boolean
+  createdAt: number
+  updatedAt: number
+  deletedAt?: number
+}
+
 export interface SyncCursor {
   vocab: number
   sessions: number
   attempts: number
   packs: number
+  notes?: number
 }
 
 export interface SyncSessionRecord {
@@ -512,11 +544,12 @@ export interface SyncResponse {
   ok: boolean
   serverTs: number
   authRequired: boolean
-  pushed: { vocab: number; sessions: number; attempts: number }
+  pushed: { vocab: number; sessions: number; attempts: number; notes?: number }
   pull: {
     vocab: VocabItem[]
     sessions: SyncSessionRecord[]
     attempts: SyncAttemptRecord[]
+    notes?: NoteItem[]
     packs: { id: string; mtime: number; summary: PackSummary }[]
     allPackIds: string[]
     hasMore: boolean

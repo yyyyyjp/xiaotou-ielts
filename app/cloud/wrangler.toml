@@ -25,3 +25,5 @@ ADMIN_GITHUB_LOGIN = "yyyyyjp"
 # - GITHUB_CLIENT_ID
 # - GITHUB_CLIENT_SECRET
 # - JWT_SECRET
+# - MIMO_API_KEY       （小米 MiMo-V2.5-TTS API Key）
+# - MIMO_BASE_URL      （可选，默认 https://api.xiaomimimo.com/v1）

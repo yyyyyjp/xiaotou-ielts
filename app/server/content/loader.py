@@ -136,18 +136,23 @@ class LexEntry(BaseModel):
 
 
 class DeckItem(BaseModel):
-    """kind=deck 时的扁平听写条目（用于导入自定义词表）。"""
+    """kind=deck 时的扁平听写条目（用于导入自定义词表与剑雅听力原声包）。"""
 
     model_config = ConfigDict(extra="allow")
 
     word: str = ""
     sentence: str = ""
+    sentenceShort: str = ""      # 短例句（可选；用于长/短/混合切换）
+    chapter: str = ""            # 词书章节（可选）
     translation: str = ""
     meaning: str = ""
     pos: str = ""
     phonetic: str = ""
     image: str = ""
-    audio: str = ""              # 外部现成录音直链，优先于 TTS
+    audio: str = ""              # 外部现成录音直链或上传的原声路径，优先于 TTS
+    audioStart: float | None = None  # 整段原声内的起始秒数（可选）
+    audioEnd: float | None = None    # 整段原声内的结束秒数（可选）
+    speaker: str = ""                # 说话人/角色标签（如 Woman / Tutor）
     answers: list[str] = Field(default_factory=list)  # 多空时按出现顺序
 
 

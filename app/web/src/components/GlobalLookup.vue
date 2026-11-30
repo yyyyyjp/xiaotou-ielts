@@ -5,12 +5,13 @@ import {
   closeLookup,
   expandSelectionToWordBoundaries,
   extractSelectionContext,
-  isLookupCandidate,
+  isSelectionCandidate,
   lookupBusy,
   lookupState,
   lookupSubword,
   markRecentSelection,
   openLookup,
+  saveLookupNote,
   toggleLookupVocab,
   wasRecentSelection,
 } from '../lookup'
@@ -58,7 +59,7 @@ function handleSelectionTrigger(event: MouseEvent): void {
   // 划词未完整包住单词时，自动吸附扩展到完整英文单词边界
   const range = expandSelectionToWordBoundaries(sel) ?? sel.getRangeAt(0)
   const raw = range.toString()
-  if (!isLookupCandidate(raw)) return
+  if (!isSelectionCandidate(raw)) return
 
   const rect = range.getBoundingClientRect()
   if (rect.width === 0 && rect.height === 0) return
@@ -111,17 +112,20 @@ onBeforeUnmount(() => {
   <WordPopover
     v-if="lookupState"
     :word="lookupState.word"
+    :is-excerpt="lookupState.isExcerpt"
     :result="lookupState.result"
     :loading="lookupState.loading"
     :busy="lookupBusy"
     :context="lookupState.context"
     :context-zh="lookupState.contextZh"
     :saved="lookupState.saved"
+    :note-saved="lookupState.noteSaved"
     :x="lookupState.x"
     :y="lookupState.y"
     :anchor-top="lookupState.anchorTop"
     @close="closeLookup"
     @toggle="toggleLookupVocab"
+    @save-note="saveLookupNote"
     @lookup="lookupSubword"
   />
 </template>

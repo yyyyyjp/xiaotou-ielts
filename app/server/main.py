@@ -70,6 +70,8 @@ def health():
         "dict": {"ready": dstat["ready"], "entries": dstat["entries"]},
         "audio": {
             "defaultVoice": tts_service.DEFAULT_VOICE,
+            "provider": tts_service.active_provider(tts_service.DEFAULT_VOICE),
+            "mimoEnabled": bool(config.MIMO_API_KEY),
             "cached": len(list(config.AUDIO_DIR.glob("*.mp3"))),
         },
     }

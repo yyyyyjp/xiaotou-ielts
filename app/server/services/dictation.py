@@ -46,12 +46,15 @@ class Item:
     hint: dict = field(default_factory=dict)
     source: str = ""
     external_audio: str = ""
+    audio_start: float | None = None
+    audio_end: float | None = None
+    speaker: str = ""
 
     def _audio(self, voice: str) -> tuple[str, bool]:
         if self.external_audio:
             return self.external_audio, True
-        name = tts_service.cache_name(self.audio_text, voice)
-        if (config.AUDIO_DIR / name).exists():
+        name = tts_service.cached(self.audio_text, voice)
+        if name:
             return f"/api/audio/{name}", True
         q = f"text={quote(self.audio_text)}&voice={quote(voice)}"
         return f"/api/tts/audio?{q}", False
@@ -63,19 +66,27 @@ class Item:
         hint = dict(self.hint)
         if hint.get("context"):
             hint["context"] = re.sub(r"\{\{[^}]*\}\}", "{{}}", hint["context"])
-        return {
+        out = {
             "id": self.id,
             "packId": self.pack_id,
             "type": self.type,
             "audioText": self.audio_text,
             "audioUrl": url,
             "audioCached": cached,
+            "isNativeAudio": bool(self.external_audio),
             "text": masked,
             "blankCount": len(self.answers),
             "blankLengths": [len(a) for a in self.answers],
             "hint": hint,
             "source": self.source,
         }
+        if self.audio_start is not None:
+            out["audioStart"] = self.audio_start
+        if self.audio_end is not None:
+            out["audioEnd"] = self.audio_end
+        if self.speaker:
+            out["speaker"] = self.speaker
+        return out
 
     def stored(self) -> dict:
         return {
@@ -88,6 +99,9 @@ class Item:
             "hint": self.hint,
             "source": self.source,
             "external_audio": self.external_audio,
+            "audio_start": self.audio_start,
+            "audio_end": self.audio_end,
+            "speaker": self.speaker,
         }
 
     @staticmethod
@@ -102,6 +116,9 @@ class Item:
             hint=d.get("hint") or {},
             source=d.get("source", ""),
             external_audio=d.get("external_audio", ""),
+            audio_start=d.get("audio_start"),
+            audio_end=d.get("audio_end"),
+            speaker=d.get("speaker", ""),
         )
 
 
@@ -120,7 +137,7 @@ def _is_lemma_match(word: str, lemma: str) -> bool:
 
 
 def pick_blanks(sentence: str, focus: set[str] | None = None, limit: int = 1) -> list[Span]:
-    """挑要挖空的词：优先生词本里的词，其次最长的实词。"""
+    """挑要挖空的词/词组：优先生词本或指定目标词（含多词词组），其次最长的实词。"""
     spans = word_spans(sentence)
     if not spans:
         return []
@@ -129,12 +146,24 @@ def pick_blanks(sentence: str, focus: set[str] | None = None, limit: int = 1) ->
     seen: set[str] = set()
 
     if focus:
-        for s in spans:
-            if any(_is_lemma_match(s.word, f) for f in focus) and s.word.lower() not in seen:
-                picked.append(s)
-                seen.add(s.word.lower())
-                if len(picked) >= limit:
-                    break
+        # 优先匹配含空格的多词词组（如 "a lot"、"look at"）
+        for f in focus:
+            if " " in f.strip():
+                m = re.search(r"(?<![A-Za-z])" + re.escape(f.strip()) + r"(?![A-Za-z])", sentence, re.I)
+                if m and m.group(0).lower() not in seen:
+                    picked.append(Span(m.start(), m.end(), m.group(0)))
+                    seen.add(m.group(0).lower())
+                    if len(picked) >= limit:
+                        break
+        if len(picked) < limit:
+            for s in spans:
+                if any(_is_lemma_match(s.word, f) for f in focus if " " not in f.strip()) and s.word.lower() not in seen:
+                    if any(not (s.end <= p.start or s.start >= p.end) for p in picked):
+                        continue
+                    picked.append(s)
+                    seen.add(s.word.lower())
+                    if len(picked) >= limit:
+                        break
     if not picked:
         def ok(s: Span) -> bool:
             return (len(s.word) >= 4
@@ -234,15 +263,18 @@ def lexicon_word_item(pack_id: str, word: str, entry: dict, mode: str,
 
 
 def deck_item(pack, index: int, row, mode: str) -> Item | None:
-    """自定义词表：一行一个词 + 例句。"""
-    answers = list(row.get("answers") or [])
+    """自定义词表 / 剑雅原声听力包：支持词表挖空与整句原声精听。"""
+    answers = [str(a).strip() for a in (row.get("answers") or []) if str(a).strip()]
     word = answers[0] if answers else (row.get("word") or "").strip()
-    sentence = row.get("sentence") or ""
-    if not word:
-        return None
+    sentence = (row.get("sentence") or "").strip()
+    audio_start = row.get("audioStart")
+    audio_end = row.get("audioEnd")
+    speaker = (row.get("speaker") or "").strip()
 
     if mode == "sentence" and sentence:
-        spans = pick_blanks(sentence, {word}, limit=max(1, len(answers) or 1))
+        focus = {a.lower() for a in answers} if answers else ({word.lower()} if word else set())
+        limit = max(1, len(answers)) if answers else (1 if word else (2 if len(word_spans(sentence)) >= 14 else 1))
+        spans = pick_blanks(sentence, focus, limit=limit)
         if spans:
             return Item(
                 id=f"{pack.id}:d:{index}",
@@ -251,11 +283,22 @@ def deck_item(pack, index: int, row, mode: str) -> Item | None:
                 audio_text=_audio_text_for_sentence(sentence),
                 masked_text=mask(sentence, spans),
                 answers=[s.word for s in spans],
-                hint={"zh": row.get("translation", ""), "gloss": row.get("meaning", "")},
+                hint={"contextZh": row.get("translation", ""), "gloss": row.get("meaning", "")},
                 source="deck",
                 external_audio=row.get("audio") or "",
+                audio_start=audio_start,
+                audio_end=audio_end,
+                speaker=speaker,
             )
         mode = "word"
+
+    if not word:
+        if not sentence:
+            return None
+        auto = pick_blanks(sentence, None, limit=1)
+        if not auto:
+            return None
+        word = auto[0].word
 
     ctx_spans = pick_blanks(sentence, {word}, limit=1) if sentence else []
     ctx_masked = mask(sentence, ctx_spans) if ctx_spans else ""
@@ -264,6 +307,7 @@ def deck_item(pack, index: int, row, mode: str) -> Item | None:
         pack_id=pack.id,
         type=mode,
         audio_text=word,
+        masked_text=ctx_masked if mode == "word_in_context" else "",
         answers=[word],
         hint={
             "gloss": row.get("meaning", ""),

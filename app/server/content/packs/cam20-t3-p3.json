@@ -1,0 +1,1166 @@
+{
+  "schemaVersion": 2,
+  "id": "cam20-t3-p3",
+  "kind": "reading",
+  "origin": "builtin",
+  "meta": {
+    "book": "剑桥雅思 20",
+    "test": "Test 3",
+    "passage": "Passage 3",
+    "title": "Robots and us",
+    "durationSec": 1685,
+    "score": "8 / 14",
+    "source": "idictation"
+  },
+  "attempt": {
+    "source": "idictation",
+    "submittedAt": "2026-11-28T13:48:11.000000Z",
+    "durationSec": 1685,
+    "score": 8,
+    "total": 14,
+    "answered": 14,
+    "blank": 0,
+    "wrong": 6,
+    "accuracy": 0.5714,
+    "byType": [
+      {
+        "label": "人物/特征匹配",
+        "correct": 7,
+        "total": 7,
+        "accuracy": 1.0
+      },
+      {
+        "label": "单选",
+        "correct": 1,
+        "total": 4,
+        "accuracy": 0.25
+      },
+      {
+        "label": "句子结尾匹配",
+        "correct": 0,
+        "total": 3,
+        "accuracy": 0.0
+      }
+    ]
+  },
+  "paragraphs": [
+    {
+      "no": 1,
+      "sentences": [
+        {
+          "id": "p1s1",
+          "en": "Three leaders in their fields answer questions about our relationships with robots",
+          "zh": "三位各自领域的领军人物，回答有关人类与机器人之间关系的问题。"
+        },
+        {
+          "id": "p1s2",
+          "en": "When asked 'Should robots be used to colonise other planets?', cosmology and astrophysics Professor Martin Rees said he believed the solar system would be mapped by robotic craft by the end of the century.",
+          "zh": "当被问及“是否应该使用机器人去殖民其他星球？”时，宇宙学与天体物理学教授马丁·里斯表示，他相信到本世纪末，太阳系将会被机器人飞行器绘制成图。"
+        },
+        {
+          "id": "p1s3",
+          "en": "The next step would be mining asteroids, enabling fabrication of large structures in space without having to bring all the raw materials from Earth.",
+          "zh": "下一步将是开采小行星，从而使我们能够在太空中制造大型结构，而无需把所有原材料都从地球运送过去。"
+        },
+        {
+          "id": "p1s4",
+          "en": "... I think this is more realistic and benign than the ... \"terraforming\"* of planets.'",
+          "zh": "……我认为，这比对行星进行……“地球化”*更现实，也更温和无害。"
+        },
+        {
+          "id": "p1s5",
+          "en": "He maintains that colonised planets 'should be preserved with a status that is analogous to Antarctica here on Earth.'",
+          "zh": "他坚持认为，被殖民的行星“应当以一种类似于地球上南极洲的地位加以保护”。"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "sentences": [
+        {
+          "id": "p2s1",
+          "en": "On the question of using robots to colonise other planets and exploit mineral resources, engineering Professor Daniel Wolpert replied, 'I don't see a pressing need to colonise other planets unless we can bring [these] resources back to Earth.",
+          "zh": "关于使用机器人去殖民其他星球并开发矿产资源这一问题，工程学教授丹尼尔·沃尔珀特回答道：“除非我们能把这些资源带回地球，否则我看不出有什么迫切需要去殖民其他星球。"
+        },
+        {
+          "id": "p2s2",
+          "en": "The vast majority of Earth is currently inaccessible to us.",
+          "zh": "目前，地球上绝大多数区域对我们而言仍无法进入。"
+        },
+        {
+          "id": "p2s3",
+          "en": "Using robots to gather resources nearer to home would seem to be a better use of our robotic tools.'",
+          "zh": "让机器人在离家更近的地方收集资源，似乎才是对我们机器人工具更好的利用。”"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "sentences": [
+        {
+          "id": "p3s1",
+          "en": "Meanwhile, for anthropology Professor Kathleen Richardson, the idea of 'colonisation' of other planets seemed morally dubious:",
+          "zh": "与此同时，在人类学教授凯瑟琳·理查德森看来，对其他星球进行“殖民”的想法在道德上令人存疑："
+        },
+        {
+          "id": "p3s2",
+          "en": "'I think whether we do something on Earth or on Mars we should always do it in the spirit of a genuine interest in \"the Other\", not to impose a particular model, but to meet \"the Other\".'",
+          "zh": "“我认为，无论我们是在地球上还是在火星上做某件事，都应始终以对‘他者’真正的兴趣为出发点；不是去强加某种特定模式，而是去与‘他者’相遇、接触。”"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "sentences": [
+        {
+          "id": "p4s1",
+          "en": "In response to the second question, 'How soon will machine intelligence outstrip human intelligence?', Rees mentions robots that are advanced enough to beat humans at chess, but then goes on to say, 'Robots are still limited in their ability to sense their environment: they can't yet recognise and move the pieces on a real chessboard as cleverly as a child can.",
+          "zh": "针对第二个问题——“机器智能多久会超越人类智能？”——里斯提到，机器人已经先进到足以在国际象棋上击败人类，但他随后又说：“机器人在感知环境的能力上仍然受限：它们还不能像一个孩子那样灵巧地识别并移动真实棋盘上的棋子。"
+        },
+        {
+          "id": "p4s2",
+          "en": "Later this century, however, their more advanced successors may relate to their surroundings, and to people, as adeptly as we do.",
+          "zh": "然而，在本世纪稍后，它们更先进的后继者或许能像我们一样熟练地与周围环境互动，并与人相处。"
+        },
+        {
+          "id": "p4s3",
+          "en": "Moral questions then arise.",
+          "zh": "届时，道德问题便会随之出现。"
+        },
+        {
+          "id": "p4s4",
+          "en": "Should we feel guilty about exploiting [sophisticated robots]?",
+          "zh": "……我们是否应当为利用[复杂的机器人]而感到内疚？"
+        },
+        {
+          "id": "p4s5",
+          "en": "Should we fret if they are underemployed, frustrated, or bored?'",
+          "zh": "如果它们得不到充分使用、感到受挫或无聊，我们是否该为此忧心？”"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "sentences": [
+        {
+          "id": "p5s1",
+          "en": "Wolpert's response to the question about machine intelligence outstripping human intelligence was this:",
+          "zh": "对于“机器智能何时会超越人类智能”这一问题，沃尔珀特的回应是："
+        },
+        {
+          "id": "p5s2",
+          "en": "'In a limited sense it already has.",
+          "zh": "“在某种有限意义上，它已经实现了。"
+        },
+        {
+          "id": "p5s3",
+          "en": "Machines can already navigate, remember and search for items with an ability that far outstrips humans.",
+          "zh": "机器已经能够进行导航、记忆并检索物品，其能力远远超过人类。"
+        },
+        {
+          "id": "p5s4",
+          "en": "However, there is no machine that can identify visual objects or speech with the reliability and flexibility of humans.",
+          "zh": "然而，目前还没有任何机器能像人类那样，以同等的可靠性与灵活性识别视觉物体或语音。"
+        },
+        {
+          "id": "p5s5",
+          "en": "Expecting a machine close to the creative intelligence of a human within the next 50 years would be highly ambitious.'",
+          "zh": "……“若指望在未来50年内出现一种在创造性智能上接近人类的机器，那将是极其雄心勃勃的设想。”"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "sentences": [
+        {
+          "id": "p6s1",
+          "en": "Richardson believes that our fear of machines becoming too advanced has more to do with human nature than anything intrinsic to the machines themselves.",
+          "zh": "理查德森认为，我们害怕机器变得过于先进，这更多源于人性，而非机器本身的任何内在属性。"
+        },
+        {
+          "id": "p6s2",
+          "en": "In her view, it stems from humans' tendency to personify inanimate objects: we create machines based on representations of ourselves, imagine that machines think and behave as we do, and therefore see them as an autonomous threat.",
+          "zh": "在她看来，这种恐惧源自人类拟人化无生命物体的倾向：我们依据自身的形象来创造机器，想象机器会像我们一样思考和行动，因此把它们视为一种独立自主的威胁。"
+        },
+        {
+          "id": "p6s3",
+          "en": "'One of the consequences of thinking that the problem lies with machines is that ... we tend to imagine they are greater and more powerful than they really are and subsequently they become so.'",
+          "zh": "“认为问题出在机器身上的一个后果是：……我们往往会把它们想象得比实际更伟大、更强大，而随后它们也就真的变成那样了。”"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "sentences": [
+        {
+          "id": "p7s1",
+          "en": "This led on to the third question, 'Should we be scared by advances in artificial intelligence?'",
+          "zh": "这就引出了第三个问题：“我们是否应该害怕人工智能的进步？”"
+        },
+        {
+          "id": "p7s2",
+          "en": "To this question, Rees replied, 'Those who should be worried are the futurologists who believe in the so-called \"singularity\".** ...",
+          "zh": "对此，里斯回答说：“真正该担心的是那些相信所谓‘奇点’的未来学家。**……”"
+        },
+        {
+          "id": "p7s3",
+          "en": "And another worry is that we are increasingly dependent on computer networks, and that these could behave like a single \"brain\" with a mind of its own, and with goals that may be contrary to human welfare.",
+          "zh": "另一个担忧是，我们正日益依赖计算机网络，而这些网络可能会像一个拥有自主意识的单一“大脑”那样运作，其目标甚至可能与人类福祉相悖。"
+        },
+        {
+          "id": "p7s4",
+          "en": "I think we should ensure that robots remain as no more than \"idiot savants\" lacking the capacity to outwit us, even though they may greatly surpass us in the ability to calculate and process information.'",
+          "zh": "我认为，我们应确保机器人至多只是缺乏智胜我们能力的“白痴天才”，尽管它们在计算与信息处理能力上可能远远超过我们。”"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "sentences": [
+        {
+          "id": "p8s1",
+          "en": "Wolpert's response was to say that we have already seen the damaging effects of artificial intelligence in the form of computer viruses.",
+          "zh": "沃尔珀特的回应是，我们已经以计算机病毒的形式看到了人工智能可能造成的破坏性影响。"
+        },
+        {
+          "id": "p8s2",
+          "en": "'But in this case,' he says, 'the real intelligence is the malicious designer.",
+          "zh": "“但在这种情况下，”他说，“真正的‘智能’其实来自心怀恶意的设计者。"
+        },
+        {
+          "id": "p8s3",
+          "en": "Critically, the benefits of computers outweigh the damage that computer viruses cause.",
+          "zh": "关键在于，计算机带来的收益超过了计算机病毒造成的损害。"
+        },
+        {
+          "id": "p8s4",
+          "en": "Similarly, while there may be misuses of robotics in the near future, the benefits that they will bring are likely to outweigh these negative aspects.'",
+          "zh": "同样地，尽管在不久的将来机器人技术可能会被滥用，但它们将带来的益处很可能会超过这些负面影响。”"
+        }
+      ]
+    },
+    {
+      "no": 9,
+      "sentences": [
+        {
+          "id": "p9s1",
+          "en": "Richardson's response to this question was this: 'We need to ask why fears of artificial intelligence and robots persist; none have in fact risen up and challenged human supremacy.'",
+          "zh": "理查德森对这一问题的回答是：“我们需要追问，为什么人们对人工智能和机器人的恐惧会持续存在；事实上，并没有任何机器人站出来挑战人类的主导地位。”"
+        },
+        {
+          "id": "p9s2",
+          "en": "She believes that as robots have never shown themselves to be a threat to humans, it seems unlikely that they ever will.",
+          "zh": "她认为，既然机器人从未表现出对人类构成威胁，那么它们将来也不太可能会成为威胁。"
+        },
+        {
+          "id": "p9s3",
+          "en": "In fact, she went on, 'Not all fear [robots]; many people welcome machine intelligence.'",
+          "zh": "事实上，她接着说：“并非所有人都害怕（机器人）；许多人欢迎机器智能。”"
+        }
+      ]
+    },
+    {
+      "no": 10,
+      "sentences": [
+        {
+          "id": "p10s1",
+          "en": "In answer to the fourth question, 'What can science fiction tell us about robotics?', Rees replied, 'I sometimes advise students that it's better to read first-rate science fiction than second-rate science – more stimulating, and perhaps no more likely to be wrong.'",
+          "zh": "在回答第四个问题“科幻作品能告诉我们关于机器人技术的什么？”时，里斯回应道：“我有时会建议学生，与其读二流的科学著作，不如读一流的科幻小说——更能激发思考，而且也许并不更容易出错。”"
+        }
+      ]
+    },
+    {
+      "no": 11,
+      "sentences": [
+        {
+          "id": "p11s1",
+          "en": "As his response, Wolpert commented, 'Science fiction has often been remarkable at predicting the future. ...",
+          "zh": "作为回应，沃尔珀特评论道：“科幻作品在预测未来方面常常令人惊叹。……"
+        },
+        {
+          "id": "p11s2",
+          "en": "Science fiction has painted a vivid spectrum of possible futures, from cute and helpful robots to dystopian robotic societies.",
+          "zh": "科幻作品描绘了一幅生动的未来光谱：从可爱且乐于助人的机器人，到反乌托邦式的机器人社会。"
+        },
+        {
+          "id": "p11s3",
+          "en": "Interestingly, almost no science fiction envisages a future without robots.'",
+          "zh": "有趣的是，几乎没有科幻作品设想一个没有机器人的未来。”"
+        }
+      ]
+    },
+    {
+      "no": 12,
+      "sentences": [
+        {
+          "id": "p12s1",
+          "en": "Finally, on the question of science fiction, Richardson pointed out that in modern society, people tend to think there is reality on the one hand, and fiction and fantasy on the other.",
+          "zh": "最后，谈到科幻这一问题时，理查德森指出，在现代社会中，人们往往认为一边是真实，另一边则是虚构与幻想。"
+        },
+        {
+          "id": "p12s2",
+          "en": "She then explained that the division did not always exist, and that scientists and technologists made this separation because they wanted to carve out the sphere of their work.",
+          "zh": "她接着解释说，这种划分并非自古就有；科学家和技术人员之所以做出这样的区分，是因为他们想为自己的工作划出一个独立的领域。"
+        },
+        {
+          "id": "p12s3",
+          "en": "'But the divide is not so clear cut, and that is why the worlds seem to collide at times,' she said.",
+          "zh": "她说：“但这种界限并没有那么泾渭分明，这也就是为什么这两个世界有时似乎会发生碰撞。”"
+        },
+        {
+          "id": "p12s4",
+          "en": "'In some cases, we need to bring these different understandings together to get a whole perspective.",
+          "zh": "“在某些情况下，我们需要把这些不同的理解方式结合起来，才能获得一个完整的视角。”"
+        },
+        {
+          "id": "p12s5",
+          "en": "Perhaps then, we won't be so frightened that something we create as a copy of ourselves will be a [threat] to us.'",
+          "zh": "“也许到那时，我们就不会那么害怕：我们按自身为蓝本创造出来的东西会成为对我们的威胁。”"
+        },
+        {
+          "id": "p12s6",
+          "en": "* terraforming: modifying a planet's atmosphere to suit human needs\n** singularity: the point when robots will be able to start creating ever more sophisticated versions of themselves",
+          "zh": "地球化改造：改变某个行星的大气，使其适合人类需要。\n奇点：机器人开始能够自行创造出越来越复杂的自身版本的时点。"
+        }
+      ]
+    }
+  ],
+  "questionGroups": [
+    {
+      "id": "reading:3194:9350",
+      "type": "matching",
+      "from": 27,
+      "to": 33,
+      "instruction": "Questions 27-33 Look at the following statements and the list of experts below. Match each statement with the correct expert, A, B or C. NB You may use any letter more than once.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Martin Rees"
+        },
+        {
+          "key": "B",
+          "text": "Daniel Wolpert"
+        },
+        {
+          "key": "C",
+          "text": "Kathleen Richardson"
+        }
+      ],
+      "items": [
+        {
+          "no": 27,
+          "stem": "For our own safety, humans will need to restrict the abilities of robots.",
+          "answer": "A",
+          "mine": "A",
+          "correct": true
+        },
+        {
+          "no": 28,
+          "stem": "The risk of robots harming us is less serious than humans believe it to be.",
+          "answer": "C",
+          "mine": "C",
+          "correct": true
+        },
+        {
+          "no": 29,
+          "stem": "It will take many decades for robot intelligence to be as imaginative as human intelligence.",
+          "answer": "B",
+          "mine": "B",
+          "correct": true
+        },
+        {
+          "no": 30,
+          "stem": "We may have to start considering whether we are treating robots fairly.",
+          "answer": "A",
+          "mine": "A",
+          "correct": true
+        },
+        {
+          "no": 31,
+          "stem": "Robots are probably of more help to us on Earth than in space.",
+          "answer": "B",
+          "mine": "B",
+          "correct": true
+        },
+        {
+          "no": 32,
+          "stem": "The ideas in high-quality science fiction may prove to be just as accurate as those found in the work of mediocre scientists.",
+          "answer": "A",
+          "mine": "A",
+          "correct": true
+        },
+        {
+          "no": 33,
+          "stem": "There are those who look forward to robots developing greater intelligence.",
+          "answer": "C",
+          "mine": "C",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "reading:3194:9351",
+      "type": "matching",
+      "from": 34,
+      "to": 36,
+      "instruction": "Questions 34-36 Complete each sentence with the correct ending, A-D, below.",
+      "options": [
+        {
+          "key": "A",
+          "text": "robots to explore outer space."
+        },
+        {
+          "key": "B",
+          "text": "advances made in machine intelligence so far."
+        },
+        {
+          "key": "C",
+          "text": "changes made to other planets for our own benefit."
+        },
+        {
+          "key": "D",
+          "text": "the harm already done by artificial intelligence."
+        }
+      ],
+      "items": [
+        {
+          "no": 34,
+          "stem": "Richardson and Rees express similar views regarding the ethical aspect of",
+          "answer": "C",
+          "mine": "D",
+          "correct": false
+        },
+        {
+          "no": 35,
+          "stem": "Rees and Wolpert share an opinion about the extent of",
+          "answer": "B",
+          "mine": "A",
+          "correct": false
+        },
+        {
+          "no": 36,
+          "stem": "Wolpert disagrees with Richardson on the question of",
+          "answer": "D",
+          "mine": "C",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "reading:3194:9352",
+      "type": "mcq",
+      "from": 37,
+      "to": 40,
+      "instruction": "Questions 37-40 Choose the correct letter, A, B, C or D.",
+      "items": [
+        {
+          "no": 37,
+          "stem": "What point does Richardson make about fear of machines?",
+          "options": [
+            {
+              "key": "A",
+              "text": "It has grown alongside the development of ever more advanced robots."
+            },
+            {
+              "key": "B",
+              "text": "It is the result of our inclination to attribute human characteristics to non-human entities."
+            },
+            {
+              "key": "C",
+              "text": "It has its origins in basic misunderstandings about how inanimate objects function."
+            },
+            {
+              "key": "D",
+              "text": "It demonstrates a key difference between human intelligence and machine intelligence."
+            }
+          ],
+          "answer": "B",
+          "mine": "C",
+          "correct": false
+        },
+        {
+          "no": 38,
+          "stem": "What potential advance does Rees see as a cause for concern?",
+          "options": [
+            {
+              "key": "A",
+              "text": "robots outnumbering people"
+            },
+            {
+              "key": "B",
+              "text": "robots having abilities which humans do not"
+            },
+            {
+              "key": "C",
+              "text": "artificial intelligence developing independent thought"
+            },
+            {
+              "key": "D",
+              "text": "artificial intelligence taking over every aspect of our lives"
+            }
+          ],
+          "answer": "C",
+          "mine": "D",
+          "correct": false
+        },
+        {
+          "no": 39,
+          "stem": "What does Wolpert emphasise in his response to the question about science fiction?",
+          "options": [
+            {
+              "key": "A",
+              "text": "how science fiction influences our attitudes to robots"
+            },
+            {
+              "key": "B",
+              "text": "how fundamental robots are to the science fiction genre"
+            },
+            {
+              "key": "C",
+              "text": "how the image of robots in science fiction has changed over time"
+            },
+            {
+              "key": "D",
+              "text": "how reactions to similar portrayals of robots in science fiction may vary"
+            }
+          ],
+          "answer": "B",
+          "mine": "D",
+          "correct": false
+        },
+        {
+          "no": 40,
+          "stem": "What is Richardson doing in her comment about reality and fantasy?",
+          "options": [
+            {
+              "key": "A",
+              "text": "warning people not to confuse one with the other"
+            },
+            {
+              "key": "B",
+              "text": "outlining ways in which one has impacted on the other"
+            },
+            {
+              "key": "C",
+              "text": "recommending a change of approach in how people view them"
+            },
+            {
+              "key": "D",
+              "text": "explaining why scientists have a different perspective on them from other people"
+            }
+          ],
+          "answer": "C",
+          "mine": "C",
+          "correct": true
+        }
+      ]
+    }
+  ],
+  "lexicon": {
+    "colonise": "v. 殖民；开拓定居",
+    "astrophysics": "n. 天体物理学",
+    "asteroid": "n. 小行星",
+    "fabrication": "n. 制造；装配",
+    "benign": "adj. 温和的；无害的",
+    "analogous": "adj. 类似的；可比拟的",
+    "exploit": "v. 开发利用；剥削",
+    "pressing": "adj. 紧迫的；迫切的",
+    "inaccessible": "adj. 难以到达的；无法进入的",
+    "dubious": "adj. 可疑的；值得怀疑的",
+    "impose": "v. 强加；推行",
+    "outstrip": "v. 超过；胜过",
+    "successor": "n. 继任者；后续一代",
+    "adeptly": "adv. 熟练地；灵巧地",
+    "fret": "v. 焦虑；烦恼",
+    "underemployed": "adj. 未充分就业的；大材小用的",
+    "intrinsic": "adj. 内在的；固有的",
+    "personify": "v. 拟人化；赋予人性",
+    "inanimate": "adj. 无生命的",
+    "autonomous": "adj. 自主的；自治的",
+    "futurologist": "n. 未来学家",
+    "welfare": "n. 福祉；福利",
+    "outwit": "v. 智胜；以智取胜",
+    "surpass": "v. 超越；胜过",
+    "malicious": "adj. 恶意的；蓄意破坏的",
+    "outweigh": "v. 超过；重于（利大于弊）",
+    "supremacy": "n. 霸权；至高无上的地位",
+    "mediocre": "adj. 平庸的；二流的",
+    "stimulating": "adj. 令人振奋的；有启发性的",
+    "spectrum": "n. 光谱；范围；系列",
+    "dystopian": "adj. 反乌托邦的",
+    "envisage": "v. 设想；展望",
+    "fundamental": "adj. 基础的；不可或缺的",
+    "genre": "n. 体裁；类型",
+    "portrayal": "n. 描绘；刻画",
+    "inclination": "n. 倾向；习性",
+    "collide": "v. 碰撞；冲突"
+  },
+  "review": {
+    "kicker": "复盘 · 剑桥雅思 20 · Test 3 · Passage 3",
+    "title": "单人匹配 7/7 全对，跨人对比 0/3 与单选 1/4 暴露两个新旧断点",
+    "lede": "这篇圆桌访谈用时 28 分 05 秒（比前几篇快了 3–10 分钟）、得分 <b>8 / 14（57%）</b>。你的单人观点定位非常扎实——<b>人物匹配 Q27–33 拿了 7/7 满分</b>，且 Q40（作者在干什么）也稳稳拿下；但首次遇到<b>「两人观点同/反对比」型句尾匹配（Q34–36）</b>时 0/3 团灭，单选题 Q37–39 也在 <em>personify</em> 原词陷阱、极端词脑补与段末句截断（以及 <code>how + adj.</code> 选项句式）上连丢 3 分。",
+    "stats": [
+      [
+        "8 / 14",
+        "得分",
+        1
+      ],
+      [
+        "28:05",
+        "用时",
+        0
+      ],
+      [
+        "7 / 7",
+        "人物匹配",
+        0
+      ],
+      [
+        "0 / 3",
+        "跨人句尾",
+        1
+      ]
+    ],
+    "bars": [
+      [
+        "人名 27–33",
+        100,
+        "7/7"
+      ],
+      [
+        "句尾 34–36",
+        0,
+        "0/3"
+      ],
+      [
+        "单选 37–40",
+        25,
+        "1/4"
+      ]
+    ],
+    "sections": [
+      {
+        "id": "matching-people",
+        "kind": "matching",
+        "title": "人物观点匹配 27–33",
+        "from": 27,
+        "to": 33,
+        "diag": "7/7 全对！你用双色高亮在全文标出三位教授的名字，再逐句核对各自观点，这套人名定位动作非常成熟。",
+        "items": [
+          {
+            "no": 27,
+            "label": "why-right",
+            "tag": "人物匹配",
+            "diag": "第 7 段末句 Rees 主张确保机器人只停留在 <em>idiot savants</em> 层面、<em>lacking the capacity to outwit us</em>（不能智胜人类），正对“限制机器人能力以保安全” → A（Martin Rees）。",
+            "chain": "",
+            "cites": [
+              {
+                "p": 7,
+                "b": [
+                  3
+                ]
+              }
+            ]
+          },
+          {
+            "no": 28,
+            "label": "why-right",
+            "tag": "人物匹配",
+            "diag": "第 6 段与第 9 段 Richardson 指出人们对机器人的恐惧源自人类自身拟人化倾向、机器从未表现出威胁，实际风险远低于人们想象 → C（Kathleen Richardson）。",
+            "chain": "",
+            "cites": [
+              {
+                "p": 6,
+                "b": [
+                  2
+                ]
+              },
+              {
+                "p": 9,
+                "b": [
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "no": 29,
+            "label": "why-right",
+            "tag": "人物匹配",
+            "diag": "第 5 段末句 Wolpert 称“指望未来 50 年（<em>next 50 years</em> ＝ <em>many decades</em>）内出现接近人类创造性智能（<em>creative intelligence</em> ＝ <em>imaginative</em>）的机器未免过于乐观” → B（Daniel Wolpert）。",
+            "chain": "",
+            "cites": [
+              {
+                "p": 5,
+                "b": [
+                  4
+                ]
+              }
+            ]
+          },
+          {
+            "no": 30,
+            "label": "why-right",
+            "tag": "人物匹配",
+            "diag": "第 4 段末三句 Rees 追问“剥削高级机器人该不该内疚、它们无聊受挫我们该不该担忧”（<em>Moral questions</em>）→ A（Martin Rees）。",
+            "chain": "",
+            "cites": [
+              {
+                "p": 4,
+                "b": [
+                  2,
+                  3,
+                  4
+                ]
+              }
+            ]
+          },
+          {
+            "no": 31,
+            "label": "why-right",
+            "tag": "人物匹配",
+            "diag": "第 2 段 Wolpert 认为地球大部分区域尚无法触及，用机器人在“离家更近的地方（<em>nearer to home</em>）”采集资源是更好的用法 → B（Daniel Wolpert）。",
+            "chain": "",
+            "cites": [
+              {
+                "p": 2,
+                "b": [
+                  1,
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "no": 32,
+            "label": "why-right",
+            "tag": "人物匹配",
+            "diag": "第 10 段 Rees 劝学生读一流科幻胜过二流科学（<em>first-rate science fiction</em> vs <em>second-rate science</em>），出错概率未必更高 → A（Martin Rees）。",
+            "chain": "",
+            "cites": [
+              {
+                "p": 10,
+                "b": [
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "no": 33,
+            "label": "why-right",
+            "tag": "人物匹配",
+            "diag": "第 9 段末句 Richardson 指出并非所有人都害怕，“许多人欢迎机器智能（<em>many people welcome machine intelligence</em>）” → C（Kathleen Richardson）。",
+            "chain": "",
+            "cites": [
+              {
+                "p": 9,
+                "b": [
+                  2
+                ]
+              }
+            ]
+          }
+        ],
+        "cites": []
+      },
+      {
+        "id": "matching-ending",
+        "kind": "matching",
+        "title": "句子结尾匹配（跨人对比）34–36",
+        "from": 34,
+        "to": 36,
+        "diag": "这组不是传统的“单人独白匹配”，而是把全文按<b>四个访谈问题切块</b>后，考<b>两位教授在同一问题下的立场是「相似」还是「相反」</b>。解题第一步必须先看题干关系词（<em>similar views / share an opinion / disagrees</em>），再把 A–D 四个选项先映射回对应的采访问题块（第 1 问→A/C，第 2 问→B，第 3 问→D），最后核对两人在该问题下的正负态度。",
+        "note": "切记：页末带星号的脚注（<code>* terraforming</code>）在雅思里几乎 100% 是直接考点，读题前先扫一眼脚注就能秒杀 Q34。",
+        "items": [
+          {
+            "no": 34,
+            "label": "why-wrong",
+            "tag": "跨人对比",
+            "diag": "你选 D，但 Richardson 在第 9 段明确认为 AI 从未威胁人类，不可能和 Rees 在“AI 已经造成的伤害”上看法相似。正确锚点在<b>第一问（殖民其他行星）</b>：P1 Rees 认为小行星采矿比行星地球化改造（<em>terraforming*</em>）更温和，行星应像南极一样受保护；P3 Richardson 直言殖民行星在道德上可疑（<em>morally dubious</em>），不应强加人类模式。页末脚注写着 <em>terraforming: modifying a planet's atmosphere to suit human needs</em> ＝ C（为人类自身利益改造其他行星）。",
+            "chain": "两人在“第一问”都对随意改造/殖民行星持伦理保留态度 → 对应脚注 <em>terraforming</em> 的改写 C。",
+            "cites": [
+              {
+                "p": 1,
+                "b": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "p": 3,
+                "b": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "p": 12,
+                "b": [
+                  5
+                ]
+              }
+            ]
+          },
+          {
+            "no": 35,
+            "label": "why-wrong",
+            "tag": "跨人对比",
+            "diag": "你选 A（用机器人探索外太空），犯了“把同话题当同观点”的坑：P1 Rees 支持测绘太阳系与太空采矿，P2 Wolpert 明确反对（<em>don't see a pressing need ... nearer to home</em>），两人在太空探索上意见<b>完全相反</b>！看<b>第二问（机器智能程度）</b>：P4 Rees 说机器感知环境仍受限（<em>still limited</em>），P5 Wolpert 说仅在有限意义上超越（<em>In a limited sense</em>）、视觉与语音识别远不如人——两人在“迄今为止机器智能的发展程度”上高度一致 → B。",
+            "chain": "<em>share an opinion about the extent of</em> 对应两人都用了 <em>limited</em> 来界定目前机器智能的进展 → B。",
+            "cites": [
+              {
+                "p": 4,
+                "b": [
+                  0
+                ]
+              },
+              {
+                "p": 5,
+                "b": [
+                  1,
+                  3
+                ]
+              }
+            ]
+          },
+          {
+            "no": 36,
+            "label": "why-wrong",
+            "tag": "跨人对比",
+            "diag": "前两题错位导致连环崩盘。核对<b>第三问（AI 是否可怕）</b>：P8 Wolpert 明言我们<em>已经看到</em> AI 通过计算机病毒造成的破坏（<em>already seen the damaging effects</em>）；P9 Richardson 反驳说机器人<em>从未</em>对人类表现出威胁（<em>never shown themselves to be a threat</em>）。两人在“AI 已经造成的危害”上正面分歧 → D。",
+            "chain": "Wolpert（已见破坏）vs Richardson（从未构成威胁）→ <em>disagrees ... on the question of</em> D。",
+            "cites": [
+              {
+                "p": 8,
+                "b": [
+                  0
+                ]
+              },
+              {
+                "p": 9,
+                "b": [
+                  1
+                ]
+              }
+            ]
+          }
+        ],
+        "cites": []
+      },
+      {
+        "id": "mcq",
+        "kind": "mcq",
+        "title": "选择题 37–40",
+        "from": 37,
+        "to": 40,
+        "diag": "Q40 准确抓住呼吁句选对；Q37–39 分别栽在：被原词 <em>inanimate objects</em> 钓鱼（37）、由 <em>dependent</em> 脑补极端词 <em>every aspect</em>（38）、漏读段末句且不熟 <code>how + adj. + S + be</code> 选项句式（39）。",
+        "items": [
+          {
+            "no": 37,
+            "label": "why-wrong",
+            "tag": "选择题",
+            "diag": "你选 C 是被原文原词 <em>inanimate objects</em> 钓走了——C 把动作偷换成了“误解无生命物体如何运作（<em>how inanimate objects function</em>）”，原文压根没提“运作原理”。原文第 6 段写的是 <em>stems from humans' tendency to personify inanimate objects</em>（源于人类把无生命物体拟人化的倾向），冒号后紧接着解释：想象机器像人一样思考行事。",
+            "chain": "<em>tendency</em> ＝ <em>inclination</em>；<em>personify inanimate objects</em> ＝ <em>attribute human characteristics to non-human entities</em>（把人类特征赋予非人类实体）→ B。",
+            "cites": [
+              {
+                "p": 6,
+                "b": [
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "no": 38,
+            "label": "why-wrong",
+            "tag": "选择题",
+            "diag": "你在第 7 段划了 <em>dependent</em>，随即脑补成了 D（AI 接管我们生活的<b>方方面面</b> <em>every aspect</em> —— 典型极端词陷阱）。但紧跟在 <em>dependent on computer networks</em> 后面的并列从句才是 Rees 真正担忧的潜在进展：<em>these could behave like a single \"brain\" with a mind of its own</em>。",
+            "chain": "<em>a single \"brain\" with a mind of its own</em>（像一个拥有独立意识的大脑）直接同义改写为 C（<em>developing independent thought</em>）。",
+            "cites": [
+              {
+                "p": 7,
+                "b": [
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "no": 39,
+            "label": "why-wrong",
+            "tag": "选择题",
+            "diag": "两处卡点叠加：① 第 11 段共 3 句，你的高亮停在第 2 句的 <em>vivid</em>，直接漏读了带强调副词的第 3 句 <em>Interestingly, almost no science fiction envisages a future without robots</em>；② 四个选项全用 <code>how</code> 引导名词性从句——其中 B 的 <code>how fundamental robots are to the science fiction genre</code> 是把表语形容词 <em>fundamental</em> 提前到 <em>how</em> 后（正常语序：<em>robots are [how] fundamental to the science fiction genre</em>，意为“机器人对科幻体裁有多么不可或缺”）。而你选的 D 意思是“人们对科幻中相似机器人描绘的<em>反应</em>可能各不相同”，原文第 2 句说的是科幻<em>描绘本身</em>丰富多样，没说读者反应不同。",
+            "chain": "“几乎没有科幻能想象没有机器人的未来” ＝ 机器人是科幻体裁极其基础/不可或缺的元素 → B。",
+            "cites": [
+              {
+                "p": 11,
+                "b": [
+                  1,
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "no": 40,
+            "label": "why-right",
+            "tag": "选择题",
+            "diag": "第 12 段第 4 句 Richardson 呼吁 <em>we need to bring these different understandings together to get a whole perspective</em>（需要把现实与幻想的不同理解融合起来看待全局）→ C（建议改变人们看待二者的视角/方式）。问 <em>What is X doing</em> 抓呼吁句非常稳！",
+            "chain": "",
+            "cites": [
+              {
+                "p": 12,
+                "b": [
+                  3,
+                  4
+                ]
+              }
+            ]
+          }
+        ],
+        "cites": []
+      }
+    ],
+    "diagnoses": [
+      {
+        "n": "病灶 01",
+        "t": "跨人对比只看话题不看极性",
+        "p": "Q34–36 是“两人观点同/反”交叉匹配。Q35 看到 Rees 和 Wolpert 都聊了太空就选 A，忘了题干要的是 <em>share an opinion</em>（两人明明一赞一反）；同时漏看页末 <code>* terraforming</code> 脚注，直接错失 Q34 的 C。"
+      },
+      {
+        "n": "病灶 02",
+        "t": "段末句截断复发",
+        "p": "Q39 所在第 11 段仅 3 句话，你的高亮停在第 2 句的 <em>vivid</em>，整句漏掉带信号词 <em>Interestingly</em> 的末句。这与剑 19 T3 P3 Q28 停在第三并列前完全同源。"
+      },
+      {
+        "n": "病灶 03",
+        "t": "原词钓鱼 + how+adj. 句式生疏",
+        "p": "Q37 看到原词 <em>inanimate objects</em> 就选 C 而忽略动词被偷换；Q38 看到 <em>dependent</em> 选极端词 <em>every aspect</em>；Q39 对 <code>how + 形容词 + 主语 + be</code> 这一高频选项句式不熟导致没读出 B 的准确含义。"
+      }
+    ],
+    "actions": [
+      "<b>跨人对比题先画「话题 × 态度」小表</b>：遇到两三个专家轮流答同一组问题的文章，先按采访问题分块，在每个问题下给三个人标 <code>+ / - / 中立</code>，再对应 <em>similar / share / disagree</em>。",
+      "<b>星号脚注当正文读</b>：文末 <code>*</code> / <code>**</code> 解释（如 <em>terraforming</em>）是出题人主动递出来的同义替换钥匙，扫描题干前先看一眼。",
+      "<b>吃透 <code>how + adj. + S + be</code> 选项句式</b>：见到 <code>how fundamental robots are to X</code>，立刻把形容词放回 <code>be</code> 后面还原成 <code>robots are very fundamental to X</code>，一秒读懂。",
+      "<b>短段落必须读到最后一个句号</b>：3–4 句的短段（如 P11），答案极常藏在带 <em>Interestingly / However</em> 的最后一句。"
+    ],
+    "end": "单人匹配 7/7 满分＋Q40 功能题命中＋用时降到 28 分钟，说明你的底盘正在变稳；这次丢的 6 分里，3 分是首次碰到“跨人观点对比”没建态度矩阵，3 分是单选老习惯加一个特定选项句式盲区——拆开看全都是能一次补齐的硬规则。"
+  },
+  "guide": {
+    "kicker": "读懂 · 剑桥雅思 20 · Test 3 · Passage 3 · Robots and us",
+    "title": "四道问题 × 三位学者：一张 4×3 观点矩阵读透全文",
+    "lede": "这篇文章不是传统线性议论文，而是一场<b>圆桌访谈实录</b>：天体物理学家 <b>Martin Rees</b>、工程学家 <b>Daniel Wolpert</b>、人类学家 <b>Kathleen Richardson</b> 轮流回答 4 个关于机器人的问题。读这种文章不需要从头背细节，只要在脑中建一张 <b>4 个问题 × 3 位学者</b>的立场表，全篇 14 题自动对号入座。",
+    "thesis": "面对太空殖民、机器超越人类、AI 恐惧与科幻价值四个议题，物理学家 Rees 务实谨慎（保行星、防网络独立意识），工程学家 Wolpert 偏技术现实主义（先开发地球、收益大于病毒危害），人类学家 Richardson 则把焦点拉回人类自身（质疑殖民伦理、指出恐惧源于拟人化而非机器本身）。",
+    "structureTitle": "12 段＝4 个访谈问题 × 每问 3 人轮流作答（每 3 段一轮）",
+    "band": [
+      {
+        "n": 1,
+        "f": "Q1 · Rees",
+        "s": "t"
+      },
+      {
+        "n": 2,
+        "f": "Q1 · Wolpert",
+        "s": "g"
+      },
+      {
+        "n": 3,
+        "f": "Q1 · Richardson",
+        "s": "a"
+      },
+      {
+        "n": 4,
+        "f": "Q2 · Rees",
+        "s": "t"
+      },
+      {
+        "n": 5,
+        "f": "Q2 · Wolpert",
+        "s": "g"
+      },
+      {
+        "n": 6,
+        "f": "Q2 · Richardson",
+        "s": "a"
+      },
+      {
+        "n": 7,
+        "f": "Q3 · Rees",
+        "s": "t"
+      },
+      {
+        "n": 8,
+        "f": "Q3 · Wolpert",
+        "s": "g"
+      },
+      {
+        "n": 9,
+        "f": "Q3 · Richardson",
+        "s": "a"
+      },
+      {
+        "n": 10,
+        "f": "Q4 · Rees",
+        "s": "t"
+      },
+      {
+        "n": 11,
+        "f": "Q4 · Wolpert",
+        "s": "g"
+      },
+      {
+        "n": 12,
+        "f": "Q4 · Richardson",
+        "s": "a"
+      }
+    ],
+    "legend": [
+      {
+        "s": "t",
+        "text": "Martin Rees · 天体物理学（1、4、7、10 段）"
+      },
+      {
+        "s": "g",
+        "text": "Daniel Wolpert · 工程学（2、5、8、11 段）"
+      },
+      {
+        "s": "a",
+        "text": "Kathleen Richardson · 人类学（3、6、9、12 段）"
+      }
+    ],
+    "argument": {
+      "negativeTitle": "主要分歧点（谁和谁唱反调）",
+      "negative": [
+        {
+          "t": "太空探索（P1 vs P2）　",
+          "p": "Rees 主张先测绘太阳系、开采小行星；Wolpert 反对舍近求远，认为地球大片区域尚未开发，机器人应优先用在地球。"
+        },
+        {
+          "t": "AI 现实危害（P8 vs P9）　",
+          "p": "Wolpert 指出计算机病毒已展现 AI 破坏力（虽收益更大）；Richardson 直言机器人从未对人类构成威胁，今后也不太可能。"
+        }
+      ],
+      "positiveTitle": "关键共识点（谁和谁站一起）",
+      "positive": [
+        {
+          "t": "行星改造伦理（P1 & P3）　",
+          "p": "Rees 反对强行地球化改造（terraforming），主张像南极一样保护；Richardson 认为殖民在道德上可疑，不应强加人类模式。"
+        },
+        {
+          "t": "机器智能现状（P4 & P5）　",
+          "p": "Rees 指出机器感知环境仍受限（不如小孩移棋子）；Wolpert 认为仅在有限领域超越人类，视觉、语音与创造力仍差得远。"
+        }
+      ],
+      "punch": "这篇的 Q34–36 本质就是把上面这张<b>「共识 vs 分歧」对照表</b>直接做成三道句尾配对题。"
+    },
+    "rows": [
+      {
+        "n": 1,
+        "w": "Rees",
+        "s": "t",
+        "d": "答 Q1（太空殖民）：支持机器人测绘太阳系与采小行星，认为比“地球化改造”温和现实，行星应像南极一样保护。"
+      },
+      {
+        "n": 2,
+        "w": "Wolpert",
+        "s": "g",
+        "d": "答 Q1（太空殖民）：除非能把资源运回地球否则没迫切需求；地球大部分尚不可及，机器人在地球更有用。"
+      },
+      {
+        "n": 3,
+        "w": "Richardson",
+        "s": "a",
+        "d": "答 Q1（太空殖民）：殖民概念在道德上可疑，无论在地球还是火星都应尊重“他者”，而非强加人类模式。"
+      },
+      {
+        "n": 4,
+        "w": "Rees",
+        "s": "t",
+        "d": "答 Q2（机器智能）：下棋强但感知环境仍受限；若本世纪晚些时候变得像人一样敏锐，则会出现“是否剥削机器人”的伦理问题。"
+      },
+      {
+        "n": 5,
+        "w": "Wolpert",
+        "s": "g",
+        "d": "答 Q2（机器智能）：在导航、记忆等有限领域已超越人类，但视觉与语音识别远不如人；50 年内接近人类创造力过于乐观。"
+      },
+      {
+        "n": 6,
+        "w": "Richardson",
+        "s": "a",
+        "d": "答 Q2（机器智能）：怕机器太先进其实是人性的投射——人类习惯把无生命物体拟人化（personify），想象它们像人一样思考而视作威胁。"
+      },
+      {
+        "n": 7,
+        "w": "Rees",
+        "s": "t",
+        "d": "答 Q3（AI 恐惧）：担心“奇点”的未来学家该愁；另一担忧是人类过度依赖网络，网络可能演化出违背人类福祉的独立意识；应把机器人限制在“白痴学者”层面。"
+      },
+      {
+        "n": 8,
+        "w": "Wolpert",
+        "s": "g",
+        "d": "答 Q3（AI 恐惧）：计算机病毒已展现破坏力（但真正作恶的是设计者）；总体而言电脑与机器人的收益远大于潜在滥用与危害。"
+      },
+      {
+        "n": 9,
+        "w": "Richardson",
+        "s": "a",
+        "d": "答 Q3（AI 恐惧）：反问恐惧为何挥之不去——机器人从未反叛挑战人类霸权，也不太可能成为威胁；而且很多人其实欢迎机器智能。"
+      },
+      {
+        "n": 10,
+        "w": "Rees",
+        "s": "t",
+        "d": "答 Q4（科幻作用）：建议学生读一流科幻胜过二流科学——更有启发，且未必更容易出错。"
+      },
+      {
+        "n": 11,
+        "w": "Wolpert",
+        "s": "g",
+        "d": "答 Q4（科幻作用）：科幻常精准预言未来，描绘了从可爱助手到反乌托邦的光谱；有趣的是，几乎没有科幻能想象没有机器人的未来。"
+      },
+      {
+        "n": 12,
+        "w": "Richardson",
+        "s": "a",
+        "d": "答 Q4（科幻作用）：现实与幻想的割裂是科学家为划定工作边界人为造出的；二者本不泾渭分明，应把不同理解合起来看全局，恐惧也会随之减轻。"
+      }
+    ],
+    "terms": [
+      {
+        "k": "terraforming",
+        "en": "行星地球化改造（文末星号脚注）",
+        "d": "原文脚注：modifying a planet's atmosphere to suit human needs。直接对应 Q34 正确答案 C（changes made to other planets for our own benefit）。"
+      },
+      {
+        "k": "personify",
+        "en": "拟人化；赋予人性",
+        "d": "第 6 段核心动词：把无生命物体（inanimate objects）当成人来看待、想象其有思维和行为。对应 Q37 正确答案 B（attribute human characteristics to non-human entities）。"
+      },
+      {
+        "k": "idiot savants",
+        "en": "白痴学者（某单项极强但缺乏综合心智）",
+        "d": "第 7 段 Rees 用来比喻理想的机器人边界：计算与信息处理远超人类，但没有独立心智去智胜（outwit）人类。"
+      }
+    ],
+    "echo": {
+      "neg": "我们按自身形象造出机器，想象机器像我们一样思考和行事，于是把它们视为自主威胁。（第 6 段 · Richardson）",
+      "pos": "在某些情况下，我们需要把现实与幻想这些不同的理解融合起来看清全局——也许那时，我们就不会如此害怕自己造出来的复制品会成为威胁。（第 12 段 · Richardson）",
+      "note": "Richardson 的四段发言有一条贯穿始终的暗线：恐惧不在机器的芯片里，而在人类“把机器当成另一个自己”的心理投射里。"
+    },
+    "why": [
+      {
+        "t": "Q34–36 为什么比普通人名匹配难？",
+        "p": "普通人名匹配（Q27–33）是「1 句话 → 1 个人」，你 7/7 全对；而 Q34–36 是「2 个人在同一问题下的关系（同/反）→ 1 个高度概括的话题」。不先按 4 个访谈问题分块、不标正负态度，极易把“同话题但观点相反”的 A 误判成一致。"
+      },
+      {
+        "t": "Q39 四个选项全是 how 引导的名词性从句",
+        "p": "特别是正确答案 B：<code>how fundamental robots are to the science fiction genre</code>，把表语形容词 <em>fundamental</em> 提前到了 <em>how</em> 后面；还原成陈述句 <code>robots are [very] fundamental to the science fiction genre</code> 即可瞬间读懂。"
+      }
+    ],
+    "side": "<b>实战小建议：</b><br>遇到这类“3 位专家答 4 个问题”的圆桌访谈篇，做完单人匹配（Q27–33）其实你已经把全文精读过一遍了；接着做跨人对比（Q34–36）时，千万别重新瞎扫全文，直接回想每个问题下三个人分别是“赞成还是反对”就能秒配。",
+    "end": "12 段其实工整得像一张 4×3 表格：每一轮 3 段固定按 Rees → Wolpert → Richardson 顺序轮答。看透这个网格，单人题和跨人题都能在 20 分钟内解决。"
+  }
+}

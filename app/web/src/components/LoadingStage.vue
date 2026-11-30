@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { lang } from '../i18n'
 
 interface Quote {
@@ -8,6 +8,17 @@ interface Quote {
   authorEn: string
   authorZh: string
 }
+
+const props = withDefaults(
+  defineProps<{
+    compact?: boolean
+    rotateMs?: number
+  }>(),
+  {
+    compact: false,
+    rotateMs: 0,
+  },
+)
 
 const QUOTES: Quote[] = [
   {
@@ -48,24 +59,55 @@ const QUOTES: Quote[] = [
   },
 ]
 
-const picked = QUOTES[Math.floor(Math.random() * QUOTES.length)]
+const quoteIndex = ref(Math.floor(Math.random() * QUOTES.length))
+const picked = computed(() => QUOTES[quoteIndex.value])
 const isZh = computed(() => lang.value === 'zh')
+
+let rotateTimer = 0
+
+onMounted(() => {
+  if (props.rotateMs > 0 && QUOTES.length > 1) {
+    rotateTimer = window.setInterval(() => {
+      let next = Math.floor(Math.random() * QUOTES.length)
+      if (next === quoteIndex.value) {
+        next = (quoteIndex.value + 1) % QUOTES.length
+      }
+      quoteIndex.value = next
+    }, props.rotateMs)
+  }
+})
+
+onBeforeUnmount(() => {
+  if (rotateTimer) {
+    window.clearInterval(rotateTimer)
+    rotateTimer = 0
+  }
+})
 </script>
 
 <template>
-  <div class="loading-stage" role="status" aria-live="polite" data-no-lookup>
+  <div
+    class="loading-stage"
+    :class="{ compact }"
+    role="status"
+    aria-live="polite"
+    data-no-lookup
+  >
     <div class="orb" aria-hidden="true">
       <span class="ring ring-outer" />
       <span class="ring ring-inner" />
       <span class="core" />
     </div>
-    <figure class="quote">
+    <figure :key="quoteIndex" class="quote">
       <blockquote class="quote-en serif">“{{ picked.en }}”</blockquote>
       <p v-if="isZh" class="quote-zh">{{ picked.zh }}</p>
       <figcaption class="quote-author">
         — {{ isZh ? picked.authorZh : picked.authorEn }}
       </figcaption>
     </figure>
+    <div v-if="$slots.default" class="extra">
+      <slot />
+    </div>
   </div>
 </template>
 
@@ -80,6 +122,12 @@ const isZh = computed(() => lang.value === 'zh')
   min-height: 60svh;
   padding: 32px 24px;
   text-align: center;
+}
+
+.loading-stage.compact {
+  flex: none;
+  min-height: 260px;
+  padding: 24px 16px;
 }
 
 .orb {
@@ -123,6 +171,7 @@ const isZh = computed(() => lang.value === 'zh')
 .quote {
   max-width: 460px;
   margin: 0;
+  animation: quote-in 0.35s var(--ease-out-cubic);
 }
 
 .quote-en {
@@ -149,6 +198,23 @@ const isZh = computed(() => lang.value === 'zh')
   font-family: var(--font-sans);
   font-size: var(--text-xs);
   letter-spacing: 0.04em;
+}
+
+.extra {
+  width: 100%;
+  max-width: 340px;
+  margin-top: 4px;
+}
+
+@keyframes quote-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes spin {
@@ -178,7 +244,8 @@ const isZh = computed(() => lang.value === 'zh')
 @media (prefers-reduced-motion: reduce) {
   .ring-outer,
   .ring-inner,
-  .core {
+  .core,
+  .quote {
     animation: none;
   }
 }

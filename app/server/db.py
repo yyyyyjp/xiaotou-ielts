@@ -123,7 +123,28 @@ CREATE UNIQUE INDEX IF NOT EXISTS ux_attempts_client_id
   ON attempts(client_id) WHERE client_id <> '';
 """
 
-MIGRATIONS = [MIGRATION_1, MIGRATION_2]
+MIGRATION_3 = """
+CREATE TABLE IF NOT EXISTS notes (
+  id          TEXT    PRIMARY KEY,
+  excerpt     TEXT    NOT NULL DEFAULT '',
+  content     TEXT    NOT NULL DEFAULT '',
+  tags        TEXT    NOT NULL DEFAULT '[]',
+  context     TEXT    NOT NULL DEFAULT '',
+  context_zh  TEXT    NOT NULL DEFAULT '',
+  source      TEXT    NOT NULL DEFAULT '',
+  pack_id     TEXT    NOT NULL DEFAULT '',
+  sentence_id TEXT    NOT NULL DEFAULT '',
+  para        INTEGER NOT NULL DEFAULT 0,
+  pinned      INTEGER NOT NULL DEFAULT 0,
+  created_at  INTEGER NOT NULL,
+  updated_at  INTEGER NOT NULL,
+  deleted_at  INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS ix_notes_updated ON notes(updated_at);
+CREATE INDEX IF NOT EXISTS ix_notes_pack ON notes(pack_id);
+"""
+
+MIGRATIONS = [MIGRATION_1, MIGRATION_2, MIGRATION_3]
 
 _conn = sqlite3.connect(DB_PATH, check_same_thread=False)
 _conn.row_factory = sqlite3.Row
@@ -217,8 +238,20 @@ def db_version() -> int:
 
 
 def audio_path(name: str) -> Path | None:
-    """音频文件名 → 路径，挡掉路径穿越。"""
-    if not name or "/" in name or "\\" in name or ".." in name:
+    """音频相对路径 → 绝对路径，允许 uploads/<file>，严格挡掉路径穿越。"""
+    if not name or "\\" in name or ".." in name or name.startswith("/"):
         return None
-    p = AUDIO_DIR / name
-    return p if p.exists() else None
+    parts = [p for p in name.split("/") if p]
+    if len(parts) == 1:
+        p = AUDIO_DIR / parts[0]
+    elif len(parts) == 2 and parts[0] == "uploads":
+        p = AUDIO_DIR / "uploads" / parts[1]
+    else:
+        return None
+    try:
+        resolved = p.resolve()
+        if not str(resolved).startswith(str(AUDIO_DIR.resolve())):
+            return None
+    except OSError:
+        return None
+    return resolved if resolved.is_file() else None

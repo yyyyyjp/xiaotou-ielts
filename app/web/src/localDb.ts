@@ -1,4 +1,5 @@
 import type {
+  NoteItem,
   PackDetail,
   PackSummary,
   SyncAttemptRecord,
@@ -14,6 +15,7 @@ export type StoreName =
   | 'vocab'
   | 'sessions'
   | 'attempts'
+  | 'notes'
   | 'outbox'
 
 export interface CachedPackDetail {
@@ -25,7 +27,7 @@ export interface CachedPackDetail {
 
 export interface OutboxRecord {
   opId: string
-  kind: 'vocab' | 'session' | 'attempt'
+  kind: 'vocab' | 'session' | 'attempt' | 'note'
   key: string
   payload: unknown
   ts: number
@@ -35,7 +37,7 @@ export type CompactDictTuple = [string, string, string, string, number, string]
 
 const USER_DB_PREFIX = 'xiaotou_local_v2_'
 const DICT_DB_NAME = 'xiaotou_dict_v1'
-const DB_VERSION = 1
+const DB_VERSION = 2
 
 const USER_STORES: StoreName[] = [
   'meta',
@@ -44,6 +46,7 @@ const USER_STORES: StoreName[] = [
   'vocab',
   'sessions',
   'attempts',
+  'notes',
   'outbox',
 ]
 
@@ -297,4 +300,5 @@ export async function setMeta<T>(key: string, value: T): Promise<void> {
 }
 
 export type LocalVocab = VocabItem & { deletedAt: number }
+export type LocalNote = NoteItem & { deletedAt: number }
 export type { PackSummary, PackDetail, SyncSessionRecord, SyncAttemptRecord }
