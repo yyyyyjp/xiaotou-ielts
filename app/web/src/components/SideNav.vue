@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
+import { isAiConfigured, openAiSettings } from '../aiConfig'
 import { lang, setLang, t } from '../i18n'
 import { dueCount, refreshVocabCounts } from '../state'
 import { setTheme, theme } from '../theme'
@@ -14,6 +15,7 @@ const links: { path: string; label: string; icon: IconName }[] = [
   { path: '/', label: 'nav.overview', icon: 'home' },
   { path: '/read', label: 'nav.read', icon: 'book' },
   { path: '/dictate', label: 'nav.dictate', icon: 'headphones' },
+  { path: '/maps', label: 'nav.maps', icon: 'compass' },
   { path: '/vocab', label: 'nav.vocab', icon: 'bookmark' },
   { path: '/notes', label: 'nav.notes', icon: 'notebook' },
   { path: '/stats', label: 'nav.stats', icon: 'chart' },
@@ -49,6 +51,20 @@ watch(() => route.fullPath, refreshVocabCounts)
 
     <div class="sync-slot">
       <SyncStatus />
+      <button
+        type="button"
+        class="ai-btn"
+        :title="t('ai.navLabel')"
+        :aria-label="t('ai.navLabel')"
+        @click="openAiSettings"
+      >
+        <Icon name="sparkles" :size="14" />
+        <span class="ai-lbl">{{ t('ai.navLabel') }}</span>
+        <span class="ai-state" :class="{ on: isAiConfigured }">
+          <i class="ai-dot" aria-hidden="true" />
+          {{ isAiConfigured ? t('ai.navStatusOn') : t('ai.navStatusOff') }}
+        </span>
+      </button>
     </div>
 
     <div class="prefs">
@@ -164,7 +180,64 @@ watch(() => route.fullPath, refreshVocabCounts)
 }
 
 .sync-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   margin-bottom: 8px;
+}
+
+.ai-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 10px;
+  border: 0.5px solid var(--line-hair);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  color: var(--fg-2);
+  font-size: 12px;
+  text-align: left;
+  transition: background-color 0.16s var(--ease-out-cubic), color 0.16s var(--ease-out-cubic);
+}
+
+.ai-btn:hover {
+  background: var(--bg-sunken);
+  color: var(--fg);
+}
+
+.ai-lbl {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ai-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--fg-3);
+  font-size: 10.5px;
+  flex-shrink: 0;
+}
+
+.ai-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fg-3);
+  opacity: 0.45;
+}
+
+.ai-state.on {
+  color: var(--ok);
+}
+
+.ai-state.on .ai-dot {
+  background: var(--ok);
+  opacity: 1;
 }
 
 .prefs {
@@ -273,8 +346,20 @@ watch(() => route.fullPath, refreshVocabCounts)
   }
 
   .sync-slot {
+    flex-direction: row;
+    align-items: center;
     margin-bottom: 0;
     margin-left: auto;
+  }
+
+  .ai-btn {
+    width: auto;
+    padding: 5px 8px;
+  }
+
+  .ai-lbl,
+  .ai-state {
+    display: none;
   }
 
   .seg button {

@@ -1,0 +1,2111 @@
+{
+  "schemaVersion": 2,
+  "id": "cam17-t3-p3",
+  "kind": "reading",
+  "origin": "custom",
+  "meta": {
+    "book": "剑桥雅思 17",
+    "test": "Test 3",
+    "passage": "Passage 3",
+    "title": "Building the Skyline: The Birth and Growth of Manhattan's Skyscrapers",
+    "durationSec": 1997,
+    "score": "8 / 14",
+    "source": "idictation"
+  },
+  "attempt": {
+    "source": "idictation",
+    "submittedAt": "2026-12-02T08:05:24.000000Z",
+    "durationSec": 1997,
+    "score": 8,
+    "total": 14,
+    "answered": 14,
+    "blank": 0,
+    "wrong": 6,
+    "accuracy": 0.5714,
+    "byType": [
+      {
+        "label": "单选",
+        "correct": 2,
+        "total": 5,
+        "accuracy": 0.4
+      },
+      {
+        "label": "摘要填空",
+        "correct": 3,
+        "total": 5,
+        "accuracy": 0.6
+      },
+      {
+        "label": "判断题(Y/N/NG)",
+        "correct": 3,
+        "total": 4,
+        "accuracy": 0.75
+      }
+    ],
+    "highlights": [
+      {
+        "text": "Barr",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 31,
+        "before": "ding the Skyline, Jason ",
+        "after": " takes the reader throug"
+      },
+      {
+        "text": "detailed history",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 63,
+        "before": "es the reader through a ",
+        "after": " of New York City. The b"
+      },
+      {
+        "text": "workers",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 252,
+        "before": " the early decisions of ",
+        "after": " and firms shaped the sk"
+      },
+      {
+        "text": "firms",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 264,
+        "before": "ecisions of workers and ",
+        "after": " shaped the skyline we s"
+      },
+      {
+        "text": "shaped",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 270,
+        "before": "ns of workers and firms ",
+        "after": " the skyline we see toda"
+      },
+      {
+        "text": "primarily historical and addresses",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 375,
+        "before": "nct parts. The first is ",
+        "after": " New York's settlement a"
+      },
+      {
+        "text": "settlement",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 421,
+        "before": "nd addresses New York's ",
+        "after": " and growth from 1609 to"
+      },
+      {
+        "text": "growth",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 436,
+        "before": "w York's settlement and ",
+        "after": " from 1609 to 1900; the "
+      },
+      {
+        "text": "commenting",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 544,
+        "before": "compilation of chapters ",
+        "after": " on different aspects of"
+      },
+      {
+        "text": "different aspects",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 558,
+        "before": " chapters commenting on ",
+        "after": " of New York's urban dev"
+      },
+      {
+        "text": "changes",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 647,
+        "before": "rganization of the book ",
+        "after": " somewhat between the fi"
+      },
+      {
+        "text": "first",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 366,
+        "before": "two distinct parts. The ",
+        "after": " is primarily historical"
+      },
+      {
+        "text": "second",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 466,
+        "before": " from 1609 to 1900; the ",
+        "after": " deals primarily with th"
+      },
+      {
+        "text": "Barr's related research papers",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 746,
+        "before": " incorporate aspects of ",
+        "after": "."
+      },
+      {
+        "text": "begins",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 5,
+        "before": "Barr ",
+        "after": " chapter one by taking t"
+      },
+      {
+        "text": "1609",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 448,
+        "before": "tlement and growth from ",
+        "after": " to 1900; the second dea"
+      },
+      {
+        "text": "walking tour",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 217,
+        "before": "es on to a subterranean ",
+        "after": " of the city, indicating"
+      },
+      {
+        "text": "subsoil",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 295,
+        "before": "ock and water below the ",
+        "after": ", before taking the read"
+      },
+      {
+        "text": "surface",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 341,
+        "before": " the reader back to the ",
+        "after": ". His love of the city c"
+      },
+      {
+        "text": "two",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 342,
+        "before": "yline is organized into ",
+        "after": " distinct parts. The fir"
+      },
+      {
+        "text": "three",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 17,
+        "before": "Chapters two and ",
+        "after": " take the reader up to t"
+      },
+      {
+        "text": "informative",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 254,
+        "before": " War. Both chapters are ",
+        "after": " and well researched and"
+      },
+      {
+        "text": "well researched",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 270,
+        "before": "ers are informative and ",
+        "after": " and set the stage for t"
+      },
+      {
+        "text": "tenements",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 423,
+        "before": "his claim that existing ",
+        "after": "* prevented skyscrapers "
+      },
+      {
+        "text": "tenements",
+        "scope": "article",
+        "level": 2,
+        "para": 3,
+        "char": 423,
+        "before": "his claim that existing ",
+        "after": "* prevented skyscrapers "
+      },
+      {
+        "text": "performing the necessary “slum clearance”'",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 539,
+        "before": "loper was interested in ",
+        "after": ". Later in the book, Bar"
+      },
+      {
+        "text": "bedrock",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 641,
+        "before": "claim that the depth of ",
+        "after": "** was not a limiting fa"
+      },
+      {
+        "text": "not a limiting factor",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 655,
+        "before": " depth of bedrock** was ",
+        "after": " for developers, as foun"
+      },
+      {
+        "text": "costs",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 707,
+        "before": "velopers, as foundation ",
+        "after": " were a small fraction o"
+      },
+      {
+        "text": "slum clearance",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 565,
+        "before": "rforming the necessary “",
+        "after": "”'. Later in the book, B"
+      },
+      {
+        "text": "limiting",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 661,
+        "before": " of bedrock** was not a ",
+        "after": " factor for developers, "
+      },
+      {
+        "text": "not",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 655,
+        "before": " depth of bedrock** was ",
+        "after": " a limiting factor for d"
+      },
+      {
+        "text": "four",
+        "scope": "article",
+        "level": 1,
+        "para": 4,
+        "char": 8,
+        "before": "Chapter ",
+        "after": " focuses on immigration "
+      },
+      {
+        "text": "immigration",
+        "scope": "article",
+        "level": 1,
+        "para": 4,
+        "char": 24,
+        "before": "Chapter four focuses on ",
+        "after": " and the location of nei"
+      },
+      {
+        "text": "19th",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 473,
+        "before": "York residence of early ",
+        "after": "-century vice-president "
+      },
+      {
+        "text": "amenities",
+        "scope": "article",
+        "level": 1,
+        "para": 4,
+        "char": 203,
+        "before": "cations in terms of the ",
+        "after": " available in the area. "
+      },
+      {
+        "text": "Most",
+        "scope": "article",
+        "level": 1,
+        "para": 4,
+        "char": 236,
+        "before": " available in the area. ",
+        "after": " of these enclaves were "
+      },
+      {
+        "text": "least valuable land",
+        "scope": "article",
+        "level": 1,
+        "para": 4,
+        "char": 279,
+        "before": "ves were located on the ",
+        "after": ", between the industries"
+      },
+      {
+        "text": "waterfront",
+        "scope": "article",
+        "level": 1,
+        "para": 4,
+        "char": 338,
+        "before": "dustries located on the ",
+        "after": " and the wealthy neighbo"
+      },
+      {
+        "text": "five",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 96,
+        "before": "aper height. In chapter ",
+        "after": ", Barr distinguishes bet"
+      },
+      {
+        "text": "five",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 96,
+        "before": "aper height. In chapter ",
+        "after": ", Barr distinguishes bet"
+      },
+      {
+        "text": "six",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 357,
+        "before": " natural light. Chapter ",
+        "after": " then presents data on b"
+      },
+      {
+        "text": "six",
+        "scope": "article",
+        "level": 2,
+        "para": 6,
+        "char": 357,
+        "before": " natural light. Chapter ",
+        "after": " then presents data on b"
+      },
+      {
+        "text": "building height",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 383,
+        "before": "x then presents data on ",
+        "after": " throughout the 20th cen"
+      },
+      {
+        "text": "'predict' building construction",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 459,
+        "before": " regression analysis to ",
+        "after": ". While less technical t"
+      },
+      {
+        "text": "the research paper",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 518,
+        "before": "ile less technical than ",
+        "after": " on which the chapter is"
+      },
+      {
+        "text": "more technical",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 583,
+        "before": "s based, it is probably ",
+        "after": " than would be preferred"
+      },
+      {
+        "text": "general audience.",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 627,
+        "before": "would be preferred by a "
+      },
+      {
+        "text": "seven",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 8,
+        "before": "Chapter ",
+        "after": " tackles the 'bedrock my"
+      },
+      {
+        "text": "seven",
+        "scope": "article",
+        "level": 2,
+        "para": 7,
+        "char": 8,
+        "before": "Chapter ",
+        "after": " tackles the 'bedrock my"
+      },
+      {
+        "text": "absence",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 66,
+        "before": "the assumption that the ",
+        "after": " of bedrock close to the"
+      },
+      {
+        "text": "between the two urban centers",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 190,
+        "before": "crapers not being built ",
+        "after": ". Rather, Barr argues th"
+      },
+      {
+        "text": "deeper bedrock",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 252,
+        "before": " Barr argues that while ",
+        "after": " does increase foundatio"
+      },
+      {
+        "text": "prohibitively high",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 324,
+        "before": "hese costs were neither ",
+        "after": " nor were they large com"
+      },
+      {
+        "text": "overall cost of building",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 379,
+        "before": "y large compared to the ",
+        "after": " a skyscraper. What I en"
+      },
+      {
+        "text": "a skyscraper",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 404,
+        "before": "verall cost of building ",
+        "after": ". What I enjoyed the mos"
+      },
+      {
+        "text": "enjoyed",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 425,
+        "before": "ng a skyscraper. What I ",
+        "after": " the most about this cha"
+      },
+      {
+        "text": "foundations are actually built",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 490,
+        "before": "arr's discussion of how ",
+        "after": ". He describes the use o"
+      },
+      {
+        "text": "caissons",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 546,
+        "before": "He describes the use of ",
+        "after": ", which enable workers t"
+      },
+      {
+        "text": "dig down",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 580,
+        "before": "which enable workers to ",
+        "after": " for considerable distan"
+      },
+      {
+        "text": "distances",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 606,
+        "before": "g down for considerable ",
+        "after": ", often below the water "
+      },
+      {
+        "text": "water table",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 633,
+        "before": "tances, often below the ",
+        "after": ", until they reach bedro"
+      },
+      {
+        "text": "reach",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 657,
+        "before": "water table, until they ",
+        "after": " bedrock. Barr's thoroug"
+      },
+      {
+        "text": "bedrock",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 641,
+        "before": "claim that the depth of ",
+        "after": "** was not a limiting fa"
+      },
+      {
+        "text": "work",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 252,
+        "before": " the early decisions of ",
+        "after": "ers and firms shaped the"
+      },
+      {
+        "text": "dangers",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 761,
+        "before": "sons work, but also the ",
+        "after": " involved. While this ch"
+      },
+      {
+        "text": "boom",
+        "scope": "article",
+        "level": 1,
+        "para": 8,
+        "char": 71,
+        "before": "idtown and the building ",
+        "after": " of the 1920s. Chapter e"
+      },
+      {
+        "text": "1920s",
+        "scope": "article",
+        "level": 1,
+        "para": 8,
+        "char": 83,
+        "before": "he building boom of the ",
+        "after": ". Chapter eight contains"
+      },
+      {
+        "text": "1920s",
+        "scope": "article",
+        "level": 2,
+        "para": 8,
+        "char": 83,
+        "before": "he building boom of the ",
+        "after": ". Chapter eight contains"
+      },
+      {
+        "text": "economic",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 134,
+        "before": "bines geology, history, ",
+        "after": "s, and a lot of data to "
+      },
+      {
+        "text": "distraction",
+        "scope": "article",
+        "level": 1,
+        "para": 8,
+        "char": 178,
+        "before": "ory that may serve as a ",
+        "after": " to readers primarily in"
+      },
+      {
+        "text": "economics",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 134,
+        "before": "bines geology, history, ",
+        "after": ", and a lot of data to e"
+      },
+      {
+        "text": "much of the development",
+        "scope": "article",
+        "level": 1,
+        "para": 8,
+        "char": 606,
+        "before": " demand factors explain ",
+        "after": " of the 1920s; though it"
+      },
+      {
+        "text": "cheap credit",
+        "scope": "article",
+        "level": 1,
+        "para": 8,
+        "char": 672,
+        "before": "gh it enabled the boom, ",
+        "after": " was not, he argues, the"
+      },
+      {
+        "text": "The data work that went into these",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 165,
+        "before": "ury to the present day. ",
+        "after": " estimations is particul"
+      },
+      {
+        "text": "The data work that went into these",
+        "scope": "article",
+        "level": 2,
+        "para": 9,
+        "char": 165,
+        "before": "ury to the present day. ",
+        "after": " estimations is particul"
+      },
+      {
+        "text": "estimations",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 200,
+        "before": "rk that went into these ",
+        "after": " is particularly impress"
+      },
+      {
+        "text": "estimations",
+        "scope": "article",
+        "level": 2,
+        "para": 9,
+        "char": 200,
+        "before": "rk that went into these ",
+        "after": " is particularly impress"
+      },
+      {
+        "text": "estimations",
+        "scope": "article",
+        "level": 2,
+        "para": 9,
+        "char": 200,
+        "before": "rk that went into these ",
+        "after": " is particularly impress"
+      },
+      {
+        "text": "impressive",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 228,
+        "before": "mations is particularly ",
+        "after": ". Toward the end of the "
+      },
+      {
+        "text": "changes",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 647,
+        "before": "rganization of the book ",
+        "after": " somewhat between the fi"
+      },
+      {
+        "text": "reverse",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 430,
+        "before": "uilding height, but the ",
+        "after": " is not true. The book e"
+      },
+      {
+        "text": "is not true",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 438,
+        "before": "height, but the reverse ",
+        "after": ". The book ends with an "
+      },
+      {
+        "text": "Shester",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 27
+      },
+      {
+        "text": "Barr's",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "1",
+        "char": 746,
+        "before": " incorporate aspects of ",
+        "after": " related research papers"
+      },
+      {
+        "text": "information",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 28
+      },
+      {
+        "text": "tenements",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "3",
+        "char": 423,
+        "before": "his claim that existing ",
+        "after": "* prevented skyscrapers "
+      },
+      {
+        "text": "compares",
+        "scope": "question",
+        "level": 1
+      },
+      {
+        "text": "chapter six",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 29
+      },
+      {
+        "text": "1920s",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "8",
+        "char": 83,
+        "before": "he building boom of the ",
+        "after": ". Chapter eight contains"
+      },
+      {
+        "text": "most",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "5",
+        "char": 317,
+        "before": "t is the height that is ",
+        "after": " efficient from society'"
+      },
+      {
+        "text": "on land values",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 31
+      },
+      {
+        "text": "New York",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "1",
+        "char": 83,
+        "before": "h a detailed history of ",
+        "after": " City. The book combines"
+      },
+      {
+        "text": "1600s",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 32
+      },
+      {
+        "text": "two",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "1",
+        "char": 342,
+        "before": "yline is organized into ",
+        "after": " distinct parts. The fir"
+      },
+      {
+        "text": "three",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "3",
+        "char": 17,
+        "before": "Chapters two and ",
+        "after": " take the reader up to t"
+      },
+      {
+        "text": "material",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 33
+      },
+      {
+        "text": "nineteenth-century",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 34
+      },
+      {
+        "text": "lack",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 32
+      },
+      {
+        "text": "amenities",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "4",
+        "char": 203,
+        "before": "cations in terms of the ",
+        "after": " available in the area. "
+      },
+      {
+        "text": "chapter seven",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 36
+      },
+      {
+        "text": "lack",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 32
+      },
+      {
+        "text": "skyscrapers",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "3",
+        "char": 444,
+        "before": "ng tenements* prevented ",
+        "after": " in certain neighborhood"
+      },
+      {
+        "text": "cost",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "3",
+        "char": 707,
+        "before": "velopers, as foundation ",
+        "after": "s were a small fraction "
+      },
+      {
+        "text": "when bedrock is deep below t",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 37
+      },
+      {
+        "text": "cannot",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 37
+      },
+      {
+        "text": "regarded",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 37
+      },
+      {
+        "text": "compared",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "7",
+        "char": 363,
+        "before": "igh nor were they large ",
+        "after": " to the overall cost of "
+      },
+      {
+        "text": "not only",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "7",
+        "char": 720,
+        "before": "gical history discusses ",
+        "after": " how caissons work, but "
+      },
+      {
+        "text": "use of caissons",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "7",
+        "char": 539,
+        "before": "built. He describes the ",
+        "after": ", which enable workers t"
+      },
+      {
+        "text": "discusses",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "7",
+        "char": 710,
+        "before": "h technological history ",
+        "after": " not only how caissons w"
+      }
+    ]
+  },
+  "paragraphs": [
+    {
+      "no": 1,
+      "sentences": [
+        {
+          "id": "p1s1",
+          "en": "Katharine L. Shester reviews a book by Jason Barr about the development of New York City",
+          "zh": "凯瑟琳·L.舍斯特评介杰森·巴尔的一本著作，书中探讨了纽约市的发展。"
+        },
+        {
+          "id": "p1s2",
+          "en": "In Building the Skyline, Jason Barr takes the reader through a detailed history of New York City.",
+          "zh": "在《构筑天际线》一书中，贾森·巴尔带领读者深入了解纽约市的详尽历史。"
+        },
+        {
+          "id": "p1s3",
+          "en": "The book combines geology, history, economics, and a lot of data to explain why business clusters developed where they did and how the early decisions of workers and firms shaped the skyline we see today.",
+          "zh": "本书融合地质学、历史学、经济学以及大量数据，旨在解释商业集聚为何在特定地点形成，以及工人和企业在早期所做的决策如何塑造了我们今日所见的城市天际线。"
+        },
+        {
+          "id": "p1s4",
+          "en": "Building the Skyline is organized into two distinct parts.",
+          "zh": "《构筑天际线》的结构清晰地分为两个部分。"
+        },
+        {
+          "id": "p1s5",
+          "en": "The first is primarily historical and addresses New York's settlement and growth from 1609 to 1900; the second deals primarily with the 20th century and is a compilation of chapters commenting on different aspects of New York's urban development.",
+          "zh": "第一部分以历史叙述为主，讨论纽约从1609年至1900年的定居与发展；第二部分则主要聚焦20世纪，由若干章节汇编而成，对纽约城市发展的不同侧面加以评述。"
+        },
+        {
+          "id": "p1s6",
+          "en": "The tone and organization of the book changes somewhat between the first and second parts, as the latter chapters incorporate aspects of Barr's related research papers.",
+          "zh": "由于后半部分的章节融入了巴尔相关研究论文的内容，本书在第一部分与第二部分之间的写作语气与编排方式也出现了一定程度的变化。"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "sentences": [
+        {
+          "id": "p2s1",
+          "en": "Barr begins chapter one by taking the reader on a 'helicopter time-machine' ride – giving a fascinating account of how the New York landscape in 1609 might have looked from the sky.",
+          "zh": "巴尔在第一章开篇便带领读者乘坐一趟“直升机时光机”之旅——以引人入胜的方式描绘了1609年从空中俯瞰时纽约地貌可能呈现的样子。"
+        },
+        {
+          "id": "p2s2",
+          "en": "He then moves on to a subterranean walking tour of the city, indicating the location of rock and water below the subsoil, before taking the reader back to the surface.",
+          "zh": "随后，他又将叙述转向一场城市地下“步行导览”，标示出表土之下岩层与水体的位置，然后再把读者带回地表。"
+        },
+        {
+          "id": "p2s3",
+          "en": "His love of the city comes through as he describes various fun facts about the location of the New York residence of early 19th-century vice-president Aaron Burr as well as a number of legends about the city.",
+          "zh": "当他讲述诸多趣闻轶事——例如19世纪初副总统亚伦·伯尔在纽约的住所所在之处，以及关于这座城市的若干传说——他对纽约的热爱也跃然纸上。"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "sentences": [
+        {
+          "id": "p3s1",
+          "en": "Chapters two and three take the reader up to the Civil War (1861–1865), with chapter two focusing on the early development of land and the implementation of a grid system in 1811.",
+          "zh": "第二章和第三章将读者的视线推进到美国内战时期（1861—1865），其中第二章重点讨论土地的早期开发，以及1811年网格道路系统的实施。"
+        },
+        {
+          "id": "p3s2",
+          "en": "Chapter three focuses on land use before the Civil War.",
+          "zh": "第三章则聚焦于内战前的土地使用情况。"
+        },
+        {
+          "id": "p3s3",
+          "en": "Both chapters are informative and well researched and set the stage for the economic analysis that comes later in the book.",
+          "zh": "这两章信息量充足、研究扎实，为本书后续的经济分析奠定了基础。"
+        },
+        {
+          "id": "p3s4",
+          "en": "I would have liked Barr to expand upon his claim that existing tenements* prevented skyscrapers in certain neighborhoods because 'likely no skyscraper developer was interested in performing the necessary “slum clearance”'.",
+          "zh": "我希望巴尔能进一步展开他的一项观点：某些街区之所以未能兴建摩天楼，是因为既有的廉租公寓*构成了阻碍——原因在于“很可能没有任何摩天楼开发商愿意进行必要的‘贫民窟清理’”。"
+        },
+        {
+          "id": "p3s5",
+          "en": "Later in the book, Barr makes the claim that the depth of bedrock** was not a limiting factor for developers, as foundation costs were a small fraction of the cost of development.",
+          "zh": "在书的后半部分，巴尔又提出，基岩**埋深并非开发商的限制因素，因为地基成本只占总开发成本的一小部分。"
+        },
+        {
+          "id": "p3s6",
+          "en": "At first glance, it is not obvious why slum clearance would be limiting, while more expensive foundations would not.",
+          "zh": "乍一看，并不清楚为何清理贫民窟会成为限制条件，而成本更高的地基施工却不会。"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "sentences": [
+        {
+          "id": "p4s1",
+          "en": "Chapter four focuses on immigration and the location of neighborhoods and tenements in the late 19th century.",
+          "zh": "第四章聚焦于19世纪末的移民现象，以及各类街区与租住公寓（廉租房）的分布位置。"
+        },
+        {
+          "id": "p4s2",
+          "en": "Barr identifies four primary immigrant enclaves and analyzes their locations in terms of the amenities available in the area.",
+          "zh": "巴尔辨识出四个主要的移民聚居区，并从当地可获得的配套设施角度分析它们的选址。"
+        },
+        {
+          "id": "p4s3",
+          "en": "Most of these enclaves were located on the least valuable land, between the industries located on the waterfront and the wealthy neighborhoods bordering Central Park.",
+          "zh": "这些聚居区大多坐落在价值最低的土地上，处于滨水地带的工业区与毗邻中央公园的富人社区之间。"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "sentences": [
+        {
+          "id": "p5s1",
+          "en": "Part two of the book begins with a discussion of the economics of skyscraper height.",
+          "zh": "本书的第二部分以对摩天大楼高度之经济学问题的讨论开篇。"
+        },
+        {
+          "id": "p5s2",
+          "en": "In chapter five, Barr distinguishes between engineering height, economic height, and developer height — where engineering height is the tallest building that can be safely made at a given time, economic height is the height that is most efficient from society's point of view, and developer height is the actual height chosen by the developer, who is attempting to maximize return on investment.",
+          "zh": "在第五章中，巴尔区分了“工程高度”“经济高度”和“开发商高度”——其中，工程高度指在特定时期内能够安全建成的最高建筑；经济高度指从社会整体角度看效率最高的高度；而开发商高度则是开发商为实现投资回报最大化而最终选择的实际高度。"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "sentences": [
+        {
+          "id": "p6s1",
+          "en": "Chapter five also has an interesting discussion of the technological advances that led to the construction of skyscrapers.",
+          "zh": "第五章还对促成摩天大楼建造的一系列技术进步进行了颇有趣味的讨论。"
+        },
+        {
+          "id": "p6s2",
+          "en": "For example, the introduction of iron and steel skeletal frames made thick, load-bearing walls unnecessary, expanding the usable square footage of buildings and increasing the use of windows and availability of natural light.",
+          "zh": "例如，铁与钢的骨架式框架结构的引入，使得厚重的承重墙不再必要，从而扩大了建筑的可用面积，并增加了窗户的使用与自然采光的可获得性。"
+        },
+        {
+          "id": "p6s3",
+          "en": "Chapter six then presents data on building height throughout the 20th century and uses regression analysis to 'predict' building construction.",
+          "zh": "随后，第六章展示了整个20世纪建筑高度的数据，并运用回归分析来“预测”建筑建设情况。"
+        },
+        {
+          "id": "p6s4",
+          "en": "While less technical than the research paper on which the chapter is based, it is probably more technical than would be preferred by a general audience.",
+          "zh": "尽管其技术性低于本章所依据的那篇研究论文，但它很可能仍然比普通读者所期望的更为专业。"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "sentences": [
+        {
+          "id": "p7s1",
+          "en": "Chapter seven tackles the 'bedrock myth', the assumption that the absence of bedrock close to the surface between Downtown and Midtown New York is the reason for skyscrapers not being built between the two urban centers.",
+          "zh": "第七章探讨了所谓的“基岩神话”，即一种假设：纽约下城与中城之间地表附近缺少基岩，正是两大城市中心之间未能兴建摩天大楼的原因。"
+        },
+        {
+          "id": "p7s2",
+          "en": "Rather, Barr argues that while deeper bedrock does increase foundation costs, these costs were neither prohibitively high nor were they large compared to the overall cost of building a skyscraper.",
+          "zh": "相反，巴尔指出，尽管基岩更深确实会抬高地基成本，但这些成本既没有高到令人望而却步，也并未相对于建造摩天大楼的总体费用占据很大比重。"
+        },
+        {
+          "id": "p7s3",
+          "en": "What I enjoyed the most about this chapter was Barr's discussion of how foundations are actually built.",
+          "zh": "我最欣赏本章的一点，是巴尔对地基究竟如何实际施工的讨论。"
+        },
+        {
+          "id": "p7s4",
+          "en": "He describes the use of caissons, which enable workers to dig down for considerable distances, often below the water table, until they reach bedrock.",
+          "zh": "他描述了沉箱的使用方式：这种结构使工人能够向下挖掘相当深的距离，往往深入到地下水位以下，直到触及基岩为止。"
+        },
+        {
+          "id": "p7s5",
+          "en": "Barr's thorough technological history discusses not only how caissons work, but also the dangers involved.",
+          "zh": "巴尔详尽的技术史不仅解释了沉箱的工作原理，也谈及其中所伴随的风险。"
+        },
+        {
+          "id": "p7s6",
+          "en": "While this chapter references empirical research papers, it is a relatively easy read.",
+          "zh": "尽管本章引用了实证研究论文，但整体而言仍算通俗易读。"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "sentences": [
+        {
+          "id": "p8s1",
+          "en": "Chapters eight and nine focus on the birth of Midtown and the building boom of the 1920s.",
+          "zh": "第八章和第九章聚焦于曼哈顿中城的兴起以及20世纪20年代的建筑热潮。"
+        },
+        {
+          "id": "p8s2",
+          "en": "Chapter eight contains lengthy discussions of urban economic theory that may serve as a distraction to readers primarily interested in New York.",
+          "zh": "第八章对城市经济理论进行了较为冗长的讨论，这可能会分散那些主要对纽约本身感兴趣的读者的注意力。"
+        },
+        {
+          "id": "p8s3",
+          "en": "However, they would be well-suited for undergraduates learning about the economics of cities.",
+          "zh": "不过，这些内容非常适合正在学习城市经济学的本科生阅读。"
+        },
+        {
+          "id": "p8s4",
+          "en": "In the next chapter, Barr considers two of the primary explanations for the building boom of the 1920s — the first being exuberance, and the second being financing.",
+          "zh": "在下一章中，巴尔探讨了对20世纪20年代建筑热潮的两种主要解释——其一是过度乐观的情绪，其二是融资条件。"
+        },
+        {
+          "id": "p8s5",
+          "en": "He uses data to assess the viability of these two explanations and finds that supply and demand factors explain much of the development of the 1920s; though it enabled the boom, cheap credit was not, he argues, the primary cause.",
+          "zh": "他运用数据评估这两种解释的可行性，并发现供需因素能够解释20世纪20年代大量的建设活动；他认为，尽管低成本信贷促成了这场繁荣，但它并非首要原因。"
+        }
+      ]
+    },
+    {
+      "no": 9,
+      "sentences": [
+        {
+          "id": "p9s1",
+          "en": "In the final chapter (chapter 10), Barr discusses another of his empirical papers that estimates Manhattan land values from the mid-19th century to the present day.",
+          "zh": "在最后一章（第10章）中，巴尔讨论了他另一篇实证论文，该论文对从19世纪中叶至今的曼哈顿土地价值进行了估算。"
+        },
+        {
+          "id": "p9s2",
+          "en": "The data work that went into these estimations is particularly impressive.",
+          "zh": "为完成这些估算所进行的数据处理工作尤为令人印象深刻。"
+        },
+        {
+          "id": "p9s3",
+          "en": "Toward the end of the chapter, Barr assesses 'whether skyscrapers are a cause or an effect of high land values'.",
+          "zh": "在本章接近尾声时，巴尔评估了“摩天大楼究竟是高地价的原因还是结果”。"
+        },
+        {
+          "id": "p9s4",
+          "en": "He finds that changes in land values predict future building height, but the reverse is not true.",
+          "zh": "他发现，地价的变化能够预测未来建筑的高度，但反过来并不成立。"
+        },
+        {
+          "id": "p9s5",
+          "en": "The book ends with an epilogue, in which Barr discusses the impact of climate change on the city and makes policy suggestions for New York going forward.",
+          "zh": "全书以一篇后记收尾，巴尔在其中讨论了气候变化对这座城市的影响，并就纽约未来的发展提出了政策建议。"
+        }
+      ]
+    },
+    {
+      "no": 10,
+      "sentences": [
+        {
+          "id": "p10s1",
+          "en": "* a tenement: a multi-occupancy building of any sort, but particularly a run-down apartment building or slum building",
+          "zh": "* tenement：指任何形式的多户居住建筑，尤指破旧的公寓楼或贫民窟式住房。"
+        }
+      ]
+    },
+    {
+      "no": 11,
+      "sentences": [
+        {
+          "id": "p11s1",
+          "en": "** bedrock: the solid, hard rock in the ground that lies under a loose layer of soil",
+          "zh": "** 基岩：位于地表松散土层之下的坚硬致密岩石。"
+        }
+      ]
+    }
+  ],
+  "questionGroups": [
+    {
+      "id": "reading:21:58",
+      "type": "mcq",
+      "from": 27,
+      "to": 31,
+      "instruction": "Questions 27–31 Choose the correct letter, A, B, C or D.",
+      "items": [
+        {
+          "no": 27,
+          "stem": "What point does Shester make about Barr's book in the first paragraph?",
+          "options": [
+            {
+              "key": "A",
+              "text": "It gives a highly original explanation for urban development."
+            },
+            {
+              "key": "B",
+              "text": "Elements of Barr's research papers are incorporated throughout the book."
+            },
+            {
+              "key": "C",
+              "text": "Other books that are available on the subject have taken a different approach."
+            },
+            {
+              "key": "D",
+              "text": "It covers a range of factors that affected the development of New York."
+            }
+          ],
+          "answer": "D",
+          "mine": "A",
+          "correct": false
+        },
+        {
+          "no": 28,
+          "stem": "How does Shester respond to the information in the book about tenements?",
+          "options": [
+            {
+              "key": "A",
+              "text": "She describes the reasons for Barr's interest."
+            },
+            {
+              "key": "B",
+              "text": "She indicates a potential problem with Barr's analysis."
+            },
+            {
+              "key": "C",
+              "text": "She compares Barr's conclusion with that of other writers."
+            },
+            {
+              "key": "D",
+              "text": "She provides details about the sources Barr used for his research."
+            }
+          ],
+          "answer": "B",
+          "mine": "B",
+          "correct": true
+        },
+        {
+          "no": 29,
+          "stem": "What does Shester say about chapter six of the book?",
+          "options": [
+            {
+              "key": "A",
+              "text": "It contains conflicting data."
+            },
+            {
+              "key": "B",
+              "text": "It focuses too much on possible trends."
+            },
+            {
+              "key": "C",
+              "text": "It is too specialised for most readers."
+            },
+            {
+              "key": "D",
+              "text": "It draws on research that is out of date."
+            }
+          ],
+          "answer": "C",
+          "mine": "C",
+          "correct": true
+        },
+        {
+          "no": 30,
+          "stem": "What does Shester suggest about the chapters focusing on the 1920s building boom?",
+          "options": [
+            {
+              "key": "A",
+              "text": "The information should have been organised differently."
+            },
+            {
+              "key": "B",
+              "text": "More facts are needed about the way construction was financed."
+            },
+            {
+              "key": "C",
+              "text": "The explanation that is given for the building boom is unlikely."
+            },
+            {
+              "key": "D",
+              "text": "Some parts will have limited appeal to certain people."
+            }
+          ],
+          "answer": "D",
+          "mine": "B",
+          "correct": false
+        },
+        {
+          "no": 31,
+          "stem": "What impresses Shester the most about the chapter on land values?",
+          "options": [
+            {
+              "key": "A",
+              "text": "the broad time period that is covered"
+            },
+            {
+              "key": "B",
+              "text": "the interesting questions that Barr asks"
+            },
+            {
+              "key": "C",
+              "text": "the nature of the research into the topic"
+            },
+            {
+              "key": "D",
+              "text": "the recommendations Barr makes for the future"
+            }
+          ],
+          "answer": "C",
+          "mine": "A",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "reading:21:59",
+      "type": "ynng",
+      "from": 32,
+      "to": 35,
+      "instruction": "Questions 32–35 Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this",
+      "items": [
+        {
+          "no": 32,
+          "stem": "The description in the first chapter of how New York probably looked from the air in the early 1600s lacks interest.",
+          "answer": "N",
+          "mine": "N",
+          "correct": true
+        },
+        {
+          "no": 33,
+          "stem": "Chapters two and three prepare the reader well for material yet to come.",
+          "answer": "Y",
+          "mine": "Y",
+          "correct": true
+        },
+        {
+          "no": 34,
+          "stem": "The biggest problem for many nineteenth-century New York immigrant neighbourhoods was a lack of amenities.",
+          "answer": "NG",
+          "mine": "NG",
+          "correct": true
+        },
+        {
+          "no": 35,
+          "stem": "In the nineteenth century, New York's immigrant neighbourhoods tended to concentrate around the harbour.",
+          "answer": "N",
+          "mine": "Y",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "reading:21:60",
+      "type": "summary",
+      "from": 36,
+      "to": 40,
+      "instruction": "Questions 36–40 Complete the summary using the list of phrases, A–J.",
+      "title": "The bedrock myth",
+      "text": "In chapter seven, Barr indicates how the lack of bedrock close to the surface does not explain why skyscrapers are absent from {{36}} . He points out that although the cost of foundations increases when bedrock is deep below the surface, this cannot be regarded as {{37}} , especially when compared to {{38}} . A particularly enjoyable part of the chapter was Barr's account of how foundations are built. He describes not only how {{39}} are made possible by the use of caissons, but he also discusses their {{40}} . The chapter is well researched but relatively easy to understand.",
+      "options": [
+        {
+          "key": "A",
+          "text": "development plans"
+        },
+        {
+          "key": "B",
+          "text": "deep excavations"
+        },
+        {
+          "key": "C",
+          "text": "great distance"
+        },
+        {
+          "key": "D",
+          "text": "excessive expense"
+        },
+        {
+          "key": "E",
+          "text": "impossible tasks"
+        },
+        {
+          "key": "F",
+          "text": "associated risks"
+        },
+        {
+          "key": "G",
+          "text": "water level"
+        },
+        {
+          "key": "H",
+          "text": "specific areas"
+        },
+        {
+          "key": "I",
+          "text": "total expenditure"
+        },
+        {
+          "key": "J",
+          "text": "construction guidelines"
+        }
+      ],
+      "items": [
+        {
+          "no": 36,
+          "answer": "H",
+          "mine": "A",
+          "correct": false
+        },
+        {
+          "no": 37,
+          "answer": "D",
+          "mine": "D",
+          "correct": true
+        },
+        {
+          "no": 38,
+          "answer": "I",
+          "mine": "I",
+          "correct": true
+        },
+        {
+          "no": 39,
+          "answer": "B",
+          "mine": "E",
+          "correct": false
+        },
+        {
+          "no": 40,
+          "answer": "F",
+          "mine": "F",
+          "correct": true
+        }
+      ]
+    }
+  ],
+  "lexicon": {
+    "skyline": "n. 天际线；城市轮廓线",
+    "compilation": "n. 汇编；合集",
+    "incorporate": "v. 融入；包含；吸收",
+    "subterranean": "adj. 地下的；地底的",
+    "subsoil": "n. 底土；表土下层",
+    "implementation": "n. 实施；贯彻执行",
+    "grid": "n. 网格；方格系统",
+    "set the stage for": "phr. 为……做好铺垫/创造条件",
+    "tenement": "n. 廉租公寓；破旧多户住宅楼",
+    "slum clearance": "phr. 贫民窟清理；棚户区改造",
+    "bedrock": "n. 基岩；底层岩石",
+    "fraction": "n. 一小部分；分数",
+    "enclave": "n. 聚居区；飞地",
+    "amenity": "n. 配套设施；便利设施",
+    "waterfront": "n. 滨水区；水岸地带",
+    "skeletal": "adj. 骨架式的；骨骼的",
+    "load-bearing": "adj. 承重的",
+    "regression analysis": "phr. 回归分析",
+    "tackle": "v. 处理；探讨；应对",
+    "prohibitively": "adv. （价格等）高得令人望而却步地",
+    "caisson": "n. 沉箱（深基坑/水下施工用）",
+    "water table": "phr. 地下水位",
+    "empirical": "adj. 实证的；以实验/观测为依据的",
+    "lengthy": "adj. 冗长的；漫长的",
+    "distraction": "n. 分散注意力的事物；干扰",
+    "exuberance": "n. 过度乐观；亢奋；热情洋溢",
+    "viability": "n. 可行性；存活能力",
+    "credit": "n. 信贷；贷款；信用",
+    "estimation": "n. 估算；估计",
+    "epilogue": "n. 后记；尾声",
+    "excavation": "n. 挖掘；开挖工程",
+    "expenditure": "n. 支出；花费；开销",
+    "excessive": "adj. 过度的；过高的",
+    "specialised": "adj. 专业的；专门化的",
+    "original": "adj. 原创的；独创的",
+    "concentrate": "v. 集中；聚集"
+  },
+  "review": {
+    "kicker": "复盘 · 剑桥雅思 17 · Test 3 · Passage 3",
+    "title": "8 / 14（33:17）：书评体裁＋狂划拖慢节奏，6 错题里有 5 题已定位却卡在抽象改写",
+    "lede": "这篇学术书评用时 33 分 17 秒、得分 <b>8 / 14（57%）</b>。你觉得“好多看不懂、时间不够用”，核心原因不是基础掉线，而是<b>体裁不熟＋逐词精读</b>：本文同时套着“原作者 Barr 写了什么”和“书评人 Shester 怎么评价”两层视角，加上建筑/地质/经济术语密集，你在 9 段正文里足足划了 <b>111 处高亮</b>（比上一篇多 40%），把大量时间耗在了书的细节里。好消息是：6 道错题中<b>有 5 题你其实已经精准划出了原文答案句</b>，真正丢分集中在“把具体细节映射成抽象选项”（Q27/30/31/36）以及 <em>excavation</em> 词汇卡壳（Q39）。",
+    "stats": [
+      [
+        "8 / 14",
+        "得分",
+        1
+      ],
+      [
+        "33:17",
+        "用时",
+        1
+      ],
+      [
+        "111 处",
+        "高亮数",
+        1
+      ],
+      [
+        "3 / 4",
+        "Y/N/NG",
+        0
+      ]
+    ],
+    "bars": [
+      [
+        "单选 27–31",
+        40,
+        "2/5"
+      ],
+      [
+        "判断 32–35",
+        75,
+        "3/4"
+      ],
+      [
+        "选词 36–40",
+        60,
+        "3/5"
+      ]
+    ],
+    "sections": [
+      {
+        "id": "mcq",
+        "kind": "mcq",
+        "title": "选择题 27–31",
+        "from": 27,
+        "to": 31,
+        "diag": "5 道单选全在问书评人 Shester 对各章的评价（2/5）。你准确抓住了第 3 段质疑（Q28）与第 6 段偏专业（Q29），但其余 3 题分别栽在：无中生有脑补褒义词（Q27）、漏读前半段评价（Q30）、以及不敢把具体 <em>data work</em> 对应到抽象项 <em>nature of the research</em>（Q31）。",
+        "items": [
+          {
+            "no": 27,
+            "label": "why-wrong",
+            "tag": "选择题",
+            "diag": "你在第 1 段划了 <em>detailed history</em>、<em>economics</em>、<em>workers</em>、<em>firms</em>，已经读到了书的内容，却选了 A（极具独创性的解释 <em>highly original</em>）——原文通篇只客观介绍了书的结构与学科组合，<b>从未评价过“独创性”</b>！典型“无中生有褒义词”陷阱。",
+            "chain": "<em>combines geology, history, economics, and a lot of data to explain why business clusters developed ...</em> ＝ <em>covers a range of factors that affected the development of New York</em> → D。",
+            "cites": [
+              {
+                "p": 1,
+                "b": [
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "no": 28,
+            "label": "why-right",
+            "tag": "选择题",
+            "diag": "第 3 段 Shester 先说 <em>I would have liked Barr to expand upon his claim</em>（希望展开说明），末句再追问 <em>At first glance, it is not obvious why slum clearance would be limiting, while more expensive foundations would not</em>（乍看不清楚为何前者受限而后者不受限）→ B（指出 Barr 分析中的潜在问题/疑点）。",
+            "chain": "",
+            "cites": [
+              {
+                "p": 3,
+                "b": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            ]
+          },
+          {
+            "no": 29,
+            "label": "why-right",
+            "tag": "选择题",
+            "diag": "第 6 段末句抓住让步转折后的核心评价：<em>more technical than would be preferred by a general audience</em>（对普通读者而言偏技术化）→ C（对大多数读者来说过于专业）。",
+            "chain": "",
+            "cites": [
+              {
+                "p": 6,
+                "b": [
+                  2,
+                  3
+                ]
+              }
+            ]
+          },
+          {
+            "no": 30,
+            "label": "why-wrong",
+            "tag": "选择题",
+            "diag": "你在第 8 段其实划出了 <em>distraction</em>（干扰）和 <em>cheap credit</em>，却选了 B（需要更多关于融资方式的事实）。原文说 Barr 已经用数据评估了融资解释（<em>uses data to assess</em>），并未嫌事实不够；真正体现 Shester 评价的是第 8 章那句：冗长的城市经济理论对“主要对纽约感兴趣的读者”可能是种干扰（<em>may serve as a distraction</em>），但适合经济学本科生。",
+            "chain": "<em>lengthy discussions ... may serve as a distraction to readers primarily interested in New York</em> ＝ <em>Some parts will have limited appeal to certain people</em> → D。",
+            "cites": [
+              {
+                "p": 8,
+                "b": [
+                  1,
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "no": 31,
+            "label": "why-wrong",
+            "tag": "选择题",
+            "diag": "最可惜的一题！你在第 9 段连划了 5 次 <em>The data work that went into these estimations</em> 和 <em>impressive</em>，100% 锁定了答案句，却在看选项时选了前一句的具体时间跨度 A（<em>from the mid-19th century to the present day</em>）。原因是没认出 C 的高度抽象改写：<b><em>the nature of the research into the topic</em> ＝ 这项研究背后的工作性质（即扎实的数据估算工作）</b>。",
+            "chain": "<em>The data work that went into these estimations is particularly impressive</em> ＝ <em>the nature of the research into the topic</em> → C。",
+            "cites": [
+              {
+                "p": 9,
+                "b": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          }
+        ],
+        "cites": []
+      },
+      {
+        "id": "ynng",
+        "kind": "ynng",
+        "title": "判断题（Y/N/NG）32–35",
+        "from": 32,
+        "to": 35,
+        "diag": "3/4 很稳！前 3 题对反义词（Q32）、隐喻铺垫（Q33）与无中生有最高级（Q34）判断极准；仅 Q35 在空间介词 <em>between ... and ...</em> 上漏读。",
+        "items": [
+          {
+            "no": 32,
+            "label": "why-right",
+            "tag": "判断题",
+            "diag": "第 2 段首句评价 1609 年空中视角是 <em>a fascinating account</em>（引人入胜的叙述），与题干 <em>lacks interest</em>（乏味）正面相反 → NO。",
+            "chain": "",
+            "cites": [
+              {
+                "p": 2,
+                "b": [
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "no": 33,
+            "label": "why-right",
+            "tag": "判断题",
+            "diag": "第 3 段第 3 句 <em>Both chapters are informative and well researched and set the stage for the economic analysis that comes later</em>（为后文经济分析做好铺垫）完全对应 <em>prepare the reader well for material yet to come</em> → YES。",
+            "chain": "",
+            "cites": [
+              {
+                "p": 3,
+                "b": [
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "no": 34,
+            "label": "why-right",
+            "tag": "判断题",
+            "diag": "第 4 段只说 Barr 从配套设施（<em>amenities available</em>）角度分析移民聚居区选址，从未说“缺乏设施”是“最大问题（<em>biggest problem</em>）” → NOT GIVEN。",
+            "chain": "",
+            "cites": [
+              {
+                "p": 4,
+                "b": [
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "no": 35,
+            "label": "why-wrong",
+            "tag": "判断题",
+            "diag": "你在第 4 段划了 <em>Most</em>、<em>least valuable land</em>、<em>waterfront</em>，看到 <em>waterfront</em>（滨水区）就直接等同于 <em>around the harbour</em> 选了 YES，漏掉了决定空间关系的介词 <b><em>between ... and ...</em></b>：原文说聚居区位于“滨水工业区<b>与</b>中央公园富人区<b>之间</b>”，并非“围绕港口集中” → NO。",
+            "chain": "<em>located ... between the industries located on the waterfront and the wealthy neighborhoods bordering Central Park</em> ≠ <em>concentrate around the harbour</em> → NO。",
+            "cites": [
+              {
+                "p": 4,
+                "b": [
+                  2
+                ]
+              }
+            ]
+          }
+        ],
+        "cites": []
+      },
+      {
+        "id": "summary",
+        "kind": "summary",
+        "title": "摘要选词填空 36–40",
+        "from": 36,
+        "to": 40,
+        "diag": "这 5 空全部集中在第 7 段（3/5）。你在压力和时间不足下稳稳拿下了 Q37（<em>prohibitively high</em> → D）、Q38（<em>overall cost</em> → I）和 Q40（<em>dangers involved</em> → F），证明第 7 段其实你读懂了；丢的 2 空分别是“具体地名→抽象名词”未转过弯（Q36）和 <em>excavations</em> 生词卡壳（Q39）。",
+        "note": "选词摘要填空先按空格前后语法定词性与语义类别（如 Q36 的 <em>absent from ___</em> 必然是地点），能秒排大半干扰项。",
+        "cites": [
+          {
+            "p": 7,
+            "b": [
+              0,
+              1,
+              3,
+              4
+            ]
+          }
+        ],
+        "rows": [
+          {
+            "no": 36,
+            "minePhrase": "development plans",
+            "corPhrase": "specific areas",
+            "src": "not being built between the two urban centers",
+            "diag": "你在第 7 段已经划了 <em>between the two urban centers</em>（纽约下城与中城之间），题干 <em>absent from ______</em> 要求填<b>地点/区域类名词</b>。你选了 A（<em>development plans</em> 发展规划），语义完全不搭；把“下城与中城之间”抽象概括就是 H（<em>specific areas</em> 特定区域）。",
+            "cites": [
+              {
+                "p": 7,
+                "b": [
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "no": 37,
+            "minePhrase": "excessive expense",
+            "corPhrase": "excessive expense",
+            "src": "these costs were neither prohibitively high",
+            "diag": "准确命中：<em>neither prohibitively high</em>（既没有高到令人望而却步）精准对应 D（<em>excessive expense</em> 过高费用）。",
+            "cites": [
+              {
+                "p": 7,
+                "b": [
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "no": 38,
+            "minePhrase": "total expenditure",
+            "corPhrase": "total expenditure",
+            "src": "compared to the overall cost of building a skyscraper",
+            "diag": "准确命中：<em>overall cost of building a skyscraper</em>（整栋楼的总造价）精准对应 I（<em>total expenditure</em> 总支出）。",
+            "cites": [
+              {
+                "p": 7,
+                "b": [
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "no": 39,
+            "minePhrase": "impossible tasks",
+            "corPhrase": "deep excavations",
+            "src": "enable workers to dig down for considerable distances",
+            "diag": "你在第 7 段精准划了 <em>caissons</em>、<em>dig down</em>、<em>distances</em>、<em>water table</em>，已经找到答案句，却选了 E（<em>impossible tasks</em>——原文从未说不可能）。卡点是不熟选项 B 的 <b><em>excavations</em>（挖掘/开挖工程）</b>：<em>dig down for considerable distances</em> 逐词直译就是 <em>deep excavations</em> → B。",
+            "cites": [
+              {
+                "p": 7,
+                "b": [
+                  3
+                ]
+              }
+            ]
+          },
+          {
+            "no": 40,
+            "minePhrase": "associated risks",
+            "corPhrase": "associated risks",
+            "src": "not only how caissons work, but also the dangers involved",
+            "diag": "准确命中：<em>the dangers involved</em>（伴随的危险）直接对应 F（<em>associated risks</em> 相关风险）。",
+            "cites": [
+              {
+                "p": 7,
+                "b": [
+                  4
+                ]
+              }
+            ]
+          }
+        ],
+        "items": []
+      }
+    ],
+    "diagnoses": [
+      {
+        "n": "病灶 01",
+        "t": "遇到书评体裁＋术语密集就逐词精读，111 处高亮拖垮时间",
+        "p": "书评类 P3 的信息密度极高，但题目只考“每章讲什么主题＋书评人怎么评价”。你在第 1–9 段划了 111 处（连第 1 段都划了 18 处），把时间耗在消化建筑/地质名词上，导致整篇拖到 33 分 17 秒，后段心态发紧。"
+      },
+      {
+        "n": "病灶 02",
+        "t": "定位准确却不敢选“抽象概括项”（占 4/6 错题）",
+        "p": "Q27（<em>a range of factors</em>）、Q30（<em>limited appeal to certain people</em>）、Q31（<em>nature of the research</em>）、Q36（<em>specific areas</em>）全都是你已经划到原文句子、却因为正确选项高度抽象而退回去选具体干扰词（如 <em>time period</em>、<em>financed</em>）丢的分。"
+      },
+      {
+        "n": "病灶 03",
+        "t": "介词关系漏读＋工程词义盲区",
+        "p": "Q35 看到 <em>waterfront</em> 就忽略了 <em>between A and B</em> 的空间夹心结构；Q39 划中了 <em>dig down for considerable distances</em> 却因不熟 <em>excavations</em>（挖掘）错失 B。"
+      }
+    ],
+    "actions": [
+      "<b>书评题用「章节号＋评价词」跳读法控时</b>：见到 <em>X reviews a book by Y</em> 开头的文章，第一遍只标 <code>Chapter 1–10</code> 位置和书评人的态度词（<em>fascinating / informative / would have liked / more technical / enjoyed / distraction / impressive</em>），遇到 <em>caissons / regression analysis / tenements</em> 这类术语直接跳过不纠结，每段高亮控制在 3–4 处以内，把用时压回 22–25 分钟。",
+      "<b>练熟 P3「具体→抽象」同义映射</b>：当选项出现 <em>a range of factors / certain people / nature of the research / specific areas</em> 这类“看起来很虚”的表述时，不要嫌它笼统，主动拿原文里的具体词（学科列举、特定读者群、数据估算工作、两地之间）去往里装，装得严丝合缝就是正解。",
+      "<b>选词填空先定词性与语义类别再看词</b>：如 Q36 的 <em>absent from ______</em> 必然是地点，扫选项 A–J 只有 H（<em>specific areas</em>）是地点，甚至不用细读就能秒杀；把 <em>excavation / expenditure / prohibitive</em> 收入生词本。"
+    ],
+    "end": "别被“看不懂、时间不够”的感觉吓住——真实数据是你在最难的第 7 段拿了 3/5、Y/N/NG 拿了 3/4，且 6 道错题里有 5 道都已经划中答案句。你差的不是读懂每句建筑史的能力，而是遇到书评时敢于“跳过术语、只抓评价”，以及敢选抽象概括项的果断。"
+  },
+  "guide": {
+    "kicker": "读懂 · 剑桥雅思 17 · Test 3 · Passage 3 · Building the Skyline",
+    "title": "一本 10 章建筑史的书评：按「章节号 + 书评人打分」两列就能秒懂全文",
+    "lede": "这篇之所以读起来又长又杂，是因为它是一篇<b>书评（Book Review）</b>：经济学者 <b>Katharine L. Shester</b> 逐章评介 <b>Jason Barr</b> 的著作《构筑天际线》。读这种文章千万不要陷进曼哈顿地质和建筑细节，只要抓住两条线——<b>① 第几章讲什么（按章节顺序排）</b>、<b>② Shester 是夸、是质疑、还是提醒太专业</b>——全篇 14 题瞬间清清楚楚。",
+    "thesis": "Shester 高度肯定 Barr 结合地质、历史、经济与实证数据解释曼哈顿天际线演变的跨学科视野与扎实数据工作（尤其赞赏第 7 章沉箱技术史和第 10 章地价估算），但也客观指出书中有几处瑕疵：第 3 章未充分解释“清理贫民窟 vs 地基成本”的矛盾，第 6 章与第 8 章对普通读者偏专业/冗长。",
+    "structureTitle": "9 段正文按「全书总览（P1）→ 第一部分历史 Ch.1–4（P2–4）→ 第二部分专题 Ch.5–10（P5–9）」逐章推进，文末附 2 条星号脚注",
+    "band": [
+      {
+        "n": 1,
+        "f": "总览·两大部分",
+        "s": "t"
+      },
+      {
+        "n": 2,
+        "f": "Ch.1 1609地貌",
+        "s": "g"
+      },
+      {
+        "n": 3,
+        "f": "Ch.2–3 质疑点",
+        "s": "a"
+      },
+      {
+        "n": 4,
+        "f": "Ch.4 移民聚居",
+        "s": "g"
+      },
+      {
+        "n": 5,
+        "f": "Ch.5 三种高度",
+        "s": "g"
+      },
+      {
+        "n": 6,
+        "f": "Ch.6 偏专业",
+        "s": "a"
+      },
+      {
+        "n": 7,
+        "f": "Ch.7 基岩与沉箱",
+        "s": "t"
+      },
+      {
+        "n": 8,
+        "f": "Ch.8–9 偏冗长",
+        "s": "a"
+      },
+      {
+        "n": 9,
+        "f": "Ch.10 地价数据",
+        "s": "t"
+      },
+      {
+        "n": 10,
+        "f": "脚注 tenement",
+        "s": "g"
+      },
+      {
+        "n": 11,
+        "f": "脚注 bedrock",
+        "s": "g"
+      }
+    ],
+    "legend": [
+      {
+        "s": "t",
+        "text": "全书主旨与书评人重点称赞（P1、P7、P9）"
+      },
+      {
+        "s": "g",
+        "text": "各章内容客观概述与术语脚注（P2、P4、P5、P10–11）"
+      },
+      {
+        "s": "a",
+        "text": "书评人提出质疑或可读性提醒（P3、P6、P8）"
+      }
+    ],
+    "argument": {
+      "negativeTitle": "书评人 Shester 的 3 处保留与挑刺（高频单选题考点！）",
+      "negative": [
+        {
+          "t": "论证疑点（第 3 段 · Ch.2–3）　",
+          "p": "质疑 Barr 的两处说法乍看矛盾：为何清理贫民窟会阻碍建摩天楼，而更贵的地基施工却不会？（对应 Q28 B）"
+        },
+        {
+          "t": "技术偏难（第 6 段 · Ch.6）　",
+          "p": "第 6 章用回归分析预测建筑高度，虽比原论文浅显，但对普通读者仍过于专业。（对应 Q29 C）"
+        },
+        {
+          "t": "理论冗长（第 8 段 · Ch.8）　",
+          "p": "第 8 章大段讨论城市经济理论，对只想了解纽约的读者可能是种干扰（不过适合经济学本科生）。（对应 Q30 D）"
+        }
+      ],
+      "positiveTitle": "书评人 Shester 的 4 处明确称赞",
+      "positive": [
+        {
+          "t": "开篇有趣＋铺垫扎实（P2–3）　",
+          "p": "第 1 章空中俯瞰 1609 纽约很迷人（<em>fascinating</em>，Q32）；第 2–3 章信息充分，为后文经济分析做好铺垫（<em>set the stage</em>，Q33）。"
+        },
+        {
+          "t": "最爱沉箱技术史（第 7 段 · Ch.7）　",
+          "p": "最欣赏 Barr 讲清地基施工与沉箱原理及风险，且虽引论文却通俗易读（Q36–40 全在此段）。"
+        },
+        {
+          "t": "数据工作尤为惊艳（第 9 段 · Ch.10）　",
+          "p": "第 10 章估算 19 世纪中叶至今的曼哈顿地价，背后的 <em>data work</em> 令人印象极为深刻（对应 Q31 C）。"
+        }
+      ],
+      "punch": "看清上面这张<b>「夸 vs 挑刺」两栏表</b>就会发现：单选 Q27–31 几乎 100% 是在考 Shester 的评价，根本不需要你去背曼哈顿的地理和建筑细节！"
+    },
+    "rows": [
+      {
+        "n": 1,
+        "w": "总览",
+        "s": "t",
+        "d": "介绍《构筑天际线》融合地质、历史、经济与数据解释纽约天际线；全书分两部（1609–1900 历史 vs 20 世纪专题），后半部融入论文故语气有变。"
+      },
+      {
+        "n": 2,
+        "w": "Ch.1",
+        "s": "g",
+        "d": "第 1 章以“直升机时光机”俯瞰 1609 纽约地貌，再下到地下看岩层水体，穿插副总统住所等趣闻，引人入胜（fascinating）。"
+      },
+      {
+        "n": 3,
+        "w": "Ch.2–3",
+        "s": "a",
+        "d": "第 2–3 章讲 1811 网格与内战前土地利用，研究扎实铺垫好；但 Shester 质疑“贫民窟清理构成限制，而更贵的地基却不构成限制”为何成立。"
+      },
+      {
+        "n": 4,
+        "w": "Ch.4",
+        "s": "g",
+        "d": "第 4 章聚焦 19 世纪末移民与廉租房，按配套设施分析四大移民聚居区，指出其多位于滨水工业区与中央公园富人区之间最不值钱的土地。"
+      },
+      {
+        "n": 5,
+        "w": "Ch.5 上",
+        "s": "g",
+        "d": "第二部分开篇讲摩天楼高度经济学，区分工程高度（安全极限）、经济高度（社会最高效）与开发商高度（回报最大化）。"
+      },
+      {
+        "n": 6,
+        "w": "Ch.5 下–6",
+        "s": "a",
+        "d": "第 5 章还谈铁钢骨架取代承重墙带来的面积与采光进步；第 6 章用回归分析预测 20 世纪建筑高度，Shester 提醒对普通读者仍偏专业。"
+      },
+      {
+        "n": 7,
+        "w": "Ch.7",
+        "s": "t",
+        "d": "破除“基岩神话”：深基岩虽增地基成本但相对总造价不高；Shester 最喜欢本章对沉箱（caissons）深挖原理与危险的通俗讲述。"
+      },
+      {
+        "n": 8,
+        "w": "Ch.8–9",
+        "s": "a",
+        "d": "讲中城兴起与 1920s 建筑热潮；第 8 章经济理论冗长，对普通纽约读者是干扰（适合本科生）；第 9 章论证供需而非廉价信贷是繁荣主因。"
+      },
+      {
+        "n": 9,
+        "w": "Ch.10 & 后记",
+        "s": "t",
+        "d": "第 10 章估算 19 世纪中叶至今的曼哈顿地价，数据工作极为惊艳，发现地价变化预测建筑高度（反之不成立）；后记谈气候变化与政策建议。"
+      },
+      {
+        "n": 10,
+        "w": "脚注 *",
+        "s": "g",
+        "d": "解释 tenement：多户居住建筑，尤指破旧公寓楼或贫民窟住房。"
+      },
+      {
+        "n": 11,
+        "w": "脚注 **",
+        "s": "g",
+        "d": "解释 bedrock：位于松散土层之下的坚硬致密基岩。"
+      }
+    ],
+    "terms": [
+      {
+        "k": "tenement",
+        "en": "廉租公寓；破旧多户住宅（文末 * 脚注）",
+        "d": "第 3、4 段高频词，指 19 世纪纽约破旧拥挤的多户公寓楼；第 3 段 Shester 正是围绕“既有廉租房是否阻碍摩天楼开发”提出质疑。"
+      },
+      {
+        "k": "bedrock",
+        "en": "基岩（文末 ** 脚注）",
+        "d": "地表松散土层下的坚硬岩层。第 7 段核心话题“bedrock myth（基岩神话）”即指坊间以为下城与中城之间基岩太深才没盖摩天楼的误解。"
+      },
+      {
+        "k": "caisson",
+        "en": "沉箱（水下/深基坑施工结构）",
+        "d": "第 7 段工程术语：帮助工人在地下水位以下深挖直至基岩的装置，对应 Q39 正确答案 B（deep excavations）。"
+      },
+      {
+        "k": "excavation",
+        "en": "挖掘；开挖工程（Q39 关键选项词）",
+        "d": "动词 excavate 的名词形式，雅思建筑/考古高频词。原文 dig down for considerable distances 直接同义改写为 deep excavations。"
+      }
+    ],
+    "echo": {
+      "neg": "后半部分章节融入了 Barr 的研究论文，因此全书在第一部分与第二部分之间的语气和编排发生了变化。（第 1 段）",
+      "pos": "第 6 章对普通读者偏专业、第 8 章经济理论冗长但适合本科生，而第 7 章虽引实证论文仍通俗易读、第 10 章的数据估算尤为惊艳。（第 6–9 段）",
+      "note": "第 1 段末尾埋下的“后半部分融入论文导致语气变化”，在后文 P6–P9 逐章落地为 Shester 对各章可读性与专业度的具体点评。"
+    },
+    "why": [
+      {
+        "t": "为什么感觉这篇特别难读、时间不够？",
+        "p": "书评文章横跨 10 个章节（地质、移民、金融、回归分析、沉箱工程、气候政策），每段都在换主题且塞满专业词。如果试图把每一章的细节都读懂读透，30 分钟肯定不够；正确读法是<b>把章节号当路标，先看题干问第几章，再直奔对应段落找 Shester 的评价句</b>。"
+      },
+      {
+        "t": "为什么 Q31 划对了句子还是选错？",
+        "p": "第 9 段第 1 句给了非常具体的 <em>from the mid-19th century to the present day</em>（诱饵 A），第 2 句给了真正被夸的对象 <em>The data work that went into these estimations</em>，而正确选项 C 把它高度抽象成了 <em>the nature of the research into the topic</em>。雅思 P3 单选常把正确答案藏在最抽象的那一项里。"
+      }
+    ],
+    "side": "<b>下篇书评/长文控时口诀：</b><br>1）每段最多划 3–4 个路标词（章节号/人名/态度词），拒绝逐词划线；<br>2）单选问 <em>What does Reviewer say/suggest/impress</em> 时，只找书评人的评价形容词和情态动词（<em>would have liked / may serve as / impressive</em>），跳过作者的纯背景铺陈。",
+    "end": "这篇其实非常“规矩”：全篇按 Chapter 1 到 Chapter 10 严格顺序展开，三组题分别对应全篇评价（27–31）、前半部 1–4 章（32–35）、第 7 章单段（36–40）。下次遇到书评，把章节号圈出来当目录用，速度和正确率都会立刻上去。"
+  }
+}

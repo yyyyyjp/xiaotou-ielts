@@ -1,0 +1,1781 @@
+{
+  "schemaVersion": 2,
+  "id": "cam20-t1-p3",
+  "kind": "reading",
+  "origin": "custom",
+  "meta": {
+    "book": "剑桥雅思 20",
+    "test": "Test 1",
+    "passage": "Passage 3",
+    "title": "How stress affects our judgement",
+    "durationSec": 1777,
+    "score": "12 / 14",
+    "source": "idictation"
+  },
+  "attempt": {
+    "source": "idictation",
+    "submittedAt": "2026-12-01T03:28:53.000000Z",
+    "durationSec": 1777,
+    "score": 12,
+    "total": 14,
+    "answered": 14,
+    "blank": 0,
+    "wrong": 2,
+    "accuracy": 0.8571,
+    "byType": [
+      {
+        "label": "句子结尾匹配",
+        "correct": 4,
+        "total": 5,
+        "accuracy": 0.8
+      },
+      {
+        "label": "判断题(Y/N/NG)",
+        "correct": 5,
+        "total": 5,
+        "accuracy": 1.0
+      },
+      {
+        "label": "单选",
+        "correct": 3,
+        "total": 4,
+        "accuracy": 0.75
+      }
+    ],
+    "highlights": [
+      {
+        "text": "medical",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 103,
+        "before": "essed and anxious. From ",
+        "after": " decisions to financial "
+      },
+      {
+        "text": "financial",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 124,
+        "before": "om medical decisions to ",
+        "after": " and professional ones, "
+      },
+      {
+        "text": "professional",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 138,
+        "before": "isions to financial and ",
+        "after": " ones, we are all someti"
+      },
+      {
+        "text": "stressful",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 217,
+        "before": "gh up information under ",
+        "after": " conditions. But do we b"
+      },
+      {
+        "text": "better or worse",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 256,
+        "before": "tions. But do we become ",
+        "after": " at processing and using"
+      },
+      {
+        "text": "mind operates",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 72,
+        "before": " to investigate how the ",
+        "after": " under stress, so we vis"
+      },
+      {
+        "text": "vary",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 163,
+        "before": " Firefighters’ workdays ",
+        "after": " quite a bit. Some are p"
+      },
+      {
+        "text": "relaxed",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 197,
+        "before": " a bit. Some are pretty ",
+        "after": "; they’ll spend their ti"
+      },
+      {
+        "text": "hectic",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 315,
+        "before": "ding. Other days can be ",
+        "after": ", with numerous life-thr"
+      },
+      {
+        "text": "perfect setting",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 506,
+        "before": "and downs presented the ",
+        "after": " for an experiment on ho"
+      },
+      {
+        "text": "under pressure",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 606,
+        "before": " changes when they feel ",
+        "after": "."
+      },
+      {
+        "text": "perceived threat",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 14,
+        "before": "We found that ",
+        "after": " acted as a trigger for "
+      },
+      {
+        "text": "trigger",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 42,
+        "before": "eived threat acted as a ",
+        "after": " for a stress reaction t"
+      },
+      {
+        "text": "stress reaction",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 56,
+        "before": "cted as a trigger for a ",
+        "after": " that made the task of p"
+      },
+      {
+        "text": "easier",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 117,
+        "before": " processing information ",
+        "after": " for the firefighters – "
+      },
+      {
+        "text": "conveyed bad news.",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 170,
+        "before": " but only as long as it "
+      },
+      {
+        "text": "likelihood",
+        "scope": "article",
+        "level": 1,
+        "para": 4,
+        "char": 85,
+        "before": "hters to estimate their ",
+        "after": " of experiencing 40 diff"
+      },
+      {
+        "text": "dverse events",
+        "scope": "article",
+        "level": 1,
+        "para": 4,
+        "char": 126,
+        "before": "eriencing 40 different a",
+        "after": " in their life, such as "
+      },
+      {
+        "text": "victim",
+        "scope": "article",
+        "level": 1,
+        "para": 4,
+        "char": 207,
+        "before": " accident or becoming a ",
+        "after": " of card fraud. We then "
+      },
+      {
+        "text": "good news",
+        "scope": "article",
+        "level": 1,
+        "para": 4,
+        "char": 254,
+        "before": "e then gave them either ",
+        "after": " (that their likelihood "
+      },
+      {
+        "text": "or",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 20,
+        "before": "Some of the most imp",
+        "after": "tant decisions of our li"
+      },
+      {
+        "text": "bad news",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 179,
+        "before": " as long as it conveyed ",
+        "after": "."
+      },
+      {
+        "text": "hyper-vigilant to bad news",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 243,
+        "before": "conditions, they became ",
+        "after": ", even when it had nothi"
+      },
+      {
+        "text": "stress didn’t change",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 454,
+        "before": " response. In contrast, ",
+        "after": " how they responded to g"
+      },
+      {
+        "text": "students",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 49,
+        "before": "ved the same pattern in ",
+        "after": " who were told they had "
+      },
+      {
+        "text": "cortisol levels spiked",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 196,
+        "before": "ine. Sure enough, their ",
+        "after": ", their heart rates went"
+      },
+      {
+        "text": "became better at processing unrelated",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 264,
+        "before": "nt up and they suddenly ",
+        "after": ", yet alarming, informat"
+      },
+      {
+        "text": "When",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 0,
+        "after": " we experience stressful"
+      },
+      {
+        "text": "When",
+        "scope": "article",
+        "level": 2,
+        "para": 7,
+        "char": 0,
+        "after": " we experience stressful"
+      },
+      {
+        "text": "stressful",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 217,
+        "before": "gh up information under ",
+        "after": " conditions. But do we b"
+      },
+      {
+        "text": "what might go wrong",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 121,
+        "before": "n warnings and focus on ",
+        "after": ". Brain imaging reveals "
+      },
+      {
+        "text": "might",
+        "scope": "article",
+        "level": 2,
+        "para": 7,
+        "char": 126,
+        "before": "nings and focus on what ",
+        "after": " go wrong. Brain imaging"
+      },
+      {
+        "text": "boost",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 206,
+        "before": " is related to a sudden ",
+        "after": " in a neural signal impo"
+      },
+      {
+        "text": "unexpected warning signs",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 283,
+        "before": "ifically in response to ",
+        "after": ", such as faces expressi"
+      },
+      {
+        "text": "positive feeds",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 311,
+        "before": "show that if we observe ",
+        "after": " on social media, such a"
+      },
+      {
+        "text": "post uplifting messages ourselves",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 398,
+        "before": ", we are more likely to ",
+        "after": ". If we observe negative"
+      },
+      {
+        "text": "emails",
+        "scope": "article",
+        "level": 1,
+        "para": 10,
+        "char": 95,
+        "before": "ady to tackle demanding ",
+        "after": " and text messages, and "
+      },
+      {
+        "text": "media",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 336,
+        "before": "ositive feeds on social ",
+        "after": ", such as images of a pi"
+      },
+      {
+        "text": "phone",
+        "scope": "article",
+        "level": 1,
+        "para": 10,
+        "char": 203,
+        "before": "epeatedly checking your ",
+        "after": ", according to a survey "
+      },
+      {
+        "text": "triggered by an online post",
+        "scope": "article",
+        "level": 1,
+        "para": 10,
+        "char": 451,
+        "before": "predators, is now being ",
+        "after": ". Social media posting, "
+      },
+      {
+        "text": "stressful public",
+        "scope": "article",
+        "level": 1,
+        "para": 11,
+        "char": 215,
+        "before": "ways justified. After a ",
+        "after": " event, such as a natura"
+      },
+      {
+        "text": "alarming",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 307,
+        "before": "ocessing unrelated, yet ",
+        "after": ", information about rate"
+      },
+      {
+        "text": "very aware of.",
+        "scope": "article",
+        "level": 1,
+        "para": 11,
+        "char": 396,
+        "before": "hich individuals become ",
+        "after": " But that has the effect"
+      },
+      {
+        "text": "stress is triggered",
+        "scope": "article",
+        "level": 1,
+        "para": 11,
+        "char": 505,
+        "before": "iable pattern emerges – ",
+        "after": ", spreading from one per"
+      },
+      {
+        "text": "next",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 83,
+        "before": " from one person to the ",
+        "after": ". If a co-worker is stre"
+      },
+      {
+        "text": "take in negative reports",
+        "scope": "article",
+        "level": 1,
+        "para": 11,
+        "char": 624,
+        "before": "lihood that people will ",
+        "after": ", which increases stress"
+      },
+      {
+        "text": "positive",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 311,
+        "before": "show that if we observe ",
+        "after": " feeds on social media, "
+      },
+      {
+        "text": "effectively",
+        "scope": "article",
+        "level": 1,
+        "para": 12,
+        "char": 287,
+        "before": "frame our messages more ",
+        "after": " and become conscientiou"
+      },
+      {
+        "text": "conscientious",
+        "scope": "article",
+        "level": 1,
+        "para": 12,
+        "char": 310,
+        "before": " effectively and become ",
+        "after": " agents of change."
+      },
+      {
+        "text": "first",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 27
+      },
+      {
+        "text": "assumption",
+        "scope": "question",
+        "level": 1
+      },
+      {
+        "text": "firefighters",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "3",
+        "char": 132,
+        "before": "ormation easier for the ",
+        "after": " – but only as long as i"
+      },
+      {
+        "text": "fourth",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 29
+      },
+      {
+        "text": "seventh",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 30
+      },
+      {
+        "text": "mechanism",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 30
+      },
+      {
+        "text": "quickly",
+        "scope": "question",
+        "level": 1
+      },
+      {
+        "text": "heightened sensitivity",
+        "scope": "question",
+        "level": 1
+      },
+      {
+        "text": "activated",
+        "scope": "question",
+        "level": 1
+      },
+      {
+        "text": "refighters usually",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 31
+      },
+      {
+        "text": "stressed",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "1",
+        "char": 76,
+        "before": "cur while we’re feeling ",
+        "after": " and anxious. From medic"
+      },
+      {
+        "text": "good news",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "4",
+        "char": 254,
+        "before": "e then gave them either ",
+        "after": " (that their likelihood "
+      },
+      {
+        "text": "cortisol levels",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "6",
+        "char": 196,
+        "before": "ine. Sure enough, their ",
+        "after": " spiked, their heart rat"
+      },
+      {
+        "text": "heart rates",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "6",
+        "char": 226,
+        "before": "ol levels spiked, their ",
+        "after": " went up and they sudden"
+      },
+      {
+        "text": "both",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "2",
+        "char": 20,
+        "before": "My colleague and I, ",
+        "after": " neuroscientists, wanted"
+      },
+      {
+        "text": "negative",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "8",
+        "char": 589,
+        "before": "ich they absorb all the ",
+        "after": " messages around them."
+      },
+      {
+        "text": "better",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "1",
+        "char": 256,
+        "before": "tions. But do we become ",
+        "after": " or worse at processing "
+      },
+      {
+        "text": "social media",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "9",
+        "char": 329,
+        "before": "serve positive feeds on ",
+        "after": ", such as images of a pi"
+      },
+      {
+        "text": "nature of the posts",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 36
+      },
+      {
+        "text": "Phones",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 37
+      },
+      {
+        "text": "greater impact",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 37
+      },
+      {
+        "text": "other electronic media",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 37
+      },
+      {
+        "text": "more",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "9",
+        "char": 124,
+        "before": "ker is stressed, we are ",
+        "after": " likely to tense up and "
+      },
+      {
+        "text": "stressful",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "1",
+        "char": 217,
+        "before": "gh up information under ",
+        "after": " conditions. But do we b"
+      },
+      {
+        "text": "less",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 38
+      },
+      {
+        "text": "ake the information in",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 38
+      },
+      {
+        "text": "created",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 39
+      },
+      {
+        "text": "unnecessary precautions.",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 39
+      },
+      {
+        "text": "unnecessary",
+        "scope": "question",
+        "level": 2,
+        "questionNo": 39
+      },
+      {
+        "text": "moods",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 40
+      }
+    ]
+  },
+  "paragraphs": [
+    {
+      "no": 1,
+      "sentences": [
+        {
+          "id": "p1s1",
+          "en": "Some of the most important decisions of our lives occur while we’re feeling stressed and anxious.",
+          "zh": "人生中一些最重要的决定，往往是在我们感到压力与焦虑时做出的。"
+        },
+        {
+          "id": "p1s2",
+          "en": "From medical decisions to financial and professional ones, we are all sometimes required to weigh up information under stressful conditions.",
+          "zh": "从医疗决策到财务与职业方面的选择，我们每个人有时都不得不在高压情境下权衡各种信息。"
+        },
+        {
+          "id": "p1s3",
+          "en": "But do we become better or worse at processing and using information under such circumstances?",
+          "zh": "但在这样的情况下，我们处理并运用信息的能力究竟会变得更好还是更差呢？"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "sentences": [
+        {
+          "id": "p2s1",
+          "en": "My colleague and I, both neuroscientists, wanted to investigate how the mind operates under stress, so we visited some local fire stations.",
+          "zh": "我和我的同事都是神经科学家，我们想探究大脑在压力之下如何运作，因此走访了当地的一些消防站。"
+        },
+        {
+          "id": "p2s2",
+          "en": "Firefighters’ workdays vary quite a bit.",
+          "zh": "消防员的工作日差异很大。"
+        },
+        {
+          "id": "p2s3",
+          "en": "Some are pretty relaxed; they’ll spend their time washing the truck, cleaning equipment, cooking meals and reading.",
+          "zh": "有些日子相当轻松；他们会把时间花在清洗消防车、整理器材、做饭以及阅读上。"
+        },
+        {
+          "id": "p2s4",
+          "en": "Other days can be hectic, with numerous life-threatening incidents to attend to; they’ll enter burning homes to rescue trapped residents, and assist with medical emergencies.",
+          "zh": "而另一些日子则可能十分忙乱，需要处理多起危及生命的事件；他们会冲进燃烧的房屋营救被困居民，并协助处理医疗急症。"
+        },
+        {
+          "id": "p2s5",
+          "en": "These ups and downs presented the perfect setting for an experiment on how people’s ability to use information changes when they feel under pressure.",
+          "zh": "这种起伏不定的工作状态为我们开展实验提供了理想场景，用以观察人们在感到压力时使用信息的能力如何变化。"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "sentences": [
+        {
+          "id": "p3s1",
+          "en": "We found that perceived threat acted as a trigger for a stress reaction that made the task of processing information easier for the firefighters – but only as long as it conveyed bad news.",
+          "zh": "我们发现，感知到的威胁会触发一种压力反应，使消防员更容易完成信息处理这一任务——但前提是这些信息传递的是坏消息。"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "sentences": [
+        {
+          "id": "p4s1",
+          "en": "This is how we arrived at these results.",
+          "zh": "我们就是这样得出这些结果的。"
+        },
+        {
+          "id": "p4s2",
+          "en": "We asked the firefighters to estimate their likelihood of experiencing 40 different adverse events in their life, such as being involved in an accident or becoming a victim of card fraud.",
+          "zh": "我们让消防员估计自己在人生中遭遇40种不同不利事件的可能性，例如卷入事故或成为银行卡诈骗的受害者。"
+        },
+        {
+          "id": "p4s3",
+          "en": "We then gave them either good news (that their likelihood of experiencing these events was lower than they’d thought) or bad news (that it was higher) and asked them to provide new estimates.",
+          "zh": "随后，我们要么告诉他们好消息（这些事件发生在他们身上的概率比他们原先认为的更低），要么告诉他们坏消息（概率更高），并要求他们给出新的估计。"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "sentences": [
+        {
+          "id": "p5s1",
+          "en": "People are normally quite optimistic – they will ignore bad news and embrace the good.",
+          "zh": "人们通常相当乐观——他们会忽视坏消息，欣然接受好消息。"
+        },
+        {
+          "id": "p5s2",
+          "en": "This is what happened when the firefighters were relaxed; but when they were under stress, a different pattern emerged.",
+          "zh": "当消防员处于放松状态时，情况正是如此；但当他们承受压力时，则出现了不同的模式。"
+        },
+        {
+          "id": "p5s3",
+          "en": "Under these conditions, they became hyper-vigilant to bad news, even when it had nothing to do with their job (such as learning that the likelihood of card fraud was higher than they’d thought), and altered their beliefs in response.",
+          "zh": "在这种情况下，他们对坏消息变得异常警觉，即使这些信息与工作毫无关系（例如得知信用卡诈骗发生的可能性比他们原先认为的更高），他们也会据此调整自己的看法。"
+        },
+        {
+          "id": "p5s4",
+          "en": "In contrast, stress didn’t change how they responded to good news (such as learning that the likelihood of card fraud was lower than they’d thought).",
+          "zh": "相反，压力并未改变他们对好消息的反应方式（例如得知信用卡诈骗发生的可能性比他们原先认为的更低）。"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "sentences": [
+        {
+          "id": "p6s1",
+          "en": "Back in our lab, we observed the same pattern in students who were told they had to give a surprise public speech, which would be judged by a panel, recorded and posted online.",
+          "zh": "回到实验室后，我们在一组学生身上观察到了同样的规律：他们被告知必须进行一场突如其来的公开演讲，而演讲将由评审团评分、被录制并上传到网上。"
+        },
+        {
+          "id": "p6s2",
+          "en": "Sure enough, their cortisol levels spiked, their heart rates went up and they suddenly became better at processing unrelated, yet alarming, information about rates of disease and violence.",
+          "zh": "果不其然，他们的皮质醇水平飙升，心率加快，并且突然更擅长处理与自身无关却令人警觉的信息，例如疾病与暴力发生率等数据。"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "sentences": [
+        {
+          "id": "p7s1",
+          "en": "When we experience stressful events, a physiological change is triggered that causes us to take in warnings and focus on what might go wrong.",
+          "zh": "当我们经历压力事件时，身体会被触发产生一种生理变化，使我们更容易接收警示信息，并把注意力集中在可能出错的方面。"
+        },
+        {
+          "id": "p7s2",
+          "en": "Brain imaging reveals that this ‘switch’ is related to a sudden boost in a neural signal important for learning, specifically in response to unexpected warning signs, such as faces expressing fear.",
+          "zh": "脑成像研究显示，这一“开关”与一种对学习至关重要的神经信号的突然增强有关，尤其是在我们对意想不到的警示线索作出反应时，例如看到表现出恐惧的面孔。"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "sentences": [
+        {
+          "id": "p8s1",
+          "en": "Such neural engineering could have helped prehistoric humans to survive.",
+          "zh": "这种神经机制的“设计”可能曾帮助史前人类得以生存。"
+        },
+        {
+          "id": "p8s2",
+          "en": "When our ancestors found themselves surrounded by hungry animals, they would have benefited from an increased ability to learn about hazards.",
+          "zh": "当我们的祖先发现自己被饥饿的野兽包围时，更强的学习危险信息的能力会使他们受益。"
+        },
+        {
+          "id": "p8s3",
+          "en": "In a safe environment, however, it would have been wasteful to be on high alert constantly.",
+          "zh": "然而，在安全的环境中，始终保持高度警觉则会是一种浪费。"
+        },
+        {
+          "id": "p8s4",
+          "en": "So, a neural switch that automatically increases or decreases our ability to process warnings in response to changes in our environment could have been useful.",
+          "zh": "因此，一种能随着环境变化而自动增强或减弱我们处理警示信息能力的“神经开关”，可能是很有用的。"
+        },
+        {
+          "id": "p8s5",
+          "en": "In fact, people with clinical depression and anxiety seem unable to switch away from a state in which they absorb all the negative messages around them.",
+          "zh": "事实上，患有临床抑郁和焦虑的人似乎无法从一种状态中切换出来——在这种状态下，他们会吸收周围所有的负面信息。"
+        }
+      ]
+    },
+    {
+      "no": 9,
+      "sentences": [
+        {
+          "id": "p9s1",
+          "en": "It is also important to realise that stress travels rapidly from one person to the next.",
+          "zh": "同样重要的是要认识到，压力会在人与人之间迅速传播。"
+        },
+        {
+          "id": "p9s2",
+          "en": "If a co-worker is stressed, we are more likely to tense up and feel stressed ourselves.",
+          "zh": "如果同事处于压力之下，我们更可能也随之紧绷起来并感到焦虑。"
+        },
+        {
+          "id": "p9s3",
+          "en": "We don’t even need to be in the same room with someone for their emotions to influence our behaviour.",
+          "zh": "甚至不必与对方待在同一间房里，他们的情绪也会影响我们的行为。"
+        },
+        {
+          "id": "p9s4",
+          "en": "Studies show that if we observe positive feeds on social media, such as images of a pink sunset, we are more likely to post uplifting messages ourselves.",
+          "zh": "研究表明，如果我们在社交媒体上看到积极的动态，例如粉色晚霞的图片，我们自己也更可能发布令人振奋的信息。"
+        },
+        {
+          "id": "p9s5",
+          "en": "If we observe negative posts, such as complaints about a long queue at the coffee shop, we will in turn create more negative posts.",
+          "zh": "相反，如果我们看到消极的帖子，比如抱怨咖啡店排队太长，我们也会继而发布更多负面内容。"
+        }
+      ]
+    },
+    {
+      "no": 10,
+      "sentences": [
+        {
+          "id": "p10s1",
+          "en": "In some ways, many of us now live as if we are in danger, constantly ready to tackle demanding emails and text messages, and respond to news alerts and comments on social media.",
+          "zh": "从某种意义上说，我们当中许多人如今的生活仿佛时刻处于危险之中，总是准备应对棘手的电子邮件和短信，并对新闻提醒以及社交媒体上的评论作出反应。"
+        },
+        {
+          "id": "p10s2",
+          "en": "Repeatedly checking your phone, according to a survey conducted by the American Psychological Association, is related to stress.",
+          "zh": "美国心理学会所做的一项调查显示，反复查看手机与压力有关。"
+        },
+        {
+          "id": "p10s3",
+          "en": "In other words, a pre-programmed physiological reaction, which evolution has equipped us with to help us avoid famished predators, is now being triggered by an online post.",
+          "zh": "换言之，进化赋予我们、用以躲避饥饿捕食者的那套预设生理反应，如今却会被一条网络帖子触发。"
+        },
+        {
+          "id": "p10s4",
+          "en": "Social media posting, according to one study, raises your pulse, makes you sweat, and enlarges your pupils more than most daily activities.",
+          "zh": "一项研究指出，发布社交媒体内容会比大多数日常活动更容易使你的脉搏加快、出汗增多，并让瞳孔扩大。"
+        }
+      ]
+    },
+    {
+      "no": 11,
+      "sentences": [
+        {
+          "id": "p11s1",
+          "en": "The fact that stress increases the likelihood that we will focus more on alarming messages, together with the fact that it spreads extremely rapidly, can create collective fear that is not always justified.",
+          "zh": "压力会提高我们更关注令人警觉信息的可能性，再加上压力传播极其迅速，这两点叠加起来，可能会引发并不总是有充分依据的群体性恐惧。"
+        },
+        {
+          "id": "p11s2",
+          "en": "After a stressful public event, such as a natural disaster or major financial crash, there is often a wave of alarming information in traditional and social media, which individuals become very aware of.",
+          "zh": "在经历一场令人紧张的公共事件之后，例如自然灾害或重大的金融崩盘，传统媒体和社交媒体上往往会出现一波令人担忧的信息，而个体会对此变得格外敏感。"
+        },
+        {
+          "id": "p11s3",
+          "en": "But that has the effect of exaggerating existing danger.",
+          "zh": "但这会产生一种效果——把原本存在的危险夸大。"
+        },
+        {
+          "id": "p11s4",
+          "en": "And so, a reliable pattern emerges – stress is triggered, spreading from one person to the next, which temporarily enhances the likelihood that people will take in negative reports, which increases stress further.",
+          "zh": "因此，一种可重复出现的模式便形成了——压力被触发，并在人与人之间传播；这会在短时间内提高人们接收负面报道的可能性，而这又进一步加剧压力。"
+        },
+        {
+          "id": "p11s5",
+          "en": "As a result, trips are cancelled, even if the disaster took place across the globe; stocks are sold, even when holding on is the best thing to do.",
+          "zh": "结果便是：即便灾难发生在地球另一端，人们也会取消出行；即便最明智的做法是继续持有，人们也会抛售股票。"
+        }
+      ]
+    },
+    {
+      "no": 12,
+      "sentences": [
+        {
+          "id": "p12s1",
+          "en": "The good news, however, is that positive emotions, such as hope, are contagious too, and are powerful in inducing people to act to find solutions.",
+          "zh": "然而，好消息是，积极情绪（例如希望）同样具有传染性，并且在促使人们采取行动、寻找解决方案方面力量强大。"
+        },
+        {
+          "id": "p12s2",
+          "en": "Being aware of the close relationship between people’s emotional state and how they process information can help us frame our messages more effectively and become conscientious agents of change.",
+          "zh": "认识到人们的情绪状态与其处理信息方式之间的紧密联系，能够帮助我们更有效地组织和表达信息，并成为负责任的变革推动者。"
+        }
+      ]
+    }
+  ],
+  "questionGroups": [
+    {
+      "id": "reading:3188:9333",
+      "type": "mcq",
+      "from": 27,
+      "to": 30,
+      "instruction": "Questions 27-30 Choose the correct letter, A, B, C or D.",
+      "items": [
+        {
+          "no": 27,
+          "stem": "In the first paragraph, the writer introduces the topic of the text by",
+          "options": [
+            {
+              "key": "A",
+              "text": "defining some commonly used terms."
+            },
+            {
+              "key": "B",
+              "text": "questioning a widely held assumption."
+            },
+            {
+              "key": "C",
+              "text": "mentioning a challenge faced by everyone."
+            },
+            {
+              "key": "D",
+              "text": "specifying a situation which makes us most anxious."
+            }
+          ],
+          "answer": "C",
+          "mine": "C",
+          "correct": true
+        },
+        {
+          "no": 28,
+          "stem": "What point does the writer make about firefighters in the second paragraph?",
+          "options": [
+            {
+              "key": "A",
+              "text": "The regular changes of stress levels in their working lives make them ideal study subjects."
+            },
+            {
+              "key": "B",
+              "text": "The strategies they use to handle stress are of particular interest to researchers."
+            },
+            {
+              "key": "C",
+              "text": "The stressful nature of their job is typical of many public service professions."
+            },
+            {
+              "key": "D",
+              "text": "Their personalities make them especially well-suited to working under stress."
+            }
+          ],
+          "answer": "A",
+          "mine": "A",
+          "correct": true
+        },
+        {
+          "no": 29,
+          "stem": "What is the writer doing in the fourth paragraph?",
+          "options": [
+            {
+              "key": "A",
+              "text": "explaining their findings"
+            },
+            {
+              "key": "B",
+              "text": "justifying their approach"
+            },
+            {
+              "key": "C",
+              "text": "setting out their objectives"
+            },
+            {
+              "key": "D",
+              "text": "describing their methodology"
+            }
+          ],
+          "answer": "D",
+          "mine": "D",
+          "correct": true
+        },
+        {
+          "no": 30,
+          "stem": "In the seventh paragraph, the writer describes a mechanism in the brain which",
+          "options": [
+            {
+              "key": "A",
+              "text": "enables people to respond more quickly to stressful situations."
+            },
+            {
+              "key": "B",
+              "text": "results in increased ability to control our levels of anxiety."
+            },
+            {
+              "key": "C",
+              "text": "produces heightened sensitivity to indications of external threats."
+            },
+            {
+              "key": "D",
+              "text": "is activated when there is a need to communicate a sense of danger."
+            }
+          ],
+          "answer": "C",
+          "mine": "D",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "reading:3188:9334",
+      "type": "matching",
+      "from": 31,
+      "to": 35,
+      "instruction": "Questions 31-35 Complete each sentence with the correct ending, A-G, below.",
+      "options": [
+        {
+          "key": "A",
+          "text": "made them feel optimistic."
+        },
+        {
+          "key": "B",
+          "text": "took relatively little notice of bad news."
+        },
+        {
+          "key": "C",
+          "text": "responded to negative and positive information in the same way."
+        },
+        {
+          "key": "D",
+          "text": "were feeling under stress."
+        },
+        {
+          "key": "E",
+          "text": "put them in a stressful situation."
+        },
+        {
+          "key": "F",
+          "text": "behaved in a similar manner, regardless of the circumstances."
+        },
+        {
+          "key": "G",
+          "text": "thought it more likely that they would experience something bad."
+        }
+      ],
+      "items": [
+        {
+          "no": 31,
+          "stem": "At times when they were relaxed, the firefighters usually",
+          "answer": "B",
+          "mine": "A",
+          "correct": false
+        },
+        {
+          "no": 32,
+          "stem": "The researchers noted that when the firefighters were stressed, they",
+          "answer": "G",
+          "mine": "G",
+          "correct": true
+        },
+        {
+          "no": 33,
+          "stem": "When the firefighters were told good news, they always",
+          "answer": "F",
+          "mine": "F",
+          "correct": true
+        },
+        {
+          "no": 34,
+          "stem": "The students' cortisol levels and heart rates were affected when the researchers",
+          "answer": "E",
+          "mine": "E",
+          "correct": true
+        },
+        {
+          "no": 35,
+          "stem": "In both experiments, negative information was processed better when the subjects",
+          "answer": "D",
+          "mine": "D",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "reading:3188:9335",
+      "type": "ynng",
+      "from": 36,
+      "to": 40,
+      "instruction": "Questions 36-40 Do the following statements agree with the information given in Reading Passage 3? YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this.",
+      "items": [
+        {
+          "no": 36,
+          "stem": "The tone of the content we post on social media tends to reflect the nature of the posts in our feeds.",
+          "answer": "Y",
+          "mine": "Y",
+          "correct": true
+        },
+        {
+          "no": 37,
+          "stem": "Phones have a greater impact on our stress levels than other electronic media devices.",
+          "answer": "NG",
+          "mine": "NG",
+          "correct": true
+        },
+        {
+          "no": 38,
+          "stem": "The more we read about a stressful public event on social media, the less able we are to take the information in.",
+          "answer": "N",
+          "mine": "N",
+          "correct": true
+        },
+        {
+          "no": 39,
+          "stem": "Stress created by social media posts can lead us to take unnecessary precautions.",
+          "answer": "Y",
+          "mine": "Y",
+          "correct": true
+        },
+        {
+          "no": 40,
+          "stem": "Our tendency to be affected by other people's moods can be used in a positive way.",
+          "answer": "Y",
+          "mine": "Y",
+          "correct": true
+        }
+      ]
+    }
+  ],
+  "lexicon": {
+    "weigh up": "phr. 权衡；仔细考虑",
+    "neuroscientist": "n. 神经科学家",
+    "hectic": "adj. 忙乱的；紧张忙碌的",
+    "ups and downs": "phr. 起伏；盛衰；松紧变化",
+    "perceived": "adj. 感知到的；察觉到的",
+    "trigger": "n. 诱因；触发因素 v. 触发；引起",
+    "convey": "v. 传达；传递",
+    "adverse": "adj. 不利的；有害的",
+    "fraud": "n. 诈骗；欺诈",
+    "optimistic": "adj. 乐观的",
+    "embrace": "v. 欣然接受；拥抱",
+    "hyper-vigilant": "adj. 高度警觉的；过度警惕的",
+    "alter": "v. 改变；调整",
+    "cortisol": "n. 皮质醇（压力激素）",
+    "spike": "v. 骤升；飙升",
+    "alarming": "adj. 令人警觉的；令人担忧的",
+    "physiological": "adj. 生理的；生理学的",
+    "take in": "phr. 吸收；理解；领会",
+    "boost": "n. 增强；提升 v. 推动",
+    "prehistoric": "adj. 史前的",
+    "hazard": "n. 危险；隐患",
+    "on high alert": "phr. 处于高度戒备状态",
+    "clinical": "adj. 临床的",
+    "tense up": "phr. 紧张起来；紧绷",
+    "uplifting": "adj. 令人振奋的；鼓舞人心的",
+    "tackle": "v. 应对；处理",
+    "demanding": "adj. 棘手的；要求高的",
+    "famished": "adj. 极度饥饿的",
+    "predator": "n. 捕食者；掠食动物",
+    "pupil": "n. 瞳孔",
+    "collective": "adj. 集体的；群体的",
+    "justified": "adj. 有正当理由的；有充分依据的",
+    "exaggerate": "v. 夸大；夸张",
+    "precaution": "n. 预防措施；防备",
+    "contagious": "adj. 有传染性的；会蔓延的",
+    "induce": "v. 促使；诱发",
+    "frame": "v. 组织（语言/信息）；表达",
+    "conscientious": "adj. 负责任的；认真的；凭良心的",
+    "methodology": "n. 方法论；研究方法",
+    "heightened": "adj. 增强的；提高的"
+  },
+  "review": {
+    "kicker": "复盘 · 剑桥雅思 20 · Test 1 · Passage 3",
+    "title": "12 / 14 创近期新高：Y/N/NG 5/5 零失误，仅 2 题栽在“方向反读”与“原词破句”",
+    "lede": "这篇神经科学实验与社会心理交叉文章用时 29 分 37 秒、得分 <b>12 / 14（86%）</b>，是近期 Passage 3 的最佳表现。你的整体节奏和定位非常稳：<b>判断题（Y/N/NG）Q36–40 拿到 5/5 满分</b>，单选题前 3 题和句尾匹配后 4 题全部命中；仅丢的 2 分高度集中——Q30 把“接收外部警告”反读成“传达危险感”，Q31 在句尾匹配中被 <em>optimistic</em> 原词吸走、没有把选项拼回题干核对主语语法。",
+    "stats": [
+      [
+        "12 / 14",
+        "得分",
+        0
+      ],
+      [
+        "29:37",
+        "用时",
+        0
+      ],
+      [
+        "5 / 5",
+        "Y/N/NG",
+        0
+      ],
+      [
+        "2",
+        "错题数",
+        1
+      ]
+    ],
+    "bars": [
+      [
+        "单选 27–30",
+        75,
+        "3/4"
+      ],
+      [
+        "句尾 31–35",
+        80,
+        "4/5"
+      ],
+      [
+        "判断 36–40",
+        100,
+        "5/5"
+      ]
+    ],
+    "sections": [
+      {
+        "id": "mcq",
+        "kind": "mcq",
+        "title": "选择题 27–30",
+        "from": 27,
+        "to": 30,
+        "diag": "前 3 道（引入方式、段落要点、段落功能）全对，说明你抓段落宏观结构的能力已经很稳；唯一错题 Q30 卡在细节动作的“输入 vs 输出”方向判断。",
+        "items": [
+          {
+            "no": 27,
+            "label": "why-right",
+            "tag": "选择题",
+            "diag": "第 1 段先说人生许多重要决定都在焦虑压力下发生，接着列举医疗、财务、职业三类场景，指出 <em>we are all sometimes required to weigh up information under stressful conditions</em>（每个人有时都不得不在高压下权衡信息）→ C（提及所有人都面临的挑战）。",
+            "chain": "",
+            "cites": [
+              {
+                "p": 1,
+                "b": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "no": 28,
+            "label": "why-right",
+            "tag": "选择题",
+            "diag": "第 2 段精准抓住 <em>vary quite a bit</em>（轻松日 vs 忙乱日）与末句 <em>These ups and downs presented the perfect setting for an experiment</em> → A（工作压力水平的规律变化使消防员成为理想研究对象）。",
+            "chain": "",
+            "cites": [
+              {
+                "p": 2,
+                "b": [
+                  1,
+                  4
+                ]
+              }
+            ]
+          },
+          {
+            "no": 29,
+            "label": "why-right",
+            "tag": "选择题",
+            "diag": "第 4 段首句 <em>This is how we arrived at these results</em>（我们就是这样得出结果的）直指实验流程，随后依次交代“先估 40 项概率 → 给好/坏消息 → 再重估” → D（描述实验方法）。",
+            "chain": "",
+            "cites": [
+              {
+                "p": 4,
+                "b": [
+                  0,
+                  1,
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "no": 30,
+            "label": "why-wrong",
+            "tag": "选择题",
+            "diag": "你在第 7 段已经划出 <em>boost</em> 和 <em>unexpected warning signs</em>，甚至在 C 选项划了 <em>heightened sensitivity</em>，但最终被 D 选项的 <em>activated</em>（对应 <em>triggered</em>）和 <em>communicate a sense of danger</em> 钓走。关键错位在于<b>信息方向完全反了</b>：原文说的是大脑在<b>接收/响应</b>外部警示线索（<em>take in warnings ... specifically in response to unexpected warning signs, such as faces expressing fear</em>，比如看到别人露出恐惧的表情）时神经信号增强，而不是“需要向别人<b>传达</b>（<em>communicate</em>）危险感时才激活”。",
+            "chain": "<em>take in warnings / focus on what might go wrong</em> + <em>sudden boost ... in response to unexpected warning signs</em> ＝ <em>produces heightened sensitivity to indications of external threats</em> → C。",
+            "cites": [
+              {
+                "p": 7,
+                "b": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          }
+        ],
+        "cites": []
+      },
+      {
+        "id": "matching-ending",
+        "kind": "matching",
+        "title": "句子结尾匹配 31–35",
+        "from": 31,
+        "to": 35,
+        "diag": "后 4 题（32–35）全部精准对应实验细节与跨实验共性；唯一失分在 Q31，属于典型的“被原词吸引而忘了把选项拼回题干检查主语语法”。",
+        "note": "句子结尾匹配有一个零成本防错关：<b>选完必须把「题干 + 选项」连成完整英语句子默读一遍</b>，只要主语/代词或时态对不上，立刻毙掉。",
+        "items": [
+          {
+            "no": 31,
+            "label": "why-wrong",
+            "tag": "句尾匹配",
+            "diag": "你选 A（<em>made them feel optimistic</em>）是被第 5 段首句原词 <em>optimistic</em> 钓走，同时忽略了<b>语法拼接冲突</b>：把 A 接在题干 <em>the firefighters usually</em> 后面会变成 <em>the firefighters usually made them feel optimistic</em>（“消防员通常让他们自己/别人感到乐观”），主语和宾语 <em>them</em> 根本拼不通！看原文破折号后的展开：<em>they will ignore bad news and embrace the good</em>，第 2 句的 <em>This</em> 回指的正是这一行为。",
+            "chain": "<em>when the firefighters were relaxed</em> 回指 <em>ignore bad news</em> ＝ <em>took relatively little notice of bad news</em> → B。",
+            "cites": [
+              {
+                "p": 5,
+                "b": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "no": 32,
+            "label": "why-right",
+            "tag": "句尾匹配",
+            "diag": "第 5 段第 3 句指出受压时消防员对坏消息高度警觉（哪怕是无关的信用卡诈骗概率更高），并据此调整看法 → G（认为自己更可能遭遇坏事）。",
+            "chain": "",
+            "cites": [
+              {
+                "p": 5,
+                "b": [
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "no": 33,
+            "label": "why-right",
+            "tag": "句尾匹配",
+            "diag": "第 5 段末句 <em>stress didn’t change how they responded to good news</em>（压力并未改变他们对好消息的反应）直接同义改写为 F（无论何种处境都表现相似）。",
+            "chain": "",
+            "cites": [
+              {
+                "p": 5,
+                "b": [
+                  3
+                ]
+              }
+            ]
+          },
+          {
+            "no": 34,
+            "label": "why-right",
+            "tag": "句尾匹配",
+            "diag": "第 6 段首句学生被要求做突击公开演讲（评审评分、录像并上传网络），紧接着皮质醇飙升、心率加快 → E（研究人员把他们置于高压情境中）。",
+            "chain": "",
+            "cites": [
+              {
+                "p": 6,
+                "b": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "no": 35,
+            "label": "why-right",
+            "tag": "句尾匹配",
+            "diag": "汇总消防员实地实验（P3、P5）与学生实验室实验（P6）的共同规律：受试者处于压力之下时，对负面/警报信息的处理能力更好 → D（<em>were feeling under stress</em>）。",
+            "chain": "",
+            "cites": [
+              {
+                "p": 3,
+                "b": [
+                  0
+                ]
+              },
+              {
+                "p": 5,
+                "b": [
+                  2
+                ]
+              },
+              {
+                "p": 6,
+                "b": [
+                  1
+                ]
+              }
+            ]
+          }
+        ],
+        "cites": []
+      },
+      {
+        "id": "ynng",
+        "kind": "ynng",
+        "title": "判断题（Y/N/NG）36–40",
+        "from": 36,
+        "to": 40,
+        "diag": "5/5 满分！你对“无中生有比较（Q37 NG）”“因果方向反转（Q38 NO）”以及“举例概括（Q39 YES）”三个高频考点拿捏得非常准。",
+        "items": [
+          {
+            "no": 36,
+            "label": "why-right",
+            "tag": "判断题",
+            "diag": "第 9 段末两句明确对照：看到积极动态就更可能发振奋内容，看到消极抱怨就会发出更多负面帖子 → YES。",
+            "chain": "",
+            "cites": [
+              {
+                "p": 9,
+                "b": [
+                  3,
+                  4
+                ]
+              }
+            ]
+          },
+          {
+            "no": 37,
+            "label": "why-right",
+            "tag": "判断题",
+            "diag": "你在题干精准划出比较级 <em>greater impact ... other electronic media</em>。第 10 段只说反复看手机与压力有关，并未与其他电子设备比较影响大小 → NOT GIVEN。",
+            "chain": "",
+            "cites": [
+              {
+                "p": 10,
+                "b": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "no": 38,
+            "label": "why-right",
+            "tag": "判断题",
+            "diag": "你在题干标出核心反义点 <em>less</em> 与 <em>take the information in</em>。第 11 段第 4 句说压力传播会暂时<b>提高</b>人们接收负面报道的可能性（<em>enhances the likelihood that people will take in negative reports</em>），与 <em>less able</em> 正面冲突 → NO。",
+            "chain": "",
+            "cites": [
+              {
+                "p": 11,
+                "b": [
+                  1,
+                  3
+                ]
+              }
+            ]
+          },
+          {
+            "no": 39,
+            "label": "why-right",
+            "tag": "判断题",
+            "diag": "第 11 段首句点出“缺乏依据的群体恐惧”，末句举出两例：即便灾难在地球另一端也取消旅行、最该持有时却抛售股票，正是“采取不必要的预防措施（<em>unnecessary precautions</em>）” → YES。",
+            "chain": "",
+            "cites": [
+              {
+                "p": 11,
+                "b": [
+                  0,
+                  4
+                ]
+              }
+            ]
+          },
+          {
+            "no": 40,
+            "label": "why-right",
+            "tag": "判断题",
+            "diag": "第 12 段收尾反转：希望等积极情绪同样具有传染性，能促使人们行动并寻找解决方案，帮我们更有效表达、成为变革推动者 → YES。",
+            "chain": "",
+            "cites": [
+              {
+                "p": 12,
+                "b": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          }
+        ],
+        "cites": []
+      }
+    ],
+    "diagnoses": [
+      {
+        "n": "病灶 01",
+        "t": "句尾匹配跳过“整句语法核对”",
+        "p": "Q31 看到第 5 段首句的 <em>optimistic</em> 就直接选了 A（<em>made them feel optimistic</em>），没把选项拼回题干 <em>the firefighters usually ...</em> 读一遍。主语与宾语 <em>them</em> 逻辑冲突本可一眼排除 A，直接锁死 B。"
+      },
+      {
+        "n": "病灶 02",
+        "t": "细节动词“输入/输出”方向反读",
+        "p": "Q30 你其实已经定位到第 7 段的 <em>boost</em> 与 <em>unexpected warning signs</em>，甚至划了 C 的 <em>heightened sensitivity</em>，却在最后一步把“对他人恐惧表情作出反应（输入）”误读成了 D 的“需要传达危险感（输出）”。"
+      }
+    ],
+    "actions": [
+      "<b>句尾匹配强制做「主谓拼接自检」</b>：每个候选选项必须接在题干后面通读完整句，先查主语一致、代词指代（如 <em>they ... made them</em> 明显违和）再查语义，可 100% 避开原词干扰项。",
+      "<b>单选题二选一时核对动词方向</b>：在 C 和 D 之间犹豫时，专门圈出两个选项的核心动词（<em>produces heightened sensitivity to</em> ＝ 接收输入 vs <em>communicate</em> ＝ 对外输出），回原文核对施动者与方向，不被 <em>activated/triggered</em> 这类表面近义词迷惑。",
+      "<b>保持这套 Y/N/NG 划词习惯</b>：你在 Q37 划比较级、Q38 划 <em>less</em>、Q39 划 <em>unnecessary precautions</em> 的动作直接换来了 5/5 满分，下一篇继续沿用。"
+    ],
+    "end": "从上一篇 8/14 到这篇 12/14，进步非常实在——而且这次仅丢的 2 题都不是看不懂文章，而是临门一脚的核对习惯（句尾拼读 + 动词方向）。把这两条守住，Passage 3 站稳 11–13 分完全有底气。"
+  },
+  "guide": {
+    "kicker": "读懂 · 剑桥雅思 20 · Test 1 · Passage 3 · How stress affects our judgement",
+    "title": "一条完整科研链：消防站发现 → 实验室复现 → 大脑进化 → 社媒放大 → 正向破局",
+    "lede": "这是一篇结构极其工整的<b>神经科学科普议论文</b>：作者（神经科学家）从日常高压决策发问，先用消防员实地实验和学生实验室实验证明“压力让人对坏消息更敏感、却不改变对好消息的态度”，再下钻到大脑神经开关与进化意义，最后把镜头拉回现代社交媒体，指出这套古老机制如何酿成群体恐慌——并在末段用“希望也能传染”完成正向收束。",
+    "thesis": "压力会触发一套进化遗留的大脑“神经开关”，让我们对负面警示信息异常警觉（而不影响对好消息的处理）；这套机制在现代社交媒体与情绪传染的叠加下容易放大风险、引发非理性恐慌，但利用积极情绪同样可传染的特性，我们也能更有效地引导行动。",
+    "structureTitle": "12 段按「实证发现（1–6）→ 脑机制与进化（7–8）→ 社媒传染与风险（9–11）→ 正向收束（12）」四步推进",
+    "band": [
+      {
+        "n": 1,
+        "f": "高压决策发问",
+        "s": "t"
+      },
+      {
+        "n": 2,
+        "f": "消防站样本",
+        "s": "g"
+      },
+      {
+        "n": 3,
+        "f": "核心结论先行",
+        "s": "t"
+      },
+      {
+        "n": 4,
+        "f": "实验方法步骤",
+        "s": "g"
+      },
+      {
+        "n": 5,
+        "f": "放松 vs 受压",
+        "s": "t"
+      },
+      {
+        "n": 6,
+        "f": "学生实验复现",
+        "s": "g"
+      },
+      {
+        "n": 7,
+        "f": "大脑神经开关",
+        "s": "t"
+      },
+      {
+        "n": 8,
+        "f": "进化与抑郁症",
+        "s": "g"
+      },
+      {
+        "n": 9,
+        "f": "情绪社媒传染",
+        "s": "t"
+      },
+      {
+        "n": 10,
+        "f": "网帖触发警报",
+        "s": "a"
+      },
+      {
+        "n": 11,
+        "f": "群体恐惧闭环",
+        "s": "a"
+      },
+      {
+        "n": 12,
+        "f": "希望也能传染",
+        "s": "t"
+      }
+    ],
+    "legend": [
+      {
+        "s": "t",
+        "text": "作者核心观点与机制推进（6 段）"
+      },
+      {
+        "s": "g",
+        "text": "实验设计、复现与进化背景（4 段）"
+      },
+      {
+        "s": "a",
+        "text": "现代数字环境下的负面放大与风险（2 段）"
+      }
+    ],
+    "argument": {
+      "negativeTitle": "现代错配与负面闭环（P10–11）",
+      "negative": [
+        {
+          "t": "古老警报被网帖触发　",
+          "p": "（第 10 段）进化用来躲避饥饿捕食者的生理反应，如今反复看手机、刷社媒就会触发，让人脉搏加快、出汗、瞳孔扩大。"
+        },
+        {
+          "t": "情绪传染放大危险　",
+          "p": "（第 11 段）公共危机后媒体涌现警报 → 压力传染 → 人更易吸收负面报道 → 压力进一步升级，最终导致取消远方旅行、低点抛售股票等过度反应。"
+        }
+      ],
+      "positiveTitle": "科学机制与正向出路（P3–8 & P12）",
+      "positive": [
+        {
+          "t": "压力只放大坏消息处理　",
+          "p": "（第 3–6 段）消防员与学生两组实验一致表明：平时乐观忽略坏消息；受压时对无关的坏消息也高度警觉，而对好消息的反应不受影响。"
+        },
+        {
+          "t": "进化价值与正向利用　",
+          "p": "（第 7–8、12 段）神经开关本用于随环境灵活增减警觉度；既然情绪具有传染性，希望等积极情绪同样能传染并推动人们寻找解决方案。"
+        }
+      ],
+      "punch": "全篇不是在“批判压力”或“批判社交媒体”，而是用<b>同一套神经与情绪传染机制</b>解释了为何既会酿成群体恐慌、也能成为正向变革的杠杆。"
+    },
+    "rows": [
+      {
+        "n": 1,
+        "w": "作者",
+        "s": "t",
+        "d": "以医疗、财务、职业决策引出核心问题：高压之下，人处理和运用信息的能力究竟变好还是变差？"
+      },
+      {
+        "n": 2,
+        "w": "实验背景",
+        "s": "g",
+        "d": "说明为何选消防员作为被试：工作日松紧交替（清洗设备 vs 救火急救），天然构成观察压力变化的理想场景。"
+      },
+      {
+        "n": 3,
+        "w": "作者",
+        "s": "t",
+        "d": "先抛核心结论：感知威胁触发的压力反应让消防员更容易处理信息——但前提是信息传递的是坏消息。"
+      },
+      {
+        "n": 4,
+        "w": "实验方法",
+        "s": "g",
+        "d": "交代实验流程：让消防员估计 40 种不利事件的发生概率，随后给予好消息或坏消息反馈，再请其重新估计。"
+      },
+      {
+        "n": 5,
+        "w": "作者",
+        "s": "t",
+        "d": "对比两种状态：放松时人天生乐观、忽视坏消息；受压时对坏消息（即使与工作无关）异常警觉并修正看法，对好消息的反应则不受压力影响。"
+      },
+      {
+        "n": 6,
+        "w": "实验室复现",
+        "s": "g",
+        "d": "在实验室用突击公开演讲对学生施压，皮质醇与心率上升，结果复现：更擅长处理无关但令人警觉的疾病与暴力数据。"
+      },
+      {
+        "n": 7,
+        "w": "作者",
+        "s": "t",
+        "d": "揭示生理与神经机制：压力触发大脑“开关”，脑成像显示学习相关神经信号在响应意外警示线索（如恐惧表情）时突然增强。"
+      },
+      {
+        "n": 8,
+        "w": "进化与临床",
+        "s": "g",
+        "d": "从进化解释该开关的生存价值（遇险高警觉、安全省能量），并补充临床反例：抑郁与焦虑患者似乎无法关掉该开关。"
+      },
+      {
+        "n": 9,
+        "w": "作者",
+        "s": "t",
+        "d": "引入第二条主线——压力与情绪会迅速传染，甚至不必同处一室；社媒上的正/负动态会直接决定用户发帖的情绪基调。"
+      },
+      {
+        "n": 10,
+        "w": "现代风险",
+        "s": "a",
+        "d": "指出当代错配：时刻应对邮件、短信与社媒提醒，令原本用来躲避猛兽的生理警报如今被一条网帖就能触发。"
+      },
+      {
+        "n": 11,
+        "w": "现代风险",
+        "s": "a",
+        "d": "两条主线合流：压力放大负面吸收＋压力快速传染，在灾难或金融危机后夸大危险、形成恶性循环，诱发取消远方行程或盲目抛股等不必要举措。"
+      },
+      {
+        "n": 12,
+        "w": "作者",
+        "s": "t",
+        "d": "正向反转收尾：希望等积极情绪同样具有传染性，能推动人寻找出路；理解情绪与信息处理的关系，可帮我们更有效表达并推动正向改变。"
+      }
+    ],
+    "terms": [
+      {
+        "k": "hyper-vigilant",
+        "en": "异常警觉的；过度警惕的",
+        "d": "第 5 段描述受压消防员面对坏消息的状态（hyper-vigilant to bad news），即使坏消息与消防工作毫无关系也会立刻警觉并修正认知。"
+      },
+      {
+        "k": "neural switch",
+        "en": "大脑“神经开关”",
+        "d": "第 7–8 段核心比喻：随环境危险度自动上调或下调警示信息处理能力的神经机制；抑郁与焦虑者往往卡在“常开”状态无法切换。"
+      },
+      {
+        "k": "contagious",
+        "en": "有传染性的（多指情绪、行为）",
+        "d": "第 12 段承接第 9 段的“压力传播”，点明希望等积极情绪同样具有传染性，是 Q40 得出 YES 的关键锚点。"
+      }
+    ],
+    "echo": {
+      "neg": "人生中许多重要决定都在压力与焦虑下做出……但我们在这种情况下处理和运用信息的能力究竟变好还是变差？（第 1 段）",
+      "pos": "认识到人们的情绪状态与其处理信息方式之间的紧密联系，能帮我们更有效地组织表达，成为负责任的变革推动者。（第 12 段）",
+      "note": "开头抛出的“变好还是变差”并非非黑即白：压力让我们“更擅长接收坏消息”，在野兽出没时是保命优势，在社媒时代则易酿恐慌，最终落脚到“善用情绪传染”的现实建议。"
+    },
+    "why": [
+      {
+        "t": "为什么第 3 段和第 4 段顺序是“先结论、后方法”？",
+        "p": "科普文章常用倒金字塔写法：第 3 段单句成段先把反直觉结论抛出来吸引读者，第 4 段再用 <em>This is how we arrived at these results</em> 回头讲实验方法——这正是 Q29 考 <em>describing their methodology</em> 的直接线索。"
+      },
+      {
+        "t": "Q30 的 D 选项为什么极具迷惑性？",
+        "p": "第 7 段同时出现了 <em>triggered</em>（对应 D 的 <em>activated</em>）和 <em>faces expressing fear</em>（极易被脑补成 <em>communicate a sense of danger</em>），但原文是“看到恐惧面孔时的接收响应”，而非“为了向外传达危险而激活”。"
+      }
+    ],
+    "side": "<b>实战小建议：</b><br>这篇 12/14 已经非常扎实。下次遇到「单选 + 句尾匹配 + Y/N/NG」组合时，保持现在每段快划关键词和判断反义词的节奏，只需在句尾匹配加一步“整句拼读查主语”、在单选纠结项加一步“核对动词方向”，就能稳定冲击 13–14 分。",
+    "end": "整篇文章像一条清晰的因果流水线：前 6 段摆实验事实，中 2 段给大脑与进化解释，后 3 段谈社媒放大效应，末段给正向解法。读懂这条主线，三组题几乎全按顺序自然落位。"
+  }
+}

@@ -707,12 +707,11 @@ python3 scripts/validate.py --in ./ielts-data
 app\server\.venv\Scripts\python.exe tools\pack_from_export.py ^
   --export .\ielts-data ^
   --book 剑雅18 --test "Test 4" --part "Passage 1" ^
-  --analysis .\analysis\cam18-t4-p1.json ^
-  --post http://127.0.0.1:8000
+  --analysis .\analysis\cam18-t4-p1.json
 ```
 
 - `--id` 省略时按 `cam18-t4-p1` 生成。
-- `--post` 会把这次作答补录进 `app.db`，记录页和热力图才会算上；不传就只写内容包。
+- 网页已上线至 Cloudflare（见 `app/cloud/README.md`），日常生成内容包无需传 `--post http://127.0.0.1:8000`（仅纯本地跑 `app/server` 时才需要用 `--post` 补录进本地 `app.db`）。
 - 同 id 的旧包如果存在，词表默认沿用（`--no-keep-lexicon` 可关闭）。
 - 词表也可以在 `analysis.json` 的 `lexicon` 里补：`{"word": "v. 释义"}`。
 

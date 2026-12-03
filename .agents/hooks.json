@@ -1,0 +1,11 @@
+{
+  "docs-sync-guard": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python ./scripts/check_docs_sync.py",
+        "timeout": 10
+      }
+    ]
+  }
+}

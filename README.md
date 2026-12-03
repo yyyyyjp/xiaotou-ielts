@@ -1,6 +1,6 @@
 # 小头雅思 · 备考记录
 
-精读、生词本、听写、作答记录，共用一套后端。前端在 `app/web/`，构建产物由后端直接托管。
+精读、听写、地图方位、生词本、笔记、作答记录，共用一套后端（支持本地 FastAPI 与 Cloudflare Workers 双形态）。前端在 `app/web/`，构建产物由后端直接托管。
 接口契约与复盘导入流程都在 [docs/AI.md](docs/AI.md)（那份是给 AI 的，人看本文即可）。
 
 - [快速开始](#快速开始)
@@ -109,7 +109,9 @@ server/
 
 ## 一次练习的完整流程
 
-页面：`/` 总览、`/read` 篇目、`/read/:id` 精读、`/dictate` 听写、`/vocab` 生词、`/stats` 记录。
+页面：`/` 总览、`/read` 篇目、`/read/:id` 精读、`/dictate` 听写、`/maps` 地图方位、`/vocab` 生词、`/notes` 笔记、`/stats` 记录。
+
+其中 `/maps`（地图方位）包含 **Tab 1 听音选点测验** 与 **Tab 2 剑雅 4–21 方位图鉴**，并严格遵循中英文结构化分离与全局「译文」开关。Tab 1 提供 4 级难度递进训练：`L1 基础`（单句直述）、`L2 翻转`（多步路线与北/东/次入口朝向翻转）、`L3 陷阱`（旧址/否决方案/无窗房间干扰 + 可选 2 次限播 + 干扰点高亮，共 48 题）以及 `L4 连播`（15 秒审图倒计时 + Q15–Q19 连续 Part 2 独白连播分配，共 8 套 40 题），配套 4 张 `A–J`（10 点位）真题复杂度 SVG 地图（含门洞/门扇弧线、外窗标识、四门公园、街区地标与庄园岔路）。
 
 1. `GET /api/packs/cam18-t3-p3` 拿原文、题目、词表（不含答案）。
 2. 点词 → `POST /api/vocab` 收进生词本。
@@ -131,8 +133,7 @@ server/
 app\server\.venv\Scripts\python.exe tools\pack_from_export.py ^
   --export .\ielts-data ^
   --book 剑雅18 --test "Test 4" --part "Passage 1" ^
-  --analysis .\analysis\cam18-t4-p1.json ^
-  --post http://127.0.0.1:8000
+  --analysis .\analysis\cam18-t4-p1.json
 ```
 
 产出 `app/server/content/packs/<id>.json`，页面 `/read/<id>` 默认进入复盘模式：
@@ -187,10 +188,9 @@ cd app\server
 
 ## 发音
 
-`edge-tts`（微软 Edge 的神经音色，免费无需 Key），默认 `en-GB-SoniaNeural`、语速 `-5%`。
+优先使用 **小米 MiMo-V2.5-TTS**（配置 `MIMO_API_KEY` 自动启用，默认英音女声 `ielts-uk-f` / Chloe），未配置或失败时自动降级为 `edge-tts`（免费无需 Key），最后兜底浏览器 `speechSynthesis`。
 
-- 同一句只生成一次，文件名是内容哈希，改词就自动换新文件。
-- 生成失败返回 503，前端可回退 `speechSynthesis`。
+- 同一句只生成一次，缓存文件名统一为 `sha256("v2|provider|voice|rate|cleaned_text")[:24].mp3`（本地 `app/server/data/audio/` 与 Cloudflare R2 完全一致），听写与 `/maps` 地图方位训练共用缓存。
 - 想换默认音色：改 `app/server/config.py`，或在请求里传 `voice`（可选值见 `GET /api/voices`）。
 
 ## 数据与备份
@@ -234,15 +234,18 @@ app/web/src/
 ├─ types.ts           与 API 对齐的类型
 ├─ state.ts           跨页面的少量共享状态（待复习数）
 ├─ toast.ts           轻量提示状态
-├─ components/        14 个展示组件：AppButton / AudioButton / Card / GuidePane / Icon /
-│                     PageHeader / ProgressBar / QuestionRail / ReviewOverview / ReviewRail /
-│                     Segmented / SideNav / Toast / WordPopover
-├─ views/             6 个页面：Home / Passages / Reader / Dictation / Vocab / Stats
+├─ data/
+│  └─ mapDirections.ts 剑雅 4–21 地图方位图鉴、4 套 A–J 多入口场景、L1–L3 48 题与 L4 8 套连续 Part 2 模拟（EN/ZH 分字段）
+├─ components/        展示组件：AppButton / AudioButton / Card / GuidePane / Icon /
+│                     InteractiveMapBoard / MapMiniDiagram / PageHeader / ProgressBar /
+│                     QuestionRail / ReviewOverview / ReviewRail / Segmented / SideNav /
+│                     Toast / WordPopover 等
+├─ views/             8 个页面：Home / Passages / Reader / Dictation / Maps / Vocab / Notes / Stats
 └─ utils/             纯函数：audio / cites / format / rich / words
 ```
 
 - **颜色、字号、圆角、间距只能引用 `styles/tokens.css` 的变量**，组件里不写死 hex。
-- **所有界面文案走 `t('key')`**，不要在图里散落中文字符串；内容数据（原文、释义）除外。
+- **所有界面文案走 `t('key')`**，不要在组件里散落硬编码中文；并保持 **中英文结构化分离**（英文原文/目标词与中文释义/译文分字段存储、分块渲染，支持统一译文开关，不做中英括号混排）。
 - **所有图标进 `icons.ts`**，用 `<Icon name="…" />`，不引图标库、不用 emoji。
 - **接口只从 `api.ts` 调**；请求/响应类型进 `types.ts`。
 - **页面取数、组件不取数**。需要跨页共享的状态放 `state.ts`，别复制。

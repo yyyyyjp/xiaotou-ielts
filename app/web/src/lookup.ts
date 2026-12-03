@@ -169,7 +169,11 @@ function isWordJoiner(ch: string | undefined): boolean {
 }
 
 function closestBlock(node: Node): Element | null {
-  let cur: Node | null = node.nodeType === Node.ELEMENT_NODE ? node : node.parentNode
+  const startEl = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement
+  const optText = startEl?.closest('.opt-text')
+  if (optText) return optText
+
+  let cur: Node | null = startEl
   while (cur && cur.nodeType === Node.ELEMENT_NODE) {
     const el = cur as Element
     if (BLOCK_TAGS.has(el.tagName)) return el
@@ -180,10 +184,25 @@ function closestBlock(node: Node): Element | null {
 
 function collectBlockTextNodes(block: Element): Text[] {
   const nodes: Text[] = []
-  const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT)
+  const walker = document.createTreeWalker(block, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+    acceptNode(n) {
+      if (n.nodeType === Node.ELEMENT_NODE) {
+        const el = n as Element
+        if (
+          el.hasAttribute('data-no-select') ||
+          el.classList.contains('mk') ||
+          el.getAttribute('aria-hidden') === 'true'
+        ) {
+          return NodeFilter.FILTER_REJECT
+        }
+        return NodeFilter.FILTER_SKIP
+      }
+      return (n.nodeValue ?? '').length > 0 ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP
+    },
+  })
   let current = walker.nextNode()
   while (current) {
-    if ((current.nodeValue ?? '').length > 0) {
+    if (current.nodeType === Node.TEXT_NODE) {
       nodes.push(current as Text)
     }
     current = walker.nextNode()
@@ -706,10 +725,14 @@ export function extractSelectionContext(anchorNode: Node | null, selectedText: s
 
   // 2. 其他区域（题干/选项/导读/生词本例句等）：从最近语义块抽取包含该词的英文句
   const block = el.closest<HTMLElement>(
-    'p, li, blockquote, .stem, .opt-text, .en, .diag, .chain, .card-text, td, dd',
+    '.opt-text, p, li, blockquote, .stem, .en, .diag, .chain, .card-text, td, dd',
   )
   if (!block) return empty
-  const raw = (block.textContent ?? '').replace(/\s+/g, ' ').trim()
+  const clone = block.cloneNode(true) as HTMLElement
+  for (const ignored of clone.querySelectorAll('[data-no-select], .mk, [aria-hidden="true"]')) {
+    ignored.remove()
+  }
+  const raw = (clone.textContent ?? '').replace(/\s+/g, ' ').trim()
   if (!raw || raw.length > 600) return empty
   // 只在区块主要是英文时作为英文例句上下文
   const latinCount = (raw.match(/[A-Za-z]/g) ?? []).length

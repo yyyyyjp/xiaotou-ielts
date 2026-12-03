@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { aiConfig, isAiConfigured, openAiSettings } from '../aiConfig'
 import { t } from '../i18n'
 import type { DictLookupResult } from '../types'
+import { translateSentence } from '../utils/aiTranslate'
 import { splitHighlight } from '../utils/words'
 import AppButton from './AppButton.vue'
 import AudioButton from './AudioButton.vue'
@@ -41,8 +43,78 @@ const noteText = ref('')
 const noteTags = ref<string[]>([])
 let loadingTimer = 0
 
+const trText = ref('')
+const trLoading = ref(false)
+const trError = ref('')
+const trProvider = ref<'ai' | 'mymemory' | ''>('')
+const trLabel = ref('')
+const trFilled = ref(false)
+let trAbort: AbortController | null = null
+
 const WIDTH = computed(() => Math.min(props.isExcerpt || noteOpen.value ? 372 : 340, window.innerWidth - 24))
 const hasLatin = computed(() => /[A-Za-z]/.test(props.word))
+const canTranslate = computed(() =>
+  hasLatin.value && (Boolean(props.isExcerpt) || /\s/.test(props.word.trim())),
+)
+
+function abortTranslate(): void {
+  if (trAbort) {
+    trAbort.abort()
+    trAbort = null
+  }
+}
+
+async function runTranslate(forceRefresh = false): Promise<void> {
+  if (!canTranslate.value) return
+  abortTranslate()
+  const ctrl = new AbortController()
+  trAbort = ctrl
+  trLoading.value = true
+  trError.value = ''
+  trFilled.value = false
+  if (forceRefresh) trText.value = ''
+
+  try {
+    const res = await translateSentence({
+      text: props.word,
+      context: props.context,
+      signal: ctrl.signal,
+      forceRefresh,
+      onChunk(acc) {
+        if (trAbort !== ctrl) return
+        trText.value = acc
+        nextTick(measure)
+      },
+    })
+    if (trAbort !== ctrl) return
+    trText.value = res.text
+    trProvider.value = res.provider
+    trLabel.value = res.label
+  } catch (err) {
+    if (err instanceof DOMException && err.name === 'AbortError') return
+    if (trAbort !== ctrl) return
+    trError.value = err instanceof Error ? err.message : t('toast.loadFailed')
+  } finally {
+    if (trAbort === ctrl) {
+      trLoading.value = false
+      trAbort = null
+      nextTick(measure)
+    }
+  }
+}
+
+function fillNoteWithTranslation(): void {
+  const val = trText.value.trim()
+  if (!val) return
+  if (!noteOpen.value) noteOpen.value = true
+  const cur = noteText.value.trim()
+  noteText.value = cur ? `${cur}\n${val}` : val
+  trFilled.value = true
+  nextTick(() => {
+    measure()
+    noteInputRef.value?.focus()
+  })
+}
 
 function measure(): void {
   if (popRef.value) {
@@ -51,7 +123,17 @@ function measure(): void {
 }
 
 watch(
-  () => [props.word, props.result, props.loading, showDictGloss.value, noteOpen.value, props.isExcerpt],
+  () => [
+    props.word,
+    props.result,
+    props.loading,
+    showDictGloss.value,
+    noteOpen.value,
+    props.isExcerpt,
+    trText.value,
+    trLoading.value,
+    trError.value,
+  ],
   () => {
     nextTick(measure)
   },
@@ -60,12 +142,22 @@ watch(
 watch(
   () => [props.word, props.isExcerpt],
   () => {
+    abortTranslate()
     showDictGloss.value = false
     noteText.value = ''
     noteTags.value = []
     noteOpen.value = Boolean(props.isExcerpt)
+    trText.value = ''
+    trLoading.value = false
+    trError.value = ''
+    trProvider.value = ''
+    trLabel.value = ''
+    trFilled.value = false
     if (props.isExcerpt) {
       nextTick(() => noteInputRef.value?.focus())
+    }
+    if (canTranslate.value && aiConfig.value.autoTranslate) {
+      void runTranslate(false)
     }
   },
   { immediate: true },
@@ -92,6 +184,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   window.clearTimeout(loadingTimer)
+  abortTranslate()
 })
 
 const left = computed(() => {
@@ -215,6 +308,67 @@ function submitNote(): void {
     </template>
 
     <div class="body">
+      <div v-if="canTranslate" class="tr-box">
+        <div v-if="!trText && !trLoading && !trError" class="tr-bar">
+          <button type="button" class="tr-trigger" @click="runTranslate(false)">
+            <Icon name="sparkles" :size="13" />
+            {{ isAiConfigured ? t('ai.translateBtn') : t('ai.fallbackTranslateBtn') }}
+          </button>
+          <button type="button" class="tr-cfg" @click="openAiSettings">
+            {{ isAiConfigured ? aiConfig.model : t('ai.configure') }}
+          </button>
+        </div>
+
+        <template v-else>
+          <div class="tr-head">
+            <span class="tr-source">
+              <Icon name="sparkles" :size="12" />
+              <template v-if="trProvider === 'ai' || isAiConfigured">
+                {{ trLabel || aiConfig.model }}
+              </template>
+              <template v-else>{{ t('ai.fallbackLabel') }}</template>
+            </span>
+            <div class="tr-ops">
+              <button
+                v-if="trText && !trLoading"
+                type="button"
+                class="tr-op"
+                @click="fillNoteWithTranslation"
+              >
+                {{ trFilled ? t('ai.filledNote') : t('ai.fillNote') }}
+              </button>
+              <button
+                v-if="!trLoading"
+                type="button"
+                class="tr-op"
+                :title="t('ai.retry')"
+                @click="runTranslate(true)"
+              >
+                <Icon name="rotate" :size="12" />
+              </button>
+              <button
+                type="button"
+                class="tr-op"
+                :class="{ accent: !isAiConfigured }"
+                @click="openAiSettings"
+              >
+                {{ isAiConfigured ? t('ai.settings') : t('ai.configure') }}
+              </button>
+            </div>
+          </div>
+
+          <p v-if="trLoading && !trText" class="tr-loading">{{ t('ai.translating') }}</p>
+          <p v-else-if="trError" class="tr-err">{{ trError }}</p>
+          <p v-else class="tr-res">
+            {{ trText }}<span v-if="trLoading" class="tr-caret" aria-hidden="true" />
+          </p>
+
+          <p v-if="!isAiConfigured && trProvider === 'mymemory' && !trError" class="tr-tip">
+            {{ t('ai.fallbackTip') }}
+          </p>
+        </template>
+      </div>
+
       <template v-if="!isExcerpt">
         <p v-if="loading && !result && showLoadingHint" class="gloss muted">
           {{ t('dict.lookingUp') }}
@@ -342,7 +496,7 @@ function submitNote(): void {
   z-index: 90;
   display: flex;
   flex-direction: column;
-  max-height: min(500px, calc(100vh - 24px));
+  max-height: min(560px, calc(100vh - 24px));
   padding: 16px;
   border: 0.5px solid var(--line-soft);
   border-radius: var(--radius-lg);
@@ -402,6 +556,146 @@ function submitNote(): void {
   max-height: 96px;
   overflow-y: auto;
   word-break: break-word;
+}
+
+.tr-box {
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border: 0.5px solid var(--line-hair);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+}
+
+.tr-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tr-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 0.5px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg-raise));
+  color: var(--accent-strong);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  transition: background-color 0.15s var(--ease-out-cubic);
+}
+
+.tr-trigger:hover {
+  background: color-mix(in srgb, var(--accent) 20%, var(--bg-raise));
+}
+
+.tr-cfg {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg-3);
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.tr-cfg:hover {
+  color: var(--fg);
+}
+
+.tr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.tr-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg-3);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.tr-ops {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.tr-op {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: var(--radius-xs);
+  color: var(--fg-2);
+  font-size: 11px;
+}
+
+.tr-op:hover {
+  background: var(--bg-sunken);
+  color: var(--fg);
+}
+
+.tr-op.accent {
+  color: var(--accent-strong);
+  font-weight: 500;
+}
+
+.tr-loading {
+  color: var(--fg-3);
+  font-size: var(--text-xs);
+}
+
+.tr-res {
+  max-height: 150px;
+  overflow-y: auto;
+  color: var(--fg);
+  font-size: 13.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.tr-err {
+  color: var(--bad);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.tr-tip {
+  margin-top: 6px;
+  color: var(--fg-3);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.tr-caret {
+  display: inline-block;
+  width: 6px;
+  height: 12px;
+  margin-left: 3px;
+  vertical-align: -1px;
+  background: var(--accent);
+  animation: tr-blink 0.9s steps(2, start) infinite;
+}
+
+@keyframes tr-blink {
+  to {
+    opacity: 0;
+  }
 }
 
 .source-pill {

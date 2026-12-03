@@ -175,14 +175,14 @@ export function buildSentenceHighlightMap(
       for (let i = r.start; i < r.end; i += 1) {
         const lvl = levels[i] as 0 | 1 | 2
         if (lvl !== curLvl) {
-          if (curLvl > 0 && curStart >= 0) {
+          if ((curLvl === 1 || curLvl === 2) && curStart >= 0) {
             spans.push({ start: curStart - r.start, end: i - r.start, level: curLvl })
           }
           curLvl = lvl
           curStart = lvl > 0 ? i : -1
         }
       }
-      if (curLvl > 0 && curStart >= 0) {
+      if ((curLvl === 1 || curLvl === 2) && curStart >= 0) {
         spans.push({ start: curStart - r.start, end: r.end - r.start, level: curLvl })
       }
       if (spans.length) result.set(r.id, spans)

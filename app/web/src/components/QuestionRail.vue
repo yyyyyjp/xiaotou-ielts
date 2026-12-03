@@ -199,8 +199,8 @@ function answeredAll(): boolean {
               }"
               @click="chooseOption(group, option.key)"
             >
-              <em>{{ option.key }}</em>
-              <span>{{ option.text }}</span>
+              <em data-no-select>{{ option.key }}</em>
+              <span class="opt-text">{{ option.text }}</span>
             </div>
           </div>
         </div>
@@ -250,10 +250,10 @@ function answeredAll(): boolean {
               ]"
               @click="!submitted && setAnswer(item.no, option.key)"
             >
-              <i>{{ option.key }}</i>
-              <span>{{ option.text }}</span>
-              <span v-if="submitted && optionState(item.no, option.key) === 'correct'" class="mk">✓</span>
-              <span v-if="submitted && optionState(item.no, option.key) === 'mine-wrong'" class="mk">×</span>
+              <i data-no-select>{{ option.key }}</i>
+              <span class="opt-text">{{ option.text }}</span>
+              <span v-if="submitted && optionState(item.no, option.key) === 'correct'" class="mk" data-no-select>✓</span>
+              <span v-if="submitted && optionState(item.no, option.key) === 'mine-wrong'" class="mk" data-no-select>×</span>
             </li>
           </ul>
 
@@ -493,6 +493,12 @@ function answeredAll(): boolean {
   font-size: 11px;
   font-weight: 700;
   line-height: 1.8;
+}
+
+.opt [data-no-select],
+.optbox [data-no-select] {
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .opt.correct .mk {

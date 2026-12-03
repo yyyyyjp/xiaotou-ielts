@@ -289,8 +289,8 @@ function toggle(no: number): void {
       <template v-else>
         <div v-if="group.type === 'matching' && group.options && group.options.length" class="optbox static">
           <div v-for="option in group.options" :key="option.key">
-            <em>{{ option.key }}</em>
-            <span>{{ option.text }}</span>
+            <em data-no-select>{{ option.key }}</em>
+            <span class="opt-text">{{ option.text }}</span>
           </div>
         </div>
 
@@ -326,10 +326,10 @@ function toggle(no: number): void {
               class="opt"
               :class="optionState(item.no, option.key)"
             >
-              <i>{{ option.key }}</i>
-              <span>{{ option.text }}</span>
-              <span v-if="optionState(item.no, option.key) === 'correct'" class="mk">✓</span>
-              <span v-else-if="optionState(item.no, option.key) === 'mine-wrong'" class="mk">×</span>
+              <i data-no-select>{{ option.key }}</i>
+              <span class="opt-text">{{ option.text }}</span>
+              <span v-if="optionState(item.no, option.key) === 'correct'" class="mk" data-no-select>✓</span>
+              <span v-else-if="optionState(item.no, option.key) === 'mine-wrong'" class="mk" data-no-select>×</span>
             </li>
           </ul>
 
@@ -582,6 +582,12 @@ function toggle(no: number): void {
   font-size: 11px;
   font-weight: 700;
   line-height: 1.8;
+}
+
+.opt [data-no-select],
+.optbox [data-no-select] {
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .opt.correct .mk {

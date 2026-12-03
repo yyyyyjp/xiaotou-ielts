@@ -2,6 +2,7 @@
 import { computed, onMounted, watch } from 'vue'
 import { RouterView, useRoute } from 'vue-router'
 import { authState, initAuth } from './auth'
+import AiSettingsModal from './components/AiSettingsModal.vue'
 import AuthGate from './components/AuthGate.vue'
 import GlobalLookup from './components/GlobalLookup.vue'
 import SideNav from './components/SideNav.vue'
@@ -45,6 +46,7 @@ watch(
       </RouterView>
     </main>
     <GlobalLookup />
+    <AiSettingsModal />
     <Toast />
   </div>
 </template>

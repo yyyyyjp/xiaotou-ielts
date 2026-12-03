@@ -43,6 +43,7 @@ export const paths = {
   notebook:
     '<path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M9 3v18"/><path d="M12.5 8h4M12.5 12h4"/>',
   pin: '<path d="M12 17v5"/><path d="M9 4h6l-1 5 3 3v2H7v-2l3-3z"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
   edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
 } as const
 

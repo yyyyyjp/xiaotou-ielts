@@ -31,7 +31,7 @@ npx wrangler d1 execute xiaotou-ielts-db --remote --yes --file=./seed_packs.sql
 > npx wrangler d1 execute xiaotou-ielts-db --remote --yes --file=./migrate_v2_multiuser.sql
 > ```
 
-### 3. 配置 GitHub OAuth & JWT Secrets
+### 3. 配置 GitHub OAuth、JWT 与 MiMo TTS Secrets
 先在 GitHub `Settings → Developer settings → OAuth Apps` 创建应用：
 - Homepage URL：`https://xiaotou-ielts.yyyyyjp.workers.dev`
 - Authorization callback URL：`https://xiaotou-ielts.yyyyyjp.workers.dev/api/auth/github/callback`
@@ -41,8 +41,10 @@ npx wrangler d1 execute xiaotou-ielts-db --remote --yes --file=./seed_packs.sql
 npx wrangler secret put GITHUB_CLIENT_ID
 npx wrangler secret put GITHUB_CLIENT_SECRET
 npx wrangler secret put JWT_SECRET
+npx wrangler secret put MIMO_API_KEY
 ```
-> `JWT_SECRET` 建议使用 32 字节以上随机字符串，用于签发 30 天有效期的 HS256 JWT。
+> `JWT_SECRET` 建议使用 32 字节以上随机字符串，用于签发 30 天有效期的 HS256 JWT。  
+> `MIMO_API_KEY` 配置后自动启用小米 MiMo-V2.5-TTS（听写与 `/maps` 地图方位训练共用 R2 `audio/` 永久缓存）。
 
 ### 4. 构建前端并发布 Worker
 ```powershell
