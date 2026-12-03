@@ -41,6 +41,726 @@
         "total": 4,
         "accuracy": 1.0
       }
+    ],
+    "highlights": [
+      {
+        "text": "Noise",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 0,
+        "after": ", Alex Waibel tells me, "
+      },
+      {
+        "text": "scratchy line",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 392,
+        "before": "ow him in English, on a ",
+        "after": " that reminds me we are "
+      },
+      {
+        "text": "distance",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 469,
+        "before": "lometres apart—and that ",
+        "after": " is still an obstacle to"
+      },
+      {
+        "text": "obstacle",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 490,
+        "before": "at distance is still an ",
+        "after": " to communication even i"
+      },
+      {
+        "text": "Waibel",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 12,
+        "before": "Noise, Alex ",
+        "after": " tells me, is one of the"
+      },
+      {
+        "text": "speak more comfortably",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 647,
+        "before": "would have been able to ",
+        "after": " in his native German an"
+      },
+      {
+        "text": "Karlsruhe Institute of Technology,",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 3,
+        "before": "At ",
+        "after": " where he is a professor"
+      },
+      {
+        "text": "lectures",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 122,
+        "before": "colleagues already give ",
+        "after": " in German that their st"
+      },
+      {
+        "text": "electronic translator",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 190,
+        "before": "ollow in English via an ",
+        "after": ". The system generates t"
+      },
+      {
+        "text": "text",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 234,
+        "before": "r. The system generates ",
+        "after": " that students can read "
+      },
+      {
+        "text": "speak clearly",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 364,
+        "before": "It helps that lecturers ",
+        "after": ", don't have to compete "
+      },
+      {
+        "text": "don't",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 379,
+        "before": "ecturers speak clearly, ",
+        "after": " have to compete with ba"
+      },
+      {
+        "text": "background chatte",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 406,
+        "before": "'t have to compete with ",
+        "after": "r, and say much the same"
+      },
+      {
+        "text": "Hitchhiker's",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 117,
+        "before": "ence fiction novel, The ",
+        "after": " Guide to the Galaxy, pu"
+      },
+      {
+        "text": "Galaxy",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 143,
+        "before": "tchhiker's Guide to the ",
+        "after": ", published in 1979, fea"
+      },
+      {
+        "text": "ear",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 252,
+        "before": "background noise I can h",
+        "after": " in my office surroundin"
+      },
+      {
+        "text": "understand any language",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 268,
+        "before": ", enabled a listener to ",
+        "after": " in the universe. It cam"
+      },
+      {
+        "text": "before they become practically realisable",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 393,
+        "before": "thusiasts dream of long ",
+        "after": ", like TVs flat enough t"
+      },
+      {
+        "text": "prototype",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 580,
+        "before": " devices that look like ",
+        "after": " Babel fish have started"
+      },
+      {
+        "text": "artificial translation",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 654,
+        "before": "g a wave of advances in ",
+        "after": " and voice recognition."
+      },
+      {
+        "text": "efficiency",
+        "scope": "article",
+        "level": 1,
+        "para": 4,
+        "char": 323,
+        "before": "raveller's English. The ",
+        "after": " of the translator is le"
+      },
+      {
+        "text": "less",
+        "scope": "article",
+        "level": 1,
+        "para": 4,
+        "char": 355,
+        "before": "cy of the translator is ",
+        "after": " important than the soci"
+      },
+      {
+        "text": "social",
+        "scope": "article",
+        "level": 1,
+        "para": 4,
+        "char": 379,
+        "before": "less important than the ",
+        "after": " function. However, \"Pro"
+      },
+      {
+        "text": "professional applications",
+        "scope": "article",
+        "level": 1,
+        "para": 4,
+        "char": 587,
+        "before": "eparing a new model for ",
+        "after": ", which entails performa"
+      },
+      {
+        "text": "barrier",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 131,
+        "before": "\"We find that there's a ",
+        "after": " with sharing one of the"
+      },
+      {
+        "text": "sharing",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 144,
+        "before": " there's a barrier with ",
+        "after": " one of the earphones wi"
+      },
+      {
+        "text": "prevalent",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 316,
+        "before": "ors became sufficiently ",
+        "after": " that strangers would be"
+      },
+      {
+        "text": "strangers",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 331,
+        "before": "iciently prevalent that ",
+        "after": " would be likely to alre"
+      },
+      {
+        "text": "not",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 458,
+        "before": "y, will probably depend ",
+        "after": " so much on the earpiece"
+      },
+      {
+        "text": "earpieces",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 81,
+        "before": "lled Pilots (translator ",
+        "after": ") in their ears. \"We fin"
+      },
+      {
+        "text": "prevalence of voice-controlled devices",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 510,
+        "before": " themselves, but on the ",
+        "after": " and artificial translat"
+      },
+      {
+        "text": "artificial translation",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 654,
+        "before": "g a wave of advances in ",
+        "after": " and voice recognition."
+      },
+      {
+        "text": "Japan",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 339,
+        "before": "e from Kyoto station in ",
+        "after": ". I'm struggling to foll"
+      },
+      {
+        "text": "simultaneous",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 238,
+        "before": "tion system needs to be ",
+        "after": ", like the translator's "
+      },
+      {
+        "text": "simultaneous",
+        "scope": "article",
+        "level": 2,
+        "para": 6,
+        "char": 238,
+        "before": "tion system needs to be ",
+        "after": ", like the translator's "
+      },
+      {
+        "text": "TV",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 441,
+        "before": "ically realisable, like ",
+        "after": "s flat enough to hang on"
+      },
+      {
+        "text": "pause",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 394,
+        "before": "that oblige speakers to ",
+        "after": " after every few remarks"
+      },
+      {
+        "text": "wait",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 428,
+        "before": "r every few remarks and ",
+        "after": " for the translation to "
+      },
+      {
+        "text": "offline",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 487,
+        "before": "vered. It needs to work ",
+        "after": ", for situations where i"
+      },
+      {
+        "text": "Systems",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 0,
+        "after": " not only need to cope w"
+      },
+      {
+        "text": "noise",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 239,
+        "before": " the kind of background ",
+        "after": " I can hear in my office"
+      },
+      {
+        "text": "socially aware",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 96,
+        "before": "ey will also need to be ",
+        "after": " by addressing people in"
+      },
+      {
+        "text": "solemn",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 182,
+        "before": "tural traditions demand ",
+        "after": " respect for academic st"
+      },
+      {
+        "text": "respect",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 189,
+        "before": "raditions demand solemn ",
+        "after": " for academic status, fo"
+      },
+      {
+        "text": "polite",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 246,
+        "before": "example, and it is only ",
+        "after": " to respect this. Etique"
+      },
+      {
+        "text": "preserve",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 423,
+        "before": "ime, they might help to ",
+        "after": " local customs, slowing "
+      },
+      {
+        "text": "not outsource",
+        "scope": "article",
+        "level": 1,
+        "para": 8,
+        "char": 40,
+        "before": "ther professionals will ",
+        "after": " language awareness to s"
+      },
+      {
+        "text": "language",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 549,
+        "before": "ou're speaking the same ",
+        "after": ", as we are. We haven't "
+      },
+      {
+        "text": "add value",
+        "scope": "article",
+        "level": 1,
+        "para": 8,
+        "char": 194,
+        "before": "ation, it will actually ",
+        "after": " to language skills. Whe"
+      },
+      {
+        "text": "skills",
+        "scope": "article",
+        "level": 1,
+        "para": 8,
+        "char": 216,
+        "before": "y add value to language ",
+        "after": ". Whether it will help p"
+      },
+      {
+        "text": "family lives",
+        "scope": "article",
+        "level": 1,
+        "para": 8,
+        "char": 266,
+        "before": "lp people conduct their ",
+        "after": " or relationships is ope"
+      },
+      {
+        "text": "overcome the language barriers",
+        "scope": "article",
+        "level": 1,
+        "para": 8,
+        "char": 367,
+        "before": "bility is that it could ",
+        "after": " that often arise betwee"
+      },
+      {
+        "text": "migration",
+        "scope": "article",
+        "level": 1,
+        "para": 8,
+        "char": 441,
+        "before": "tween generations after ",
+        "after": ", leaving children and t"
+      },
+      {
+        "text": "a dubbed movie",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 214,
+        "before": "l look like they are in ",
+        "after": ". The contrast will unde"
+      },
+      {
+        "text": "belonging",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 363,
+        "before": " can promote a sense of ",
+        "after": " and community, as with "
+      },
+      {
+        "text": "Latin",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 491,
+        "before": "their predecessors used ",
+        "after": ". Though the practical n"
+      },
+      {
+        "text": "practical need",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 509,
+        "before": " used Latin. Though the ",
+        "after": " for a common language w"
+      },
+      {
+        "text": "persist",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 598,
+        "before": "lue of sharing one will ",
+        "after": ". And software will neve"
+      },
+      {
+        "text": "learn",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "9",
+        "char": 306,
+        "before": "uages, and the value of ",
+        "after": "ing them. Sharing a lang"
+      },
+      {
+        "text": "conversation",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "4",
+        "char": 457,
+        "before": "ined to be patient in a ",
+        "after": ",\" founder and CEO at Wa"
+      },
+      {
+        "text": "assists",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 28
+      },
+      {
+        "text": "translator",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "2",
+        "char": 201,
+        "before": "glish via an electronic ",
+        "after": ". The system generates t"
+      },
+      {
+        "text": "lectures",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "2",
+        "char": 122,
+        "before": "colleagues already give ",
+        "after": " in German that their st"
+      },
+      {
+        "text": "Hitchhiker's Guide",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "3",
+        "char": 117,
+        "before": "ence fiction novel, The ",
+        "after": " to the Galaxy, publishe"
+      },
+      {
+        "text": "Galaxy",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "3",
+        "char": 143,
+        "before": "tchhiker's Guide to the ",
+        "after": ", published in 1979, fea"
+      },
+      {
+        "text": "writer",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 29
+      },
+      {
+        "text": "earpieces",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "5",
+        "char": 81,
+        "before": "lled Pilots (translator ",
+        "after": ") in their ears. \"We fin"
+      },
+      {
+        "text": "interviews",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 32
+      },
+      {
+        "text": "use translation voiceover",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 32
+      },
+      {
+        "text": "successful",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 32
+      },
+      {
+        "text": "Future translation systems",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 33
+      },
+      {
+        "text": "local customs",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "7",
+        "char": 432,
+        "before": " might help to preserve ",
+        "after": ", slowing the spread of "
+      },
+      {
+        "text": "Language translation systems",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 35
+      },
+      {
+        "text": "useful",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 35
+      },
+      {
+        "text": "worlds",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 35
+      },
+      {
+        "text": "automated translation",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 36
+      },
+      {
+        "text": "yet",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "1",
+        "char": 600,
+        "before": "en't reached the future ",
+        "after": ". If we had, Waibel woul"
+      },
+      {
+        "text": "shown",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 36
+      },
+      {
+        "text": "Automated translation",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 36
+      },
+      {
+        "text": "difficult",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 37
+      },
+      {
+        "text": "Visual aspects",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 38
+      },
+      {
+        "text": "Latin",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "9",
+        "char": 491,
+        "before": "their predecessors used ",
+        "after": ". Though the practical n"
+      },
+      {
+        "text": "concerned",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 40
+      },
+      {
+        "text": "social",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "4",
+        "char": 379,
+        "before": "less important than the ",
+        "after": " function. However, \"Pro"
+      },
+      {
+        "text": "practical",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "3",
+        "char": 412,
+        "before": "long before they become ",
+        "after": "ly realisable, like TVs "
+      }
     ]
   },
   "paragraphs": [

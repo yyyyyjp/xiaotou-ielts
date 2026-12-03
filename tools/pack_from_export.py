@@ -255,7 +255,103 @@ def build_groups(questions: list[dict], groups: dict[str, dict]) -> list[Questio
     return result
 
 
-def build_attempt(attempt: dict | None, groups: list[QuestionGroup]) -> dict | None:
+def build_paragraph_label_map(passage: dict) -> dict[str, int]:
+    raw_sentences = sorted(passage.get("sentences") or [], key=lambda s: s.get("i", 0))
+    declared = [label_key(p.get("label")) for p in (passage.get("paragraphs") or []) if p.get("label")]
+    mapping: dict[str, int] = {}
+    if raw_sentences:
+        by_label: dict[str, list[dict]] = {}
+        for s in raw_sentences:
+            by_label.setdefault(label_key(s.get("paragraph")), []).append(s)
+        order = declared + [k for k in by_label if k not in declared]
+        seen: set[str] = set()
+        no = 1
+        for k in order:
+            if k not in seen and by_label.get(k):
+                seen.add(k)
+                mapping[k.upper()] = no
+                no += 1
+        return mapping
+    no = 1
+    for p in passage.get("paragraphs") or []:
+        if not plain(p.get("text")):
+            continue
+        lbl = label_key(p.get("label"))
+        if lbl:
+            mapping[lbl.upper()] = no
+        no += 1
+    return mapping
+
+
+def _resolve_para_no(raw_para: Any, label_map: dict[str, int] | None = None) -> int | None:
+    if raw_para is None:
+        return None
+    key = label_key(raw_para).upper()
+    if not key:
+        return None
+    if label_map and key in label_map:
+        return label_map[key]
+    if key.isdigit():
+        return int(key)
+    if len(key) == 1 and "A" <= key <= "Z":
+        return ord(key) - ord("A") + 1
+    return None
+
+
+def extract_highlights(attempt: dict | None, label_map: dict[str, int] | None = None) -> list[dict]:
+    if not isinstance(attempt, dict):
+        return []
+    marks = attempt.get("marks")
+    if not isinstance(marks, dict):
+        return []
+    out: list[dict] = []
+    for h in marks.get("highlights") or []:
+        if not isinstance(h, dict):
+            continue
+        text = plain(h.get("text"))
+        if len(text) < 2:
+            continue
+        scope = str(h.get("scope") or "article").strip() or "article"
+        item: dict[str, Any] = {"text": text, "scope": scope}
+        raw_level = h.get("level")
+        if raw_level is not None and str(raw_level).strip() != "":
+            try:
+                item["level"] = int(raw_level)
+            except (TypeError, ValueError):
+                pass
+        raw_para = h.get("paragraph")
+        para = _resolve_para_no(raw_para, label_map) if scope == "article" else None
+        if para is not None:
+            item["para"] = para
+        elif raw_para is not None and str(raw_para).strip():
+            item["paragraph"] = str(raw_para).strip()
+        raw_char = h.get("char")
+        if raw_char is not None and str(raw_char).strip() != "":
+            try:
+                item["char"] = int(raw_char)
+            except (TypeError, ValueError):
+                pass
+        raw_qno = h.get("question_number")
+        if raw_qno is not None and str(raw_qno).strip() != "":
+            try:
+                item["questionNo"] = int(float(raw_qno))
+            except (TypeError, ValueError):
+                pass
+        before = str(h.get("before") or "")[-24:]
+        after = str(h.get("after") or "")[:24]
+        if before:
+            item["before"] = before
+        if after:
+            item["after"] = after
+        out.append(item)
+    return out
+
+
+def build_attempt(
+    attempt: dict | None,
+    groups: list[QuestionGroup],
+    label_map: dict[str, int] | None = None,
+) -> dict | None:
     items = [
         {"no": q.no, "mine": q.mine, "correct": q.correct}
         for g in groups for q in g.items
@@ -276,6 +372,9 @@ def build_attempt(attempt: dict | None, groups: list[QuestionGroup]) -> dict | N
             "accuracy": row.get("accuracy"),
         })
     counts["byType"] = by_type
+    highlights = extract_highlights(attempt, label_map)
+    if highlights:
+        counts["highlights"] = highlights
     if counts["total"] and not counts["answered"]:
         return None
     return counts
@@ -361,7 +460,8 @@ def main() -> None:
     args.id = pack_id
 
     lexicon = load_lexicon(args, analysis)
-    counts = build_attempt(attempt, question_groups)
+    label_map = build_paragraph_label_map(passage)
+    counts = build_attempt(attempt, question_groups, label_map)
 
     meta = PackMeta(
         book=normalize_book(book),

@@ -513,7 +513,128 @@ def build_groups(questions: list[dict], groups_list: list[dict]) -> list[Questio
     return result
 
 
-def build_attempt(attempt: dict | None, groups: list[QuestionGroup]) -> dict | None:
+def build_paragraph_label_map(passage: dict) -> dict[str, int]:
+    """构建 passage 原始段落标签（如 'A' / '1'）到 1-based 段落号 no 的映射。"""
+    raw_sentences = sorted(passage.get("sentences") or [], key=lambda s: s.get("i", 0))
+    declared = [label_key(p.get("label")) for p in (passage.get("paragraphs") or []) if p.get("label")]
+    mapping: dict[str, int] = {}
+
+    if raw_sentences:
+        by_label: dict[str, list[dict]] = {}
+        for s in raw_sentences:
+            by_label.setdefault(label_key(s.get("paragraph")), []).append(s)
+        order = declared + [k for k in by_label if k not in declared]
+        seen: set[str] = set()
+        no = 1
+        for k in order:
+            if k not in seen and by_label.get(k):
+                seen.add(k)
+                mapping[k.upper()] = no
+                no += 1
+        return mapping
+
+    no = 1
+    for p in passage.get("paragraphs") or []:
+        text = plain(p.get("text"))
+        if not text:
+            continue
+        lbl = label_key(p.get("label"))
+        if lbl:
+            mapping[lbl.upper()] = no
+        no += 1
+    return mapping
+
+
+def _resolve_para_no(raw_para: Any, label_map: dict[str, int] | None = None) -> int | None:
+    if raw_para is None:
+        return None
+    key = label_key(raw_para).upper()
+    if not key:
+        return None
+    if label_map and key in label_map:
+        return label_map[key]
+    if key.isdigit():
+        return int(key)
+    if len(key) == 1 and "A" <= key <= "Z":
+        return ord(key) - ord("A") + 1
+    return None
+
+
+def extract_highlights(
+    attempt: dict | None,
+    label_map: dict[str, int] | None = None,
+) -> list[dict]:
+    """从 idictation attempt.marks.highlights 提取划词记录。"""
+    if not isinstance(attempt, dict):
+        return []
+    marks = attempt.get("marks")
+    if not isinstance(marks, dict):
+        return []
+    raw_list = marks.get("highlights")
+    if not isinstance(raw_list, list):
+        return []
+
+    out: list[dict] = []
+    for h in raw_list:
+        if not isinstance(h, dict):
+            continue
+        text = plain(h.get("text"))
+        if len(text) < 2:
+            continue
+        scope = str(h.get("scope") or "article").strip() or "article"
+        raw_level = h.get("level")
+        level: int | None = None
+        if raw_level is not None and str(raw_level).strip() != "":
+            try:
+                level = int(raw_level)
+            except (TypeError, ValueError):
+                level = None
+        raw_para = h.get("paragraph")
+        para = _resolve_para_no(raw_para, label_map) if scope == "article" else None
+        raw_char = h.get("char")
+        char_pos: int | None = None
+        if raw_char is not None and str(raw_char).strip() != "":
+            try:
+                char_pos = int(raw_char)
+            except (TypeError, ValueError):
+                char_pos = None
+        raw_qno = h.get("question_number")
+        qno: int | None = None
+        if raw_qno is not None and str(raw_qno).strip() != "":
+            try:
+                qno = int(float(raw_qno))
+            except (TypeError, ValueError):
+                qno = None
+        before = str(h.get("before") or "")[-24:]
+        after = str(h.get("after") or "")[:24]
+
+        item: dict[str, Any] = {
+            "text": text,
+            "scope": scope,
+        }
+        if level is not None:
+            item["level"] = level
+        if para is not None:
+            item["para"] = para
+        elif raw_para is not None and str(raw_para).strip():
+            item["paragraph"] = str(raw_para).strip()
+        if char_pos is not None:
+            item["char"] = char_pos
+        if qno is not None:
+            item["questionNo"] = qno
+        if before:
+            item["before"] = before
+        if after:
+            item["after"] = after
+        out.append(item)
+    return out
+
+
+def build_attempt(
+    attempt: dict | None,
+    groups: list[QuestionGroup],
+    label_map: dict[str, int] | None = None,
+) -> dict | None:
     items = [
         {"no": q.no, "mine": q.mine, "correct": q.correct}
         for g in groups for q in g.items
@@ -535,7 +656,7 @@ def build_attempt(attempt: dict | None, groups: list[QuestionGroup]) -> dict | N
             "total": row.get("total"),
             "accuracy": row.get("accuracy"),
         })
-    return {
+    result: dict[str, Any] = {
         "source": "idictation",
         "submittedAt": str(attempt.get("submitted_at") or ""),
         "durationSec": int(attempt.get("duration_sec") or 0),
@@ -547,6 +668,10 @@ def build_attempt(attempt: dict | None, groups: list[QuestionGroup]) -> dict | N
         "accuracy": round(correct / total, 4) if total else 0.0,
         "byType": by_type,
     }
+    highlights = extract_highlights(attempt, label_map)
+    if highlights:
+        result["highlights"] = highlights
+    return result
 
 
 def _merge_lexicon(existing: dict[str, LexEntry] | None, incoming: Any, keep: bool) -> tuple[dict[str, Any], int]:
@@ -610,9 +735,12 @@ def import_from_export(
     final_review = review if review is not None else (existing.doc.review if existing else None)
     final_guide = guide if guide is not None else (existing.doc.guide if existing else None)
 
-    counts = build_attempt(attempt, question_groups)
+    label_map = build_paragraph_label_map(passage)
+    counts = build_attempt(attempt, question_groups, label_map)
     if counts is None and existing and existing.doc.attempt:
         counts = existing.doc.attempt.model_dump()
+    elif counts is not None and not counts.get("highlights") and existing and existing.doc.attempt and existing.doc.attempt.highlights:
+        counts["highlights"] = [h.model_dump(exclude_none=True) for h in existing.doc.attempt.highlights]
 
     meta = PackMeta(
         book=normalize_book(book) or (existing.doc.meta.book if existing else ""),

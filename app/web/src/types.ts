@@ -18,6 +18,18 @@ export interface PackCounts {
   items: number
 }
 
+export interface AttemptHighlight {
+  text: string
+  level?: number | null
+  scope?: 'article' | 'question' | string
+  para?: number | null
+  paragraph?: string | null
+  char?: number | null
+  questionNo?: number | null
+  before?: string
+  after?: string
+}
+
 export interface Attempt {
   source: string
   submittedAt: string
@@ -29,6 +41,7 @@ export interface Attempt {
   wrong: number
   accuracy: number
   byType: { label: string; correct?: number; total?: number; accuracy?: number }[]
+  highlights?: AttemptHighlight[]
 }
 
 export interface PackProgress {

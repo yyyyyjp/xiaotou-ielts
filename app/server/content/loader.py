@@ -96,6 +96,22 @@ class PackMeta(BaseModel):
         return " · ".join([p for p in parts if p]) or self.title
 
 
+class AttemptHighlight(BaseModel):
+    """站外作答时留下的划词高亮。"""
+
+    model_config = ConfigDict(extra="allow")
+
+    text: str
+    level: int | None = None
+    scope: str = "article"
+    para: int | None = None
+    paragraph: str | None = None
+    char: int | None = None
+    questionNo: int | None = None
+    before: str = ""
+    after: str = ""
+
+
 class Attempt(BaseModel):
     """一次站外作答（目前来自 idictation 导出）的元信息。"""
 
@@ -111,6 +127,7 @@ class Attempt(BaseModel):
     wrong: int = 0
     accuracy: float = 0.0
     byType: list[dict] = Field(default_factory=list)
+    highlights: list[AttemptHighlight] = Field(default_factory=list)
 
 
 class LexEntry(BaseModel):
@@ -252,7 +269,7 @@ class LoadedPack:
             "questionGroups": groups,
             "lexicon": {k: v.model_dump() for k, v in self.doc.lexicon.items()},
             "items": [i.model_dump() for i in self.doc.items],
-            "attempt": self.doc.attempt.model_dump() if self.doc.attempt else None,
+            "attempt": self.doc.attempt.model_dump(exclude_none=True) if self.doc.attempt else None,
             "hasReview": bool(self.doc.review),
             "hasGuide": bool(self.doc.guide),
             "review": self.doc.review if with_answers else None,
@@ -271,7 +288,11 @@ class LoadedPack:
                 "words": len(self.doc.lexicon),
                 "items": len(self.doc.items),
             },
-            "attempt": self.doc.attempt.model_dump() if self.doc.attempt else None,
+            "attempt": (
+                self.doc.attempt.model_dump(exclude={"highlights"})
+                if self.doc.attempt
+                else None
+            ),
             "hasReview": bool(self.doc.review),
             "hasGuide": bool(self.doc.guide),
         }

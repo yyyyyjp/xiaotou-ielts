@@ -41,6 +41,685 @@
         "total": 4,
         "accuracy": 0.75
       }
+    ],
+    "highlights": [
+      {
+        "text": "self-centred",
+        "scope": "article",
+        "level": 1
+      },
+      {
+        "text": "selfish",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 75,
+        "before": " beings are essentially ",
+        "after": ". We're apparently ruthl"
+      },
+      {
+        "text": "ruthless",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 101,
+        "before": "lfish. We're apparently ",
+        "after": ", with strong impulses t"
+      },
+      {
+        "text": "against each other",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 143,
+        "before": "ong impulses to compete ",
+        "after": " for resources and to ac"
+      },
+      {
+        "text": "kind",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 227,
+        "before": " possessions. If we are ",
+        "after": " to one another, it's us"
+      },
+      {
+        "text": "ulterior motives",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 277,
+        "before": "usually because we have ",
+        "after": ". If we are good, it's o"
+      },
+      {
+        "text": "managed to control and transcend",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 337,
+        "before": "'s only because we have ",
+        "after": " our innate selfishness "
+      },
+      {
+        "text": "innate",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 374,
+        "before": "ntrol and transcend our ",
+        "after": " selfishness and brutali"
+      },
+      {
+        "text": "bleak view",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 5,
+        "before": "This ",
+        "after": " of human nature is clos"
+      },
+      {
+        "text": "Richard Dawkins",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 78,
+        "before": "with the science writer ",
+        "after": ", whose 1976 book The Se"
+      },
+      {
+        "text": "it fitted so well",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 151,
+        "before": " became popular because ",
+        "after": " with—and helped to just"
+      },
+      {
+        "text": "justify",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 188,
+        "before": "well with—and helped to ",
+        "after": "—the competitive and ind"
+      },
+      {
+        "text": "competitive and individualistic ethos",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 200,
+        "before": "d helped to justify—the ",
+        "after": " that was so prevalent i"
+      },
+      {
+        "text": "views",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 332,
+        "before": ", Dawkins justifies his ",
+        "after": " with reference to the f"
+      },
+      {
+        "text": "reference",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 343,
+        "before": "ustifies his views with ",
+        "after": " to the field of evoluti"
+      },
+      {
+        "text": "selfishness, aggression and ruthlessness survived",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 134,
+        "before": "ose with traits such as ",
+        "after": ". And because survival d"
+      },
+      {
+        "text": "resources",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 166,
+        "before": " against each other for ",
+        "after": " and to accumulate power"
+      },
+      {
+        "text": "fact",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 422,
+        "before": " seems logical. But, in ",
+        "after": ", the assumption on whic"
+      },
+      {
+        "text": "populated",
+        "scope": "article",
+        "level": 1,
+        "para": 4,
+        "char": 84,
+        "before": "world was very sparsely ",
+        "after": ". According to some esti"
+      },
+      {
+        "text": "population",
+        "scope": "article",
+        "level": 1,
+        "para": 4,
+        "char": 153,
+        "before": "d 15,000 years ago, the ",
+        "after": " of Europe was only 29,0"
+      },
+      {
+        "text": "less than half a million",
+        "scope": "article",
+        "level": 1,
+        "para": 4,
+        "char": 233,
+        "before": " of the whole world was ",
+        "after": ". Humans at that time we"
+      },
+      {
+        "text": "unlikely",
+        "scope": "article",
+        "level": 1,
+        "para": 4,
+        "char": 418,
+        "before": "ion densities, it seems ",
+        "after": " that prehistoric hunter"
+      },
+      {
+        "text": "prehistoric hunter-gatherer groups",
+        "scope": "article",
+        "level": 1,
+        "para": 4,
+        "char": 432,
+        "before": " it seems unlikely that ",
+        "after": " had to compete against "
+      },
+      {
+        "text": "against",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 143,
+        "before": "ong impulses to compete ",
+        "after": " each other for resource"
+      },
+      {
+        "text": "resources",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 166,
+        "before": " against each other for ",
+        "after": " and to accumulate power"
+      },
+      {
+        "text": "Bruce Knauft",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 166,
+        "before": ". As the anthropologist ",
+        "after": " has remarked, hunter-ga"
+      },
+      {
+        "text": "individuals",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 303,
+        "before": "nauft has observed that ",
+        "after": " in such groups don't ac"
+      },
+      {
+        "text": "don't accumulate property",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 330,
+        "before": "ividuals in such groups ",
+        "after": " or possessions and have"
+      },
+      {
+        "text": "obligation",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 391,
+        "before": "ons and have an ethical ",
+        "after": " to share everything. Th"
+      },
+      {
+        "text": "share",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 405,
+        "before": "n ethical obligation to ",
+        "after": " everything. They also h"
+      },
+      {
+        "text": "arrows",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 55,
+        "before": "rica, for example, swap ",
+        "after": " before going hunting an"
+      },
+      {
+        "text": "acclaim",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 117,
+        "before": "n animal is killed, the ",
+        "after": " does not go to the pers"
+      },
+      {
+        "text": "not",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 240,
+        "before": " If we are kind to one a",
+        "after": "her, it's usually becaus"
+      },
+      {
+        "text": "belongs",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 200,
+        "before": "to the person the arrow ",
+        "after": " to. And if a person bec"
+      },
+      {
+        "text": "domineering",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 240,
+        "before": "if a person becomes too ",
+        "after": ", the other members of t"
+      },
+      {
+        "text": "exiling",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 300,
+        "before": "e group ostracise them, ",
+        "after": " the offender from socie"
+      },
+      {
+        "text": "autonomy",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 472,
+        "before": "it from a high level of ",
+        "after": ", being able to select t"
+      },
+      {
+        "text": "!Kung",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 4,
+        "before": "The ",
+        "after": " people of southern Afri"
+      },
+      {
+        "text": "!Kung",
+        "scope": "article",
+        "level": 2,
+        "para": 6,
+        "char": 4,
+        "before": "The ",
+        "after": " people of southern Afri"
+      },
+      {
+        "text": "normal",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 67,
+        "before": " such as the !Kung were ",
+        "after": " until a few thousand ye"
+      },
+      {
+        "text": "population",
+        "scope": "article",
+        "level": 1,
+        "para": 4,
+        "char": 153,
+        "before": "d 15,000 years ago, the ",
+        "after": " of Europe was only 29,0"
+      },
+      {
+        "text": "little reason",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 226,
+        "before": " the above, there seems ",
+        "after": " to assume that traits s"
+      },
+      {
+        "text": "evolution",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 369,
+        "before": "ference to the field of ",
+        "after": "ary psychology. Evolutio"
+      },
+      {
+        "text": "selfishly",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 435,
+        "before": "Individuals who behaved ",
+        "after": " and ruthlessly would be"
+      },
+      {
+        "text": "ruthlessly",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 449,
+        "before": "o behaved selfishly and ",
+        "after": " would be less likely to"
+      },
+      {
+        "text": "cooperation, egalitarianism, altruism and peacefulness",
+        "scope": "article",
+        "level": 1,
+        "para": 8,
+        "char": 49,
+        "before": ", to see traits such as ",
+        "after": " as innate characteristi"
+      },
+      {
+        "text": "characteristics",
+        "scope": "article",
+        "level": 1,
+        "para": 8,
+        "char": 114,
+        "before": " peacefulness as innate ",
+        "after": " of human beings. These "
+      },
+      {
+        "text": "prevalent",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 250,
+        "before": "istic ethos that was so ",
+        "after": " in late 20th-century so"
+      },
+      {
+        "text": "strong",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 116,
+        "before": "parently ruthless, with ",
+        "after": " impulses to compete aga"
+      },
+      {
+        "text": "wasn't",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 24,
+        "before": "But if prehistoric life ",
+        "after": " really as brutal as has"
+      },
+      {
+        "text": "brutal",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 397,
+        "before": " innate selfishness and ",
+        "after": "ity."
+      },
+      {
+        "text": "negative traits",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 146,
+        "before": "thlessly? Perhaps these ",
+        "after": " should be seen as a lat"
+      },
+      {
+        "text": "later",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 182,
+        "before": "its should be seen as a ",
+        "after": " development, the result"
+      },
+      {
+        "text": "apes",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 337,
+        "before": "ats of primates such as ",
+        "after": " and gorillas are disrup"
+      },
+      {
+        "text": "and",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 176,
+        "before": "ach other for resources ",
+        "after": " to accumulate power and"
+      },
+      {
+        "text": "gorillas",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 346,
+        "before": "imates such as apes and ",
+        "after": " are disrupted, they ten"
+      },
+      {
+        "text": "disrupted",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 359,
+        "before": "s apes and gorillas are ",
+        "after": ", they tend to become mo"
+      },
+      {
+        "text": "psychological change",
+        "scope": "article",
+        "level": 1,
+        "para": 10,
+        "char": 162,
+        "before": "ming was connected to a ",
+        "after": " that occurred in some g"
+      },
+      {
+        "text": "groups",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 319,
+        "before": " conflict between rival ",
+        "after": ", which led to the devel"
+      },
+      {
+        "text": "new sense",
+        "scope": "article",
+        "level": 1,
+        "para": 10,
+        "char": 235,
+        "before": " of people. There was a ",
+        "after": " of individuality and se"
+      },
+      {
+        "text": "first",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 27
+      },
+      {
+        "text": "humans",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "5",
+        "char": 132,
+        "before": "same way as prehistoric ",
+        "after": " did. As the anthropolog"
+      },
+      {
+        "text": "point",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 28
+      },
+      {
+        "text": "Richard Dawkins",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "2",
+        "char": 78,
+        "before": "with the science writer ",
+        "after": ", whose 1976 book The Se"
+      },
+      {
+        "text": "prehistoric era",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "4",
+        "char": 39,
+        "before": "to remember that in the ",
+        "after": ", the world was very spa"
+      },
+      {
+        "text": "fourth",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 29
+      },
+      {
+        "text": "Bruce Knauft'",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 30
+      },
+      {
+        "text": "Bruce Knauft'",
+        "scope": "question",
+        "level": 2,
+        "questionNo": 30
+      },
+      {
+        "text": "Bruce Knauft",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "5",
+        "char": 166,
+        "before": ". As the anthropologist ",
+        "after": " has remarked, hunter-ga"
+      },
+      {
+        "text": "Bruce Knauft",
+        "scope": "question",
+        "level": 2,
+        "paragraph": "5",
+        "char": 166,
+        "before": ". As the anthropologist ",
+        "after": " has remarked, hunter-ga"
+      },
+      {
+        "text": "prevent differences",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 32
+      },
+      {
+        "text": "success",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 32
+      },
+      {
+        "text": "mistaken",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 36
+      },
+      {
+        "text": "!Kung",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "6",
+        "char": 4,
+        "before": "The ",
+        "after": " people of southern Afri"
+      },
+      {
+        "text": "decline",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 36
+      },
+      {
+        "text": "warlike",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 37
+      },
+      {
+        "text": "advantage",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 37
+      },
+      {
+        "text": "failed",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 40
+      },
+      {
+        "text": "environment",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "2",
+        "char": 517,
+        "before": "ing what is termed the \"",
+        "after": " of evolutionary adapted"
+      },
+      {
+        "text": "emergence",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 40
+      }
     ]
   },
   "paragraphs": [

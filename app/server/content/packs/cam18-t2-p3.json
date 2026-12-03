@@ -35,6 +35,628 @@
         "total": 7,
         "accuracy": 0.7143
       }
+    ],
+    "highlights": [
+      {
+        "text": "Five hundred year",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 179,
+        "before": "humanist sensibilities. ",
+        "after": "s have passed since Leon"
+      },
+      {
+        "text": "died",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 111,
+        "before": "Renaissance man, he embo",
+        "after": " scientific spirit, arti"
+      },
+      {
+        "text": "plague",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 112,
+        "before": "after the spread of the ",
+        "after": " in the 14th century, wh"
+      },
+      {
+        "text": "global crisis",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 155,
+        "before": "century, which caused a ",
+        "after": " resulting in some 200 m"
+      },
+      {
+        "text": "climate crisis",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 267,
+        "before": "rld is on the cusp of a ",
+        "after": ", which is predicted to "
+      },
+      {
+        "text": "cause widespread displacement",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 305,
+        "before": ", which is predicted to ",
+        "after": ", extinctions and death,"
+      },
+      {
+        "text": "radical solutions",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 394,
+        "before": "ddressed. Then, as now, ",
+        "after": " were called for to revo"
+      },
+      {
+        "text": "urban planning",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 115,
+        "before": " turned his thoughts to ",
+        "after": " problems. Following a t"
+      },
+      {
+        "text": "'ideal city'",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 202,
+        "before": " he began to work on an ",
+        "after": " project, which – due to"
+      },
+      {
+        "text": "excessive costs",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 243,
+        "before": "ect, which – due to its ",
+        "after": " – would remain unfulfil"
+      },
+      {
+        "text": "unfulfilled",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 274,
+        "before": "ve costs – would remain ",
+        "after": ". Yet given that unsusta"
+      },
+      {
+        "text": "natural",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 387,
+        "before": "change today, it's only ",
+        "after": " to wonder how Leonardo "
+      },
+      {
+        "text": "missing",
+        "scope": "article",
+        "level": 1,
+        "para": 4,
+        "char": 282,
+        "before": "a city had been largely ",
+        "after": " in Western thought unti"
+      },
+      {
+        "text": "Renaissance",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 87,
+        "before": "onardo da Vinci. A true ",
+        "after": " man, he embodied scient"
+      },
+      {
+        "text": "Pienza",
+        "scope": "article",
+        "level": 1,
+        "para": 4,
+        "char": 452,
+        "before": "guration of the town of ",
+        "after": " and the expansion of th"
+      },
+      {
+        "text": "Ferrara",
+        "scope": "article",
+        "level": 1,
+        "para": 4,
+        "char": 492,
+        "before": "xpansion of the city of ",
+        "after": ". These works surely ins"
+      },
+      {
+        "text": "the design of medieval cities",
+        "scope": "article",
+        "level": 1,
+        "para": 4,
+        "char": 560,
+        "before": "o's decision to rethink ",
+        "after": ", with their winding and"
+      },
+      {
+        "text": "not easy",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 6,
+        "before": "It is ",
+        "after": " to identify a coordinat"
+      },
+      {
+        "text": "coordinated",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 29,
+        "before": " not easy to identify a ",
+        "after": " vision of Leonardo's id"
+      },
+      {
+        "text": "notes and sketches",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 119,
+        "before": "red way of working with ",
+        "after": ". But from the largest c"
+      },
+      {
+        "text": "reconstructed",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 247,
+        "before": "ovative thoughts can be ",
+        "after": " regarding the foundatio"
+      },
+      {
+        "text": "Ticino River,",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 310,
+        "before": "of a new city along the ",
+        "after": " which runs from Switzer"
+      },
+      {
+        "text": "Ticino River,",
+        "scope": "article",
+        "level": 2,
+        "para": 5,
+        "char": 310,
+        "before": "of a new city along the ",
+        "after": " which runs from Switzer"
+      },
+      {
+        "text": "transport",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 425,
+        "before": "d the city for the easy ",
+        "after": " of goods and clean urba"
+      },
+      {
+        "text": "clean",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 448,
+        "before": " transport of goods and ",
+        "after": " urban spaces, and he wa"
+      },
+      {
+        "text": "comfortable",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 484,
+        "before": "spaces, and he wanted a ",
+        "after": " and spacious city, with"
+      },
+      {
+        "text": "spacious",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 500,
+        "before": "anted a comfortable and ",
+        "after": " city, with well-ordered"
+      },
+      {
+        "text": "linked with vertical outdoor staircases",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 237,
+        "before": "uilt on several levels, ",
+        "after": ". This design can be see"
+      },
+      {
+        "text": "high-rise",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 321,
+        "before": "seen in some of today's ",
+        "after": " buildings but was uncon"
+      },
+      {
+        "text": "extensive hydraulic plants",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 293,
+        "before": "ring. Leonardo designed ",
+        "after": " to create artificial ca"
+      },
+      {
+        "text": "canals",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 341,
+        "before": "ts to create artificial ",
+        "after": " throughout the city. Th"
+      },
+      {
+        "text": "Italy",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 75,
+        "before": "he population in Milan, ",
+        "after": " – Leonardo turned his t"
+      },
+      {
+        "text": "19th",
+        "scope": "article",
+        "level": 1,
+        "para": 8,
+        "char": 212,
+        "before": "ed, it wasn't until the ",
+        "after": " century that some of hi"
+      },
+      {
+        "text": "19th",
+        "scope": "article",
+        "level": 2,
+        "para": 8,
+        "char": 212,
+        "before": "ed, it wasn't until the ",
+        "after": " century that some of hi"
+      },
+      {
+        "text": "residents",
+        "scope": "article",
+        "level": 1,
+        "para": 8,
+        "char": 442,
+        "before": " and walkways above for ",
+        "after": " – is an idea that can b"
+      },
+      {
+        "text": "upwards",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 151,
+        "before": "the compact city, built ",
+        "after": " instead of outwards, in"
+      },
+      {
+        "text": "closely",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 391,
+        "before": "Leonardo was aligned so ",
+        "after": " with modern urban plann"
+      },
+      {
+        "text": "first",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 27
+      },
+      {
+        "text": "Leonardo",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "1",
+        "char": 61,
+        "before": "ciated with the name of ",
+        "after": " da Vinci. A true Renais"
+      },
+      {
+        "text": "genius",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "1",
+        "char": 10,
+        "before": "The word '",
+        "after": "' is universally associa"
+      },
+      {
+        "text": "climate crisis",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "2",
+        "char": 267,
+        "before": "rld is on the cusp of a ",
+        "after": ", which is predicted to "
+      },
+      {
+        "text": "predicted",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "2",
+        "char": 292,
+        "before": "limate crisis, which is ",
+        "after": " to cause widespread dis"
+      },
+      {
+        "text": "deaths",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "2",
+        "char": 199,
+        "before": "ing in some 200 million ",
+        "after": " across Europe and Asia."
+      },
+      {
+        "text": "plague",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "2",
+        "char": 112,
+        "before": "after the spread of the ",
+        "after": " in the 14th century, wh"
+      },
+      {
+        "text": "challenges",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 29
+      },
+      {
+        "text": "compared",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 29
+      },
+      {
+        "text": "earlier",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 29
+      },
+      {
+        "text": "'ideal city'",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "3",
+        "char": 202,
+        "before": " he began to work on an ",
+        "after": " project, which – due to"
+      },
+      {
+        "text": "15th",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "2",
+        "char": 47,
+        "before": "the transition from the ",
+        "after": " century to modernity an"
+      },
+      {
+        "text": "Poor town",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 31
+      },
+      {
+        "text": "major",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 31
+      },
+      {
+        "text": "climate change.",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 31
+      },
+      {
+        "text": "Renaissance",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "1",
+        "char": 87,
+        "before": "onardo da Vinci. A true ",
+        "after": " man, he embodied scient"
+      },
+      {
+        "text": "fought against",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 32
+      },
+      {
+        "text": "Pienza",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "4",
+        "char": 452,
+        "before": "guration of the town of ",
+        "after": " and the expansion of th"
+      },
+      {
+        "text": "Ferrara",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "4",
+        "char": 492,
+        "before": "xpansion of the city of ",
+        "after": ". These works surely ins"
+      },
+      {
+        "text": "neat",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 33
+      },
+      {
+        "text": "record",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 33
+      },
+      {
+        "text": "paperwork",
+        "scope": "question",
+        "level": 1
+      },
+      {
+        "text": "Ticino River",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "5",
+        "char": 310,
+        "before": "of a new city along the ",
+        "after": ", which runs from Switze"
+      },
+      {
+        "text": "better",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 34
+      },
+      {
+        "text": "trade",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "7",
+        "char": 150,
+        "before": "the place for services, ",
+        "after": ", transport and industry"
+      },
+      {
+        "text": "unconventional",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "6",
+        "char": 349,
+        "before": "-rise buildings but was ",
+        "after": " at the time. Indeed, th"
+      },
+      {
+        "text": "tower",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "5",
+        "char": 602,
+        "before": "h, strong walls', with '",
+        "after": "s and battlements of all"
+      },
+      {
+        "text": "exterior",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 35
+      },
+      {
+        "text": "expertise",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 36
+      },
+      {
+        "text": "canals",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "7",
+        "char": 341,
+        "before": "ts to create artificial ",
+        "after": " throughout the city. Th"
+      },
+      {
+        "text": "earthquakes",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "7",
+        "char": 707,
+        "before": "the risk of damage from ",
+        "after": "."
+      },
+      {
+        "text": "Italy",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "3",
+        "char": 75,
+        "before": "he population in Milan, ",
+        "after": " – Leonardo turned his t"
+      },
+      {
+        "text": "times",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 29
+      },
+      {
+        "text": "aspects",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 38
+      },
+      {
+        "text": "put into practice",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 38
+      },
+      {
+        "text": "death",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "2",
+        "char": 199,
+        "before": "ing in some 200 million ",
+        "after": "s across Europe and Asia"
+      },
+      {
+        "text": "redesigned",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 39
+      },
+      {
+        "text": "19th",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "8",
+        "char": 212,
+        "before": "ed, it wasn't until the ",
+        "after": " century that some of hi"
+      }
     ]
   },
   "paragraphs": [

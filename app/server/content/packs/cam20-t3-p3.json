@@ -41,6 +41,824 @@
         "total": 3,
         "accuracy": 0.0
       }
+    ],
+    "highlights": [
+      {
+        "text": "Professor Martin Rees",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 90,
+        "before": "mology and astrophysics ",
+        "after": " said he believed the so"
+      },
+      {
+        "text": "Professor Martin Rees",
+        "scope": "article",
+        "level": 2,
+        "para": 1,
+        "char": 90,
+        "before": "mology and astrophysics ",
+        "after": " said he believed the so"
+      },
+      {
+        "text": "solar",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 133,
+        "before": "es said he believed the ",
+        "after": " system would be mapped "
+      },
+      {
+        "text": "mapped",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 155,
+        "before": "e solar system would be ",
+        "after": " by robotic craft by the"
+      },
+      {
+        "text": "the end of the century.",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 182,
+        "before": "ped by robotic craft by ",
+        "after": " The next step would be "
+      },
+      {
+        "text": "asteroids",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 236,
+        "before": "xt step would be mining ",
+        "after": ", enabling fabrication o"
+      },
+      {
+        "text": "planets",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 52,
+        "before": " used to colonise other ",
+        "after": "?', cosmology and astrop"
+      },
+      {
+        "text": "analogous",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 522,
+        "before": "d with a status that is ",
+        "after": " to Antarctica here on E"
+      },
+      {
+        "text": "colonise",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 37,
+        "before": "hould robots be used to ",
+        "after": " other planets?', cosmol"
+      },
+      {
+        "text": "exploit",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 62,
+        "before": "onise other planets and ",
+        "after": " mineral resources, engi"
+      },
+      {
+        "text": "Daniel Wolpert",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 111,
+        "before": ", engineering Professor ",
+        "after": " replied, 'I don't see a"
+      },
+      {
+        "text": "Daniel Wolpert",
+        "scope": "article",
+        "level": 2,
+        "para": 2,
+        "char": 111,
+        "before": ", engineering Professor ",
+        "after": " replied, 'I don't see a"
+      },
+      {
+        "text": "inaccessible",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 283,
+        "before": "y of Earth is currently ",
+        "after": " to us. Using robots to "
+      },
+      {
+        "text": "nearer to home",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 336,
+        "before": "ots to gather resources ",
+        "after": " would seem to be a bett"
+      },
+      {
+        "text": "Kathleen Richardson",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 38,
+        "before": " anthropology Professor ",
+        "after": ", the idea of 'colonisat"
+      },
+      {
+        "text": "Kathleen Richardson",
+        "scope": "article",
+        "level": 2,
+        "para": 3,
+        "char": 38,
+        "before": " anthropology Professor ",
+        "after": ", the idea of 'colonisat"
+      },
+      {
+        "text": "dubious",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 118,
+        "before": " planets seemed morally ",
+        "after": ": 'I think whether we do"
+      },
+      {
+        "text": "intelligence",
+        "scope": "article",
+        "level": 1,
+        "para": 4,
+        "char": 59,
+        "before": " 'How soon will machine ",
+        "after": " outstrip human intellig"
+      },
+      {
+        "text": "outstrip",
+        "scope": "article",
+        "level": 1,
+        "para": 4,
+        "char": 72,
+        "before": "ll machine intelligence ",
+        "after": " human intelligence?', R"
+      },
+      {
+        "text": "Rees",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 107,
+        "before": "hysics Professor Martin ",
+        "after": " said he believed the so"
+      },
+      {
+        "text": "Rees",
+        "scope": "article",
+        "level": 2,
+        "para": 1,
+        "char": 107,
+        "before": "hysics Professor Martin ",
+        "after": " said he believed the so"
+      },
+      {
+        "text": "limited",
+        "scope": "article",
+        "level": 1,
+        "para": 4,
+        "char": 217,
+        "before": " say, 'Robots are still ",
+        "after": " in their ability to sen"
+      },
+      {
+        "text": "Moral questions",
+        "scope": "article",
+        "level": 1,
+        "para": 4,
+        "char": 494,
+        "before": "e, as adeptly as we do. ",
+        "after": " then arise. Should we f"
+      },
+      {
+        "text": "Wolpert's",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 0,
+        "after": " response to the questio"
+      },
+      {
+        "text": "Wolpert's",
+        "scope": "article",
+        "level": 2,
+        "para": 5,
+        "char": 0,
+        "after": " response to the questio"
+      },
+      {
+        "text": "can already",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 149,
+        "before": "t already has. Machines ",
+        "after": " navigate, remember and "
+      },
+      {
+        "text": "no",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 255,
+        "before": "nterest in \"the Other\", ",
+        "after": "t to impose a particular"
+      },
+      {
+        "text": "identify visual objects",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 282,
+        "before": " is no machine that can ",
+        "after": " or speech with the reli"
+      },
+      {
+        "text": "Richardson",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 47,
+        "before": "logy Professor Kathleen ",
+        "after": ", the idea of 'colonisat"
+      },
+      {
+        "text": "Richardson",
+        "scope": "article",
+        "level": 2,
+        "para": 3,
+        "char": 47,
+        "before": "logy Professor Kathleen ",
+        "after": ", the idea of 'colonisat"
+      },
+      {
+        "text": "fear",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 29,
+        "before": "rdson believes that our ",
+        "after": " of machines becoming to"
+      },
+      {
+        "text": "too advanced",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 55,
+        "before": "ar of machines becoming ",
+        "after": " has more to do with hum"
+      },
+      {
+        "text": "representations",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 257,
+        "before": "reate machines based on ",
+        "after": " of ourselves, imagine t"
+      },
+      {
+        "text": "threat",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 376,
+        "before": "e them as an autonomous ",
+        "after": ". 'One of the consequenc"
+      },
+      {
+        "text": "scared",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 49,
+        "before": "question, 'Should we be ",
+        "after": " by advances in artifici"
+      },
+      {
+        "text": "Rees",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 107,
+        "before": "hysics Professor Martin ",
+        "after": " said he believed the so"
+      },
+      {
+        "text": "Rees",
+        "scope": "article",
+        "level": 2,
+        "para": 1,
+        "char": 107,
+        "before": "hysics Professor Martin ",
+        "after": " said he believed the so"
+      },
+      {
+        "text": "futurologists",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 166,
+        "before": "ould be worried are the ",
+        "after": " who believe in the so-c"
+      },
+      {
+        "text": "dependent",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 276,
+        "before": "hat we are increasingly ",
+        "after": " on computer networks, a"
+      },
+      {
+        "text": "no",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 255,
+        "before": "nterest in \"the Other\", ",
+        "after": "t to impose a particular"
+      },
+      {
+        "text": "Wolpert's",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 0,
+        "after": " response to the questio"
+      },
+      {
+        "text": "Wolpert's",
+        "scope": "article",
+        "level": 2,
+        "para": 5,
+        "char": 0,
+        "after": " response to the questio"
+      },
+      {
+        "text": "benefits",
+        "scope": "article",
+        "level": 1,
+        "para": 8,
+        "char": 232,
+        "before": "signer. Critically, the ",
+        "after": " of computers outweigh t"
+      },
+      {
+        "text": "damage",
+        "scope": "article",
+        "level": 1,
+        "para": 8,
+        "char": 267,
+        "before": " computers outweigh the ",
+        "after": " that computer viruses c"
+      },
+      {
+        "text": "benefits",
+        "scope": "article",
+        "level": 1,
+        "para": 8,
+        "char": 232,
+        "before": "signer. Critically, the ",
+        "after": " of computers outweigh t"
+      },
+      {
+        "text": "negative",
+        "scope": "article",
+        "level": 1,
+        "para": 8,
+        "char": 436,
+        "before": "ikely to outweigh these ",
+        "after": " aspects.'"
+      },
+      {
+        "text": "Richardson's",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 0,
+        "after": " response to this questi"
+      },
+      {
+        "text": "Richardson's",
+        "scope": "article",
+        "level": 2,
+        "para": 9,
+        "char": 0,
+        "after": " response to this questi"
+      },
+      {
+        "text": "fears",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 69,
+        "before": "is: 'We need to ask why ",
+        "after": " of artificial intellige"
+      },
+      {
+        "text": "risen",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 140,
+        "before": "sist; none have in fact ",
+        "after": " up and challenged human"
+      },
+      {
+        "text": "challenged",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 153,
+        "before": "ve in fact risen up and ",
+        "after": " human supremacy.' She b"
+      },
+      {
+        "text": "never shown themselves to be a threat",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 215,
+        "before": "ves that as robots have ",
+        "after": " to humans, it seems unl"
+      },
+      {
+        "text": "Rees",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 107,
+        "before": "hysics Professor Martin ",
+        "after": " said he believed the so"
+      },
+      {
+        "text": "Rees",
+        "scope": "article",
+        "level": 2,
+        "para": 1,
+        "char": 107,
+        "before": "hysics Professor Martin ",
+        "after": " said he believed the so"
+      },
+      {
+        "text": "first-rate science",
+        "scope": "article",
+        "level": 1,
+        "para": 10,
+        "char": 154,
+        "before": "hat it's better to read ",
+        "after": " fiction than second-rat"
+      },
+      {
+        "text": "second-rate science",
+        "scope": "article",
+        "level": 1,
+        "para": 10,
+        "char": 186,
+        "before": "te science fiction than ",
+        "after": " – more stimulating, and"
+      },
+      {
+        "text": "predicting",
+        "scope": "article",
+        "level": 1,
+        "para": 11,
+        "char": 82,
+        "before": "ften been remarkable at ",
+        "after": " the future. ... Science"
+      },
+      {
+        "text": "vivid",
+        "scope": "article",
+        "level": 1,
+        "para": 11,
+        "char": 139,
+        "before": "e fiction has painted a ",
+        "after": " spectrum of possible fu"
+      },
+      {
+        "text": "Richardson",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 47,
+        "before": "logy Professor Kathleen ",
+        "after": ", the idea of 'colonisat"
+      },
+      {
+        "text": "Richardson",
+        "scope": "article",
+        "level": 2,
+        "para": 3,
+        "char": 47,
+        "before": "logy Professor Kathleen ",
+        "after": ", the idea of 'colonisat"
+      },
+      {
+        "text": "reality",
+        "scope": "article",
+        "level": 1,
+        "para": 12,
+        "char": 122,
+        "before": " tend to think there is ",
+        "after": " on the one hand, and fi"
+      },
+      {
+        "text": "other",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 46,
+        "before": "ots be used to colonise ",
+        "after": " planets?', cosmology an"
+      },
+      {
+        "text": "division",
+        "scope": "article",
+        "level": 1,
+        "para": 12,
+        "char": 213,
+        "before": "then explained that the ",
+        "after": " did not always exist, a"
+      },
+      {
+        "text": "not",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 255,
+        "before": "nterest in \"the Other\", ",
+        "after": " to impose a particular "
+      },
+      {
+        "text": "exist",
+        "scope": "article",
+        "level": 1,
+        "para": 12,
+        "char": 237,
+        "before": "division did not always ",
+        "after": ", and that scientists an"
+      },
+      {
+        "text": "carve out the sphere of their work",
+        "scope": "article",
+        "level": 1,
+        "para": 12,
+        "char": 326,
+        "before": " because they wanted to ",
+        "after": ". 'But the divide is not"
+      },
+      {
+        "text": "ifferent understandings",
+        "scope": "article",
+        "level": 1,
+        "para": 12,
+        "char": 503,
+        "before": "we need to bring these d",
+        "after": " together to get a whole"
+      },
+      {
+        "text": "frightened",
+        "scope": "article",
+        "level": 1,
+        "para": 12,
+        "char": 593,
+        "before": "ps then, we won't be so ",
+        "after": " that something we creat"
+      },
+      {
+        "text": "restrict",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 27
+      },
+      {
+        "text": "abilities",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 27
+      },
+      {
+        "text": "risk",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 28
+      },
+      {
+        "text": "harming",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 28
+      },
+      {
+        "text": "less serious",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 28
+      },
+      {
+        "text": "believe",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "1",
+        "char": 120,
+        "before": "sor Martin Rees said he ",
+        "after": "d the solar system would"
+      },
+      {
+        "text": "decades",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 29
+      },
+      {
+        "text": "intelligence",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "4",
+        "char": 59,
+        "before": " 'How soon will machine ",
+        "after": " outstrip human intellig"
+      },
+      {
+        "text": "human",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "4",
+        "char": 81,
+        "before": "e intelligence outstrip ",
+        "after": " intelligence?', Rees me"
+      },
+      {
+        "text": "whether",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "3",
+        "char": 136,
+        "before": "rally dubious: 'I think ",
+        "after": " we do something on Eart"
+      },
+      {
+        "text": "treating robots fairly",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 30
+      },
+      {
+        "text": "Earth",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "1",
+        "char": 348,
+        "before": " the raw materials from ",
+        "after": ". ... I think this is mo"
+      },
+      {
+        "text": "space",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "1",
+        "char": 291,
+        "before": " of large structures in ",
+        "after": " without having to bring"
+      },
+      {
+        "text": "fiction",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "10",
+        "char": 52,
+        "before": "tion, 'What can science ",
+        "after": " tell us about robotics?"
+      },
+      {
+        "text": "accurate",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 32
+      },
+      {
+        "text": "mediocre scientist",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 32
+      },
+      {
+        "text": "developing greater",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 33
+      },
+      {
+        "text": "Richardson and Rees",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 34
+      },
+      {
+        "text": "ethical",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 34
+      },
+      {
+        "text": "Rees and Wolpert",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 35
+      },
+      {
+        "text": "extent",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 35
+      },
+      {
+        "text": "Wolpert",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "2",
+        "char": 118,
+        "before": "eering Professor Daniel ",
+        "after": " replied, 'I don't see a"
+      },
+      {
+        "text": "Richardson",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "3",
+        "char": 47,
+        "before": "logy Professor Kathleen ",
+        "after": ", the idea of 'colonisat"
+      },
+      {
+        "text": "Richardson",
+        "scope": "question",
+        "level": 2,
+        "paragraph": "3",
+        "char": 47,
+        "before": "logy Professor Kathleen ",
+        "after": ", the idea of 'colonisat"
+      },
+      {
+        "text": "Richardson",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "3",
+        "char": 47,
+        "before": "logy Professor Kathleen ",
+        "after": ", the idea of 'colonisat"
+      },
+      {
+        "text": "fear",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "6",
+        "char": 29,
+        "before": "rdson believes that our ",
+        "after": " of machines becoming to"
+      },
+      {
+        "text": "advance",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "4",
+        "char": 133,
+        "before": "entions robots that are ",
+        "after": "d enough to beat humans "
+      },
+      {
+        "text": "Rees",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "1",
+        "char": 107,
+        "before": "hysics Professor Martin ",
+        "after": " said he believed the so"
+      }
     ]
   },
   "paragraphs": [

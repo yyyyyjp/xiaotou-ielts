@@ -23,7 +23,13 @@ import type {
   ReviewSection,
   Sentence,
 } from '../types'
-import { resolveLemma, tokenize } from '../utils/words'
+import { resolveLemma } from '../utils/words'
+import {
+  buildSentenceHighlightMap,
+  segmentSentence,
+  type HighlightSpan,
+  type SentenceSegment,
+} from '../utils/highlights'
 import { fmtDuration, fmtShort } from '../utils/format'
 import AppButton from '../components/AppButton.vue'
 import GuidePane from '../components/GuidePane.vue'
@@ -48,6 +54,27 @@ const savedMap = ref<Record<string, number>>({})
 const showAll = ref(false)
 const openIds = reactive(new Set<string>())
 const hiddenIds = reactive(new Set<string>())
+
+const HL_STORAGE_KEY = 'xiaotou.reader.highlights'
+const showHighlights = ref<boolean>(
+  (() => {
+    try {
+      const saved = localStorage.getItem(HL_STORAGE_KEY)
+      return saved == null ? true : saved !== '0'
+    } catch {
+      return true
+    }
+  })(),
+)
+
+function toggleHighlights(): void {
+  showHighlights.value = !showHighlights.value
+  try {
+    localStorage.setItem(HL_STORAGE_KEY, showHighlights.value ? '1' : '0')
+  } catch {
+    /* ignore */
+  }
+}
 
 const railMode = ref<'questions' | 'overview' | 'guide'>('questions')
 const openNo = ref<number | null>(null)
@@ -93,6 +120,26 @@ const source = computed(() => {
 
 const questionsCount = computed(() => pack.value?.counts.questions ?? 0)
 const vocabCount = computed(() => Object.keys(savedMap.value).length)
+const sentenceHighlightMap = computed<Map<string, HighlightSpan[]>>(() => {
+  if (!pack.value) return new Map()
+  return buildSentenceHighlightMap(pack.value.paragraphs, pack.value.attempt?.highlights)
+})
+const articleHighlightCount = computed(() => {
+  let n = 0
+  for (const spans of sentenceHighlightMap.value.values()) n += spans.length
+  return n
+})
+const canShowHighlights = computed(
+  () => articleHighlightCount.value > 0 && (isReview.value || quizSubmitted.value),
+)
+
+function sentenceSegments(sentence: Sentence): SentenceSegment[] {
+  const spans =
+    canShowHighlights.value && showHighlights.value
+      ? sentenceHighlightMap.value.get(sentence.id)
+      : undefined
+  return segmentSentence(sentence.en, spans)
+}
 const answered = computed(
   () => Object.values(answers.value).filter((value) => value !== '').length,
 )
@@ -484,6 +531,19 @@ watch(railMode, (value) => {
             {{ t('reader.vocab') }}
             <span v-if="vocabCount" class="badge">{{ vocabCount }}</span>
           </AppButton>
+          <AppButton
+            v-if="canShowHighlights"
+            size="sm"
+            class="hl-toggle"
+            :class="{ on: showHighlights }"
+            :title="t('reader.highlightsTitle')"
+            :aria-pressed="showHighlights"
+            @click="toggleHighlights"
+          >
+            <span class="hl-dot" aria-hidden="true" />
+            {{ t('reader.highlights') }}
+            <span class="badge">{{ articleHighlightCount }}</span>
+          </AppButton>
           <AppButton size="sm" @click="toggleAll">
             {{ showAll ? t('reader.hideAll') : t('reader.showAll') }}
           </AppButton>
@@ -539,13 +599,31 @@ watch(railMode, (value) => {
                     :data-id="sentence.id"
                     @click="toggleSentence(sentence.id)"
                   >
-                    <template v-for="(token, index) in tokenize(sentence.en)" :key="index">
-                      <span
-                        v-if="token.word"
-                        class="w"
-                        :class="{ saved: isSaved(token.text) }"
-                      >{{ token.text }}</span>
-                      <template v-else>{{ token.text }}</template>
+                    <template v-for="(seg, segIdx) in sentenceSegments(sentence)" :key="segIdx">
+                      <mark
+                        v-if="seg.level > 0"
+                        class="orig-hl"
+                        :class="`orig-hl-${seg.level}`"
+                      >
+                        <template v-for="(token, index) in seg.tokens" :key="index">
+                          <span
+                            v-if="token.word"
+                            class="w"
+                            :class="{ saved: isSaved(token.text) }"
+                          >{{ token.text }}</span>
+                          <template v-else>{{ token.text }}</template>
+                        </template>
+                      </mark>
+                      <template v-else>
+                        <template v-for="(token, index) in seg.tokens" :key="index">
+                          <span
+                            v-if="token.word"
+                            class="w"
+                            :class="{ saved: isSaved(token.text) }"
+                          >{{ token.text }}</span>
+                          <template v-else>{{ token.text }}</template>
+                        </template>
+                      </template>
                     </template>
                   </span>{{ ' ' }}<span v-if="isVisible(sentence.id)" class="tr">{{ sentence.zh }}</span>
                 </template>
@@ -910,6 +988,54 @@ h1 {
   text-decoration-color: var(--fg);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
+}
+
+/* 爱听写做题时的原始划词高亮 */
+.orig-hl {
+  color: inherit;
+  border-radius: 3px;
+  padding: 0.04em 0.14em;
+  margin: 0 -0.05em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-color 0.15s var(--ease-out-cubic);
+}
+
+.orig-hl-1 {
+  background: var(--hl-mark-1);
+  box-shadow: inset 0 -1.5px 0 var(--hl-mark-1-line);
+}
+
+.orig-hl-2 {
+  background: var(--hl-mark-2);
+  box-shadow: inset 0 -1.5px 0 var(--hl-mark-2-line);
+}
+
+.sent.hl .orig-hl-1 {
+  background: color-mix(in srgb, var(--hl-mark-1) 65%, transparent);
+  box-shadow: inset 0 -2px 0 var(--hl-mark-1-line);
+}
+
+.sent.hl .orig-hl-2 {
+  background: color-mix(in srgb, var(--hl-mark-2) 70%, transparent);
+  box-shadow: inset 0 -2px 0 var(--hl-mark-2-line);
+}
+
+.hl-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid var(--fg-3);
+  background: transparent;
+  transition:
+    background-color 0.15s var(--ease-out-cubic),
+    border-color 0.15s var(--ease-out-cubic);
+}
+
+.hl-toggle.on .hl-dot {
+  border-color: var(--hl-mark-1-line);
+  background: #e2b83e;
 }
 
 .tr {

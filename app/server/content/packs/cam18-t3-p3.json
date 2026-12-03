@@ -40,6 +40,847 @@
         "total": 5,
         "accuracy": 0.2
       }
+    ],
+    "highlights": [
+      {
+        "text": "mixed-ability",
+        "scope": "article",
+        "level": 1,
+        "para": 4,
+        "char": 17,
+        "before": "I have heard the ",
+        "after": " model attacked by way o"
+      },
+      {
+        "text": "Romeo",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 130,
+        "before": "ract from Shakespeare's ",
+        "after": " and Juliet with a class"
+      },
+      {
+        "text": "Romeo",
+        "scope": "article",
+        "level": 2,
+        "para": 1,
+        "char": 130,
+        "before": "ract from Shakespeare's ",
+        "after": " and Juliet with a class"
+      },
+      {
+        "text": "Juliet",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 140,
+        "before": "Shakespeare's Romeo and ",
+        "after": " with a class of 15-year"
+      },
+      {
+        "text": "Juliet",
+        "scope": "article",
+        "level": 2,
+        "para": 1,
+        "char": 140,
+        "before": "Shakespeare's Romeo and ",
+        "after": " with a class of 15-year"
+      },
+      {
+        "text": "literacy",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 315,
+        "before": "ee students, even these ",
+        "after": " demands are beyond them"
+      },
+      {
+        "text": "demands",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 324,
+        "before": "ts, even these literacy ",
+        "after": " are beyond them. Anothe"
+      },
+      {
+        "text": "beyond them.",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 336,
+        "before": "se literacy demands are ",
+        "after": " Another girl simply can"
+      },
+      {
+        "text": "can't focus",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 369,
+        "before": "em. Another girl simply ",
+        "after": " and he gives her pens a"
+      },
+      {
+        "text": "identify",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 468,
+        "before": "sk the No Fear group to ",
+        "after": " the key characters and "
+      },
+      {
+        "text": "key characters",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 481,
+        "before": "r group to identify the ",
+        "after": " and maybe provide a ten"
+      },
+      {
+        "text": "most of the class",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 551,
+        "before": "lot summary. He can ask ",
+        "after": " about character develop"
+      },
+      {
+        "text": "most of the class",
+        "scope": "article",
+        "level": 2,
+        "para": 1,
+        "char": 551,
+        "before": "lot summary. He can ask ",
+        "after": " about character develop"
+      },
+      {
+        "text": "five of them",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 602,
+        "before": "racter development, and ",
+        "after": " might be able to suppor"
+      },
+      {
+        "text": "five of them",
+        "scope": "article",
+        "level": 2,
+        "para": 1,
+        "char": 602,
+        "before": "racter development, and ",
+        "after": " might be able to suppor"
+      },
+      {
+        "text": "whether",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 719,
+        "before": " students are wondering ",
+        "after": " Shakespeare advocates l"
+      },
+      {
+        "text": "moderation",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 766,
+        "before": "ocates living a life of ",
+        "after": " or one of passionate en"
+      },
+      {
+        "text": "discussion",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 75,
+        "before": "oing rather well if the ",
+        "after": " went as described above"
+      },
+      {
+        "text": "above",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 104,
+        "before": "ssion went as described ",
+        "after": ". But wouldn't this kind"
+      },
+      {
+        "text": "gap",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 184,
+        "before": "ere weren't such a huge ",
+        "after": " between the top and the"
+      },
+      {
+        "text": "streaming",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 17,
+        "before": "The practice of '",
+        "after": "', or 'tracking', involv"
+      },
+      {
+        "text": "separating",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 53,
+        "before": "or 'tracking', involves ",
+        "after": " students into classes d"
+      },
+      {
+        "text": "classes",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 78,
+        "before": "eparating students into ",
+        "after": " depending on their diag"
+      },
+      {
+        "text": "diagnosed",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 105,
+        "before": "sses depending on their ",
+        "after": " levels of attainment. A"
+      },
+      {
+        "text": "macro",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 142,
+        "before": "els of attainment. At a ",
+        "after": " level, it requires the "
+      },
+      {
+        "text": "selective schools",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 201,
+        "before": "ishment of academically ",
+        "after": " for the brightest stude"
+      },
+      {
+        "text": "comprehensive schools for the rest",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 251,
+        "before": "brightest students, and ",
+        "after": ". Within schools, it mea"
+      },
+      {
+        "text": "bore",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 22,
+        "before": "Mixed-ability classes ",
+        "after": " students, frustrate par"
+      },
+      {
+        "text": "frustrate",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 37,
+        "before": " classes bore students, ",
+        "after": " parents and burn out te"
+      },
+      {
+        "text": "brightest",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 227,
+        "before": "lective schools for the ",
+        "after": " students, and comprehen"
+      },
+      {
+        "text": "never summit",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 102,
+        "before": "The brightest ones will ",
+        "after": " Mount Qomolangma, and t"
+      },
+      {
+        "text": "won't enjoy",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 152,
+        "before": "gma, and the stragglers ",
+        "after": " the lovely stroll in th"
+      },
+      {
+        "text": "Vygotsky",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 119,
+        "before": "ork of psychologist Lev ",
+        "after": ". In the 1930s, Vygotsky"
+      },
+      {
+        "text": "Vygotsky",
+        "scope": "article",
+        "level": 2,
+        "para": 6,
+        "char": 119,
+        "before": "ork of psychologist Lev ",
+        "after": ". In the 1930s, Vygotsky"
+      },
+      {
+        "text": "targeting",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 181,
+        "before": "sised the importance of ",
+        "after": " a student's specific 'z"
+      },
+      {
+        "text": "scaffolding",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 485,
+        "before": " gradually remove this '",
+        "after": "' until they are autonom"
+      },
+      {
+        "text": "autonomous",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 513,
+        "before": "folding' until they are ",
+        "after": ". If we accept this mode"
+      },
+      {
+        "text": "efficient",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 615,
+        "before": "imilar ZPDs would be an ",
+        "after": " and effective solution."
+      },
+      {
+        "text": "effective",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 629,
+        "before": "uld be an efficient and ",
+        "after": " solution. And that forc"
+      },
+      {
+        "text": "solution",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 639,
+        "before": "efficient and effective ",
+        "after": ". And that forcing every"
+      },
+      {
+        "text": "imited empirical evidence",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 28,
+        "before": "ite all this, there is l",
+        "after": " to suggest that streami"
+      },
+      {
+        "text": "better",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 148,
+        "before": "this kind of class work ",
+        "after": " if there weren't such a"
+      },
+      {
+        "text": "John Hattie",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 131,
+        "before": "for students. Professor ",
+        "after": ", director of the Melbou"
+      },
+      {
+        "text": "John Hattie",
+        "scope": "article",
+        "level": 2,
+        "para": 7,
+        "char": 131,
+        "before": "for students. Professor ",
+        "after": ", director of the Melbou"
+      },
+      {
+        "text": "tracking",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 33,
+        "before": "ice of 'streaming', or '",
+        "after": "', involves separating s"
+      },
+      {
+        "text": "minimal",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 225,
+        "before": "otes that 'tracking has ",
+        "after": " effects on learning out"
+      },
+      {
+        "text": "streaming",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 17,
+        "before": "The practice of '",
+        "after": "', or 'tracking', involv"
+      },
+      {
+        "text": "significantly",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 299,
+        "before": "e, streaming appears to ",
+        "after": " – and negatively – affe"
+      },
+      {
+        "text": "negatively",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 319,
+        "before": " to significantly – and ",
+        "after": " – affect those students"
+      },
+      {
+        "text": "lowest sets",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 370,
+        "before": "tudents assigned to the ",
+        "after": ". These students tend to"
+      },
+      {
+        "text": "low socioeconomic class",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 441,
+        "before": "igher representation of ",
+        "after": ". Less significant is th"
+      },
+      {
+        "text": "clever students",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 520,
+        "before": "benefit for those lucky ",
+        "after": " in the higher sets. The"
+      },
+      {
+        "text": "teachers",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 68,
+        "before": "te parents and burn out ",
+        "after": ". The brightest ones wil"
+      },
+      {
+        "text": "achievement",
+        "scope": "article",
+        "level": 1,
+        "para": 8,
+        "char": 90,
+        "before": "ors influencing student ",
+        "after": ", one of the most signif"
+      },
+      {
+        "text": "capable",
+        "scope": "article",
+        "level": 1,
+        "para": 8,
+        "char": 284,
+        "before": "er feels the student is ",
+        "after": " of. Meanwhile, in a mix"
+      },
+      {
+        "text": "teachers' estimates need to be more",
+        "scope": "article",
+        "level": 1,
+        "para": 8,
+        "char": 331,
+        "before": "in a mixed environment, ",
+        "after": " diverse and flexible."
+      },
+      {
+        "text": "diverse",
+        "scope": "article",
+        "level": 1,
+        "para": 8,
+        "char": 367,
+        "before": "timates need to be more ",
+        "after": " and flexible."
+      },
+      {
+        "text": "diverse",
+        "scope": "article",
+        "level": 2,
+        "para": 8,
+        "char": 367,
+        "before": "timates need to be more ",
+        "after": " and flexible."
+      },
+      {
+        "text": "and",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 70,
+        "before": " lesson in a UK school, ",
+        "after": " the teacher has just re"
+      },
+      {
+        "text": "flexible",
+        "scope": "article",
+        "level": 1,
+        "para": 8,
+        "char": 379,
+        "before": " to be more diverse and ",
+        "after": "."
+      },
+      {
+        "text": "flexible",
+        "scope": "article",
+        "level": 2,
+        "para": 8,
+        "char": 379,
+        "before": " to be more diverse and ",
+        "after": "."
+      },
+      {
+        "text": "peer-to-peer learning",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 119,
+        "before": "imate the importance of ",
+        "after": ". A crucial aspect of co"
+      },
+      {
+        "text": "MKO",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 203,
+        "before": "eory is the role of the ",
+        "after": " – 'more knowledgeable o"
+      },
+      {
+        "text": "traditionally",
+        "scope": "article",
+        "level": 1,
+        "para": 9,
+        "char": 284,
+        "before": "ion. While teachers are ",
+        "after": " the MKOs in classrooms,"
+      },
+      {
+        "text": "tools",
+        "scope": "article",
+        "level": 1,
+        "para": 10,
+        "char": 142,
+        "before": "with different language ",
+        "after": " and different social to"
+      },
+      {
+        "text": "social tools",
+        "scope": "article",
+        "level": 1,
+        "para": 10,
+        "char": 162,
+        "before": "age tools and different ",
+        "after": " from teachers and, havi"
+      },
+      {
+        "text": "mastered",
+        "scope": "article",
+        "level": 1,
+        "para": 10,
+        "char": 401,
+        "before": " you yourself have just ",
+        "after": " – a certain pride and z"
+      },
+      {
+        "text": "interaction",
+        "scope": "article",
+        "level": 1,
+        "para": 10,
+        "char": 465,
+        "before": "ertain freshness to the ",
+        "after": " between 'teacher' and '"
+      },
+      {
+        "text": "collaborative",
+        "scope": "article",
+        "level": 1,
+        "para": 11,
+        "char": 45,
+        "before": "ifferent abilities in a ",
+        "after": " learning environment pr"
+      },
+      {
+        "text": "resources",
+        "scope": "article",
+        "level": 1,
+        "para": 11,
+        "char": 98,
+        "before": "nment provides valuable ",
+        "after": " for helping students me"
+      },
+      {
+        "text": "flourish",
+        "scope": "article",
+        "level": 1,
+        "para": 11,
+        "char": 267,
+        "before": "er, we need the many to ",
+        "after": " – not suffer at the exp"
+      },
+      {
+        "text": "Romeo and Juliet",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "1",
+        "char": 130,
+        "before": "ract from Shakespeare's ",
+        "after": " with a class of 15-year"
+      },
+      {
+        "text": "Romeo and Juliet",
+        "scope": "question",
+        "level": 2,
+        "paragraph": "1",
+        "char": 130,
+        "before": "ract from Shakespeare's ",
+        "after": " with a class of 15-year"
+      },
+      {
+        "text": "few",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "11",
+        "char": 309,
+        "before": "fer at the expense of a ",
+        "after": " bright stars. Once a ye"
+      },
+      {
+        "text": "literature",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "1",
+        "char": 36,
+        "before": " scene. It's an English ",
+        "after": " lesson in a UK school, "
+      },
+      {
+        "text": "handles",
+        "scope": "question",
+        "level": 1
+      },
+      {
+        "text": "learning needs.",
+        "scope": "question",
+        "level": 1
+      },
+      {
+        "text": "unsuitable",
+        "scope": "question",
+        "level": 1
+      },
+      {
+        "text": "teenagers",
+        "scope": "question",
+        "level": 1
+      },
+      {
+        "text": "weaker",
+        "scope": "question",
+        "level": 1
+      },
+      {
+        "text": "disrupt",
+        "scope": "question",
+        "level": 1
+      },
+      {
+        "text": "classmates'",
+        "scope": "question",
+        "level": 1
+      },
+      {
+        "text": "streaming",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "3",
+        "char": 17,
+        "before": "The practice of '",
+        "after": "', or 'tracking', involv"
+      },
+      {
+        "text": "Mount Qomolangma",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "5",
+        "char": 115,
+        "before": " ones will never summit ",
+        "after": ", and the stragglers won"
+      },
+      {
+        "text": "scaffolding",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "6",
+        "char": 485,
+        "before": " gradually remove this '",
+        "after": "' until they are autonom"
+      },
+      {
+        "text": "John Hattie",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "7",
+        "char": 131,
+        "before": "for students. Professor ",
+        "after": ", director of the Melbou"
+      },
+      {
+        "text": "John Hattie",
+        "scope": "question",
+        "level": 2,
+        "paragraph": "7",
+        "char": 131,
+        "before": "for students. Professor ",
+        "after": ", director of the Melbou"
+      },
+      {
+        "text": "minimal",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "7",
+        "char": 225,
+        "before": "otes that 'tracking has ",
+        "after": " effects on learning out"
+      },
+      {
+        "text": "Vygotsky",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "6",
+        "char": 119,
+        "before": "ork of psychologist Lev ",
+        "after": ". In the 1930s, Vygotsky"
+      },
+      {
+        "text": "Vygotsky",
+        "scope": "question",
+        "level": 2,
+        "paragraph": "6",
+        "char": 119,
+        "before": "ork of psychologist Lev ",
+        "after": ". In the 1930s, Vygotsky"
+      },
+      {
+        "text": "concept",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 36
+      },
+      {
+        "text": "uncertain",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 37
+      },
+      {
+        "text": "allowing students",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 37
+      },
+      {
+        "text": "MKO roles",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 37
+      },
+      {
+        "text": "rewarding",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 38
+      },
+      {
+        "text": "acquired",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 38
+      },
+      {
+        "text": "highest-achieving student",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 39
+      },
+      {
+        "text": "teachers and classmates",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 40
+      },
+      {
+        "text": "outcomes",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "7",
+        "char": 98,
+        "before": "aming results in better ",
+        "after": " for students. Professor"
+      }
     ]
   },
   "paragraphs": [

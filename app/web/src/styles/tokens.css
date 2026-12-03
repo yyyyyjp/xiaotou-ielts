@@ -64,6 +64,12 @@
     --hl-answer: var(--peach);
     --hl-line: var(--clay);
 
+    /* 做阅读时的原始划词高亮（浅鹅黄主划词 / 蓝灰次划词，与答案句桃色、生词本黑下划线区分） */
+    --hl-mark-1: rgba(232, 194, 78, 0.36);
+    --hl-mark-1-line: rgba(188, 140, 22, 0.48);
+    --hl-mark-2: rgba(106, 155, 204, 0.28);
+    --hl-mark-2-line: rgba(82, 130, 178, 0.55);
+
     /* 英文保持原衬线/无衬线/等宽栈；中文统一回落到思源黑体（Noto Sans SC / Source Han Sans），不再落入宋体衬线 */
     --font-serif: Georgia, "Times New Roman", "Noto Sans SC", "Source Han Sans SC",
       "Source Han Sans CN", "思源黑体 CN", "思源黑体", "PingFang SC", "Hiragino Sans GB",
@@ -148,6 +154,10 @@
     --band-a-fg: #d6a184;
 
     --hl-answer: color-mix(in srgb, var(--clay) 30%, var(--bg-page));
+    --hl-mark-1: rgba(224, 184, 72, 0.24);
+    --hl-mark-1-line: rgba(224, 184, 72, 0.52);
+    --hl-mark-2: rgba(106, 155, 204, 0.26);
+    --hl-mark-2-line: rgba(126, 176, 224, 0.55);
 
     --shadow-sm: 0 2px 8px #00000033;
     --shadow-md: 0 6px 24px #00000040;

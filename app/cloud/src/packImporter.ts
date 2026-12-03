@@ -465,6 +465,102 @@ export function normalizeLexEntry(v: unknown): Record<string, unknown> | null {
   return null
 }
 
+function buildParagraphLabelMap(passage: Record<string, unknown>): Map<string, number> {
+  const map = new Map<string, number>()
+  const rawSents = Array.isArray(passage.sentences)
+    ? ([...passage.sentences] as Record<string, unknown>[]).sort(
+        (a, b) => Number(a.i ?? 0) - Number(b.i ?? 0),
+      )
+    : []
+  const declared = (Array.isArray(passage.paragraphs) ? passage.paragraphs : [])
+    .map((p) => labelKey((p as Record<string, unknown>).label))
+    .filter(Boolean)
+
+  if (rawSents.length) {
+    const byLabel = new Map<string, Record<string, unknown>[]>()
+    for (const s of rawSents) {
+      const k = labelKey(s.paragraph)
+      const list = byLabel.get(k)
+      if (list) list.push(s)
+      else byLabel.set(k, [s])
+    }
+    const order = [...declared, ...Array.from(byLabel.keys()).filter((k) => !declared.includes(k))]
+    const seen = new Set<string>()
+    let no = 1
+    for (const k of order) {
+      if (seen.has(k) || !byLabel.get(k)?.length) continue
+      seen.add(k)
+      map.set(k.toUpperCase(), no)
+      no += 1
+    }
+    return map
+  }
+
+  let no = 1
+  for (const p of Array.isArray(passage.paragraphs) ? passage.paragraphs : []) {
+    const obj = p as Record<string, unknown>
+    if (!plain(obj.text)) continue
+    const lbl = labelKey(obj.label)
+    if (lbl) map.set(lbl.toUpperCase(), no)
+    no += 1
+  }
+  return map
+}
+
+function resolveParaNo(rawPara: unknown, labelMap: Map<string, number>): number | null {
+  if (rawPara == null) return null
+  const key = labelKey(rawPara).toUpperCase()
+  if (!key) return null
+  const hit = labelMap.get(key)
+  if (hit !== undefined) return hit
+  if (/^\d+$/.test(key)) return Number(key)
+  if (key.length === 1 && key >= 'A' && key <= 'Z') return key.charCodeAt(0) - 64
+  return null
+}
+
+function extractHighlights(
+  attempt: Record<string, unknown> | null,
+  labelMap: Map<string, number>,
+): Record<string, unknown>[] {
+  if (!attempt || typeof attempt !== 'object') return []
+  const marks = attempt.marks as { highlights?: unknown[] } | undefined
+  if (!marks || !Array.isArray(marks.highlights)) return []
+  const out: Record<string, unknown>[] = []
+  for (const raw of marks.highlights) {
+    if (!raw || typeof raw !== 'object') continue
+    const h = raw as Record<string, unknown>
+    const text = plain(h.text)
+    if (text.length < 2) continue
+    const scope = String(h.scope ?? 'article').trim() || 'article'
+    const item: Record<string, unknown> = { text, scope }
+    if (h.level != null && String(h.level).trim() !== '' && Number.isFinite(Number(h.level))) {
+      item.level = Math.trunc(Number(h.level))
+    }
+    const para = scope === 'article' ? resolveParaNo(h.paragraph, labelMap) : null
+    if (para !== null) {
+      item.para = para
+    } else if (h.paragraph != null && String(h.paragraph).trim()) {
+      item.paragraph = String(h.paragraph).trim()
+    }
+    if (h.char != null && String(h.char).trim() !== '' && Number.isFinite(Number(h.char))) {
+      item.char = Math.trunc(Number(h.char))
+    }
+    if (
+      h.question_number != null &&
+      String(h.question_number).trim() !== '' &&
+      Number.isFinite(Number(h.question_number))
+    ) {
+      item.questionNo = Math.trunc(Number(h.question_number))
+    }
+    const before = String(h.before ?? '').slice(-24)
+    const after = String(h.after ?? '').slice(0, 24)
+    if (before) item.before = before
+    if (after) item.after = after
+    out.push(item)
+  }
+  return out
+}
+
 export function buildPackFromExportData(params: {
   passage: Record<string, unknown>
   questions: Record<string, unknown>[]
@@ -510,7 +606,14 @@ export function buildPackFromExportData(params: {
   const correct = allItems.filter((it) => it.correct === true).length
   const total = allItems.length
 
-  const attemptObj =
+  const labelMap = buildParagraphLabelMap(params.passage)
+  const extractedHighlights = extractHighlights(params.attempt, labelMap)
+  const existingHighlights = Array.isArray((existing?.attempt as Record<string, unknown> | undefined)?.highlights)
+    ? ((existing?.attempt as Record<string, unknown>).highlights as Record<string, unknown>[])
+    : []
+  const finalHighlights = extractedHighlights.length ? extractedHighlights : existingHighlights
+
+  const attemptObj: Record<string, unknown> | null =
     params.attempt && answered > 0
       ? {
           source: 'idictation',
@@ -530,8 +633,13 @@ export function buildPackFromExportData(params: {
                 accuracy: row.accuracy,
               }))
             : [],
+          ...(finalHighlights.length ? { highlights: finalHighlights } : {}),
         }
       : (existing?.attempt as Record<string, unknown> | null) ?? null
+
+  const summaryAttempt = attemptObj
+    ? Object.fromEntries(Object.entries(attemptObj).filter(([k]) => k !== 'highlights'))
+    : null
 
   const meta = {
     book: normalizeBook(book) || String((existing?.meta as Record<string, unknown>)?.book ?? ''),
@@ -580,7 +688,7 @@ export function buildPackFromExportData(params: {
     origin: detail.origin,
     meta,
     counts: detail.counts,
-    attempt: attemptObj,
+    attempt: summaryAttempt,
     hasReview: detail.hasReview,
     hasGuide: detail.hasGuide,
   }

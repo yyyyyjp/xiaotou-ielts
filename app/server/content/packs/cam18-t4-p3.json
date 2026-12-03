@@ -41,6 +41,827 @@
         "total": 4,
         "accuracy": 0.5
       }
+    ],
+    "highlights": [
+      {
+        "text": "his theory of continental displacements",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 116,
+        "before": "tation today rests with ",
+        "after": ", better known as 'conti"
+      },
+      {
+        "text": "1912",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 226,
+        "before": "proposed this theory in ",
+        "after": " and developed it extens"
+      },
+      {
+        "text": "1912",
+        "scope": "article",
+        "level": 2,
+        "para": 1,
+        "char": 226,
+        "before": "proposed this theory in ",
+        "after": " and developed it extens"
+      },
+      {
+        "text": "focus",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 382,
+        "before": "ur editions and was the ",
+        "after": " of an international con"
+      },
+      {
+        "text": "an",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 43,
+        "before": "s a book about the life ",
+        "after": "d scientific work of Alf"
+      },
+      {
+        "text": "international controversy",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 394,
+        "before": "and was the focus of an ",
+        "after": " in his lifetime and for"
+      },
+      {
+        "text": "international controversy",
+        "scope": "article",
+        "level": 2,
+        "para": 1,
+        "char": 394,
+        "before": "and was the focus of an ",
+        "after": " in his lifetime and for"
+      },
+      {
+        "text": "his lifetime",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 423,
+        "before": "national controversy in ",
+        "after": " and for some years afte"
+      },
+      {
+        "text": "and",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 43,
+        "before": "s a book about the life ",
+        "after": " scientific work of Alfr"
+      },
+      {
+        "text": "for some years after his death",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 440,
+        "before": "rsy in his lifetime and ",
+        "after": "."
+      },
+      {
+        "text": "moved laterally",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 123,
+        "before": "sed that the continents ",
+        "after": ", rather than supposing "
+      },
+      {
+        "text": "fixed",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 181,
+        "before": "sing that they remained ",
+        "after": " in place. Wegener showe"
+      },
+      {
+        "text": "in place",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 187,
+        "before": "hat they remained fixed ",
+        "after": ". Wegener showed in grea"
+      },
+      {
+        "text": "movements",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 249,
+        "before": "il how such continental ",
+        "after": " were plausible and how "
+      },
+      {
+        "text": "plausible",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 264,
+        "before": "tinental movements were ",
+        "after": " and how they worked, us"
+      },
+      {
+        "text": "evidence",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 301,
+        "before": " how they worked, using ",
+        "after": " from a large number of "
+      },
+      {
+        "text": "heart",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 458,
+        "before": "inents move – is at the ",
+        "after": " of the theory that guid"
+      },
+      {
+        "text": "plate tectonics",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 519,
+        "before": " sciences today: namely ",
+        "after": ". Plate tectonics is in "
+      },
+      {
+        "text": "different",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 578,
+        "before": " in many respects quite ",
+        "after": " from Wegener's proposal"
+      },
+      {
+        "text": "same",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 620,
+        "before": "ener's proposal, in the ",
+        "after": " way that modern evoluti"
+      },
+      {
+        "text": "modern evolutionary theory",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 634,
+        "before": "l, in the same way that ",
+        "after": " is very different from "
+      },
+      {
+        "text": "descendant",
+        "scope": "article",
+        "level": 1,
+        "para": 2,
+        "char": 784,
+        "before": "et plate tectonics is a ",
+        "after": " of Alfred Wegener's the"
+      },
+      {
+        "text": "although he came up with a theory",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 115,
+        "before": "ut him for me was that, ",
+        "after": " on continental drift, h"
+      },
+      {
+        "text": "geologist",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 184,
+        "before": "tal drift, he was not a ",
+        "after": ". He trained as an astro"
+      },
+      {
+        "text": "career",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 237,
+        "before": "stronomer and pursued a ",
+        "after": " in atmospheric physics."
+      },
+      {
+        "text": "1912",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 226,
+        "before": "proposed this theory in ",
+        "after": " and developed it extens"
+      },
+      {
+        "text": "1912",
+        "scope": "article",
+        "level": 2,
+        "para": 1,
+        "char": 226,
+        "before": "proposed this theory in ",
+        "after": " and developed it extens"
+      },
+      {
+        "text": "lecturer",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 343,
+        "before": "ments in 1912, he was a ",
+        "after": " in physics and astronom"
+      },
+      {
+        "text": "1906",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 465,
+        "before": "as not an 'unknown'. In ",
+        "after": " he had set a world reco"
+      },
+      {
+        "text": "1906",
+        "scope": "article",
+        "level": 2,
+        "para": 3,
+        "char": 465,
+        "before": "as not an 'unknown'. In ",
+        "after": " he had set a world reco"
+      },
+      {
+        "text": "aloft",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 529,
+        "before": " brother Kurt) for time ",
+        "after": " in a hot-air balloon: 5"
+      },
+      {
+        "text": "52",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 557,
+        "before": "t in a hot-air balloon: ",
+        "after": " hours. Between 1906 and"
+      },
+      {
+        "text": "52",
+        "scope": "article",
+        "level": 2,
+        "para": 3,
+        "char": 557,
+        "before": "t in a hot-air balloon: ",
+        "after": " hours. Between 1906 and"
+      },
+      {
+        "text": "expedition",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 654,
+        "before": "and extremely dangerous ",
+        "after": " to the coast of northea"
+      },
+      {
+        "text": "Greenland",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 691,
+        "before": " the coast of northeast ",
+        "after": ". He had also made a nam"
+      },
+      {
+        "text": "Greenland",
+        "scope": "article",
+        "level": 2,
+        "para": 3,
+        "char": 691,
+        "before": " the coast of northeast ",
+        "after": ". He had also made a nam"
+      },
+      {
+        "text": "meteorologists",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 764,
+        "before": "ongst a small circle of ",
+        "after": " and atmospheric physici"
+      },
+      {
+        "text": "atmospheric",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 247,
+        "before": "and pursued a career in ",
+        "after": " physics. When he propos"
+      },
+      {
+        "text": "physicists",
+        "scope": "article",
+        "level": 1,
+        "para": 3,
+        "char": 795,
+        "before": "logists and atmospheric ",
+        "after": " in Germany as the autho"
+      },
+      {
+        "text": "stopped",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 85,
+        "before": " will see that he often ",
+        "after": " pursuing a given line o"
+      },
+      {
+        "text": "a given line of investigation",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 102,
+        "before": " often stopped pursuing ",
+        "after": " (sometimes for years on"
+      },
+      {
+        "text": "guideposts",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 212,
+        "before": "I have tried to provide ",
+        "after": " to his rapidly shifting"
+      },
+      {
+        "text": "shifting",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 238,
+        "before": "ideposts to his rapidly ",
+        "after": " interests by characteri"
+      },
+      {
+        "text": "interests",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 247,
+        "before": "to his rapidly shifting ",
+        "after": " by characterizing diffe"
+      },
+      {
+        "text": "try to experience",
+        "scope": "article",
+        "level": 1,
+        "para": 5,
+        "char": 682,
+        "before": "spect I urge readers to ",
+        "after": " Wegener's life as he li"
+      },
+      {
+        "text": "wrote",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 214,
+        "before": "thousands of letters he ",
+        "after": " and received in his lif"
+      },
+      {
+        "text": "received",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 224,
+        "before": "of letters he wrote and ",
+        "after": " in his lifetime have su"
+      },
+      {
+        "text": "survived",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 254,
+        "before": "ed in his lifetime have ",
+        "after": " and he didn't keep note"
+      },
+      {
+        "text": "didn't keep notebooks or diaries",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 270,
+        "before": "me have survived and he ",
+        "after": " that recorded his life "
+      },
+      {
+        "text": "not active",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 349,
+        "before": " and activities. He was ",
+        "after": " (with a few exceptions)"
+      },
+      {
+        "text": "scientific societies",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 387,
+        "before": "th a few exceptions) in ",
+        "after": ", and did not seek to fi"
+      },
+      {
+        "text": "at home",
+        "scope": "article",
+        "level": 1,
+        "para": 6,
+        "char": 535,
+        "before": "ending most of his time ",
+        "after": " in his study reading an"
+      },
+      {
+        "text": "famous scientists",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 5,
+        "before": "Some ",
+        "after": ", such as Newton, Darwin"
+      },
+      {
+        "text": "hundreds of notebooks and letters",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 105,
+        "before": "ritten material behind, ",
+        "after": " numbering in the tens o"
+      },
+      {
+        "text": "extensive journals",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 210,
+        "before": "e Michael Faraday, left ",
+        "after": " of their thoughts and s"
+      },
+      {
+        "text": "accurate picture",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 404,
+        "before": "apher has of forming an ",
+        "after": " of how a scientist's id"
+      },
+      {
+        "text": "shape and evolved",
+        "scope": "article",
+        "level": 1,
+        "para": 7,
+        "char": 453,
+        "before": " scientist's ideas took ",
+        "after": "."
+      },
+      {
+        "text": "not in any real sense the authors of our own lives",
+        "scope": "article",
+        "level": 1,
+        "para": 8,
+        "char": 66,
+        "before": ", Wegener included, are ",
+        "after": ". We plan, think, and ac"
+      },
+      {
+        "text": "not in any real sense the authors of our own lives",
+        "scope": "article",
+        "level": 2,
+        "para": 8,
+        "char": 66,
+        "before": ", Wegener included, are ",
+        "after": ". We plan, think, and ac"
+      },
+      {
+        "text": "'happen to us",
+        "scope": "article",
+        "level": 1,
+        "para": 8,
+        "char": 203,
+        "before": "t of the time our lives ",
+        "after": "', and we only retrospec"
+      },
+      {
+        "text": "happenstance",
+        "scope": "article",
+        "level": 1,
+        "para": 8,
+        "char": 257,
+        "before": "trospectively turn this ",
+        "after": " into a coherent narrati"
+      },
+      {
+        "text": "life",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 38,
+        "before": "his is a book about the ",
+        "after": " and scientific work of "
+      },
+      {
+        "text": "scientific work",
+        "scope": "article",
+        "level": 1,
+        "para": 1,
+        "char": 47,
+        "before": "book about the life and ",
+        "after": " of Alfred Wegener, whos"
+      },
+      {
+        "text": "Wegener's",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "2",
+        "char": 0,
+        "after": " basic idea was that man"
+      },
+      {
+        "text": "Wegener's",
+        "scope": "question",
+        "level": 2,
+        "paragraph": "2",
+        "char": 0,
+        "after": " basic idea was that man"
+      },
+      {
+        "text": "continental",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "1",
+        "char": 130,
+        "before": "ests with his theory of ",
+        "after": " displacements, better k"
+      },
+      {
+        "text": "drift",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "1",
+        "char": 186,
+        "before": "r known as 'continental ",
+        "after": "'. Wegener proposed this"
+      },
+      {
+        "text": "disputed",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 27
+      },
+      {
+        "text": "alive",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 27
+      },
+      {
+        "text": "continents",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "2",
+        "char": 112,
+        "before": "f one supposed that the ",
+        "after": " moved laterally, rather"
+      },
+      {
+        "text": "fixed",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "2",
+        "char": 181,
+        "before": "sing that they remained ",
+        "after": " in place. Wegener showe"
+      },
+      {
+        "text": "publications",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 28
+      },
+      {
+        "text": "limited",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 29
+      },
+      {
+        "text": "to support",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 29
+      },
+      {
+        "text": "theory",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "1",
+        "char": 120,
+        "before": "on today rests with his ",
+        "after": " of continental displace"
+      },
+      {
+        "text": "similarities",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 30
+      },
+      {
+        "text": "Wegener's",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "2",
+        "char": 0,
+        "after": " basic idea was that man"
+      },
+      {
+        "text": "modern-day plate tectonics",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 30
+      },
+      {
+        "text": "enormous",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 30
+      },
+      {
+        "text": "enormous",
+        "scope": "question",
+        "level": 2,
+        "questionNo": 30
+      },
+      {
+        "text": "remarkable",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 31
+      },
+      {
+        "text": "Wegener",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "1",
+        "char": 73,
+        "before": "ientific work of Alfred ",
+        "after": ", whose reputation today"
+      },
+      {
+        "text": "proposed a theory",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 31
+      },
+      {
+        "text": "geologist",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "3",
+        "char": 184,
+        "before": "tal drift, he was not a ",
+        "after": ". He trained as an astro"
+      },
+      {
+        "text": "1912",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "1",
+        "char": 226,
+        "before": "proposed this theory in ",
+        "after": " and developed it extens"
+      },
+      {
+        "text": "1912",
+        "scope": "question",
+        "level": 2,
+        "paragraph": "1",
+        "char": 226,
+        "before": "proposed this theory in ",
+        "after": " and developed it extens"
+      },
+      {
+        "text": "Six years previously",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 34
+      },
+      {
+        "text": "Six years",
+        "scope": "question",
+        "level": 2,
+        "questionNo": 34
+      },
+      {
+        "text": "52",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "3",
+        "char": 557,
+        "before": "t in a hot-air balloon: ",
+        "after": " hours. Between 1906 and"
+      },
+      {
+        "text": "52",
+        "scope": "question",
+        "level": 2,
+        "paragraph": "3",
+        "char": 557,
+        "before": "t in a hot-air balloon: ",
+        "after": " hours. Between 1906 and"
+      },
+      {
+        "text": "well-publicised",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 34
+      },
+      {
+        "text": "Greenland's",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 35
+      },
+      {
+        "text": "Greenland's",
+        "scope": "question",
+        "level": 2,
+        "questionNo": 35
+      },
+      {
+        "text": "thermodynamics",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 36
+      },
+      {
+        "text": "attention",
+        "scope": "question",
+        "level": 1,
+        "paragraph": "4",
+        "char": 605,
+        "before": "ainly have devoted more ",
+        "after": " to the reception of his"
+      },
+      {
+        "text": "Mott T Greene",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 37
+      },
+      {
+        "text": "other famous",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 39
+      },
+      {
+        "text": "final",
+        "scope": "question",
+        "level": 1,
+        "questionNo": 40
+      }
     ]
   },
   "paragraphs": [
